@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "CircleSync",
+    "slug": "circlesync",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "circlesync",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0309",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.circlesync.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "CircleSync uses the camera for your verification selfie and photo answers.",
+        "NSMicrophoneUsageDescription": "CircleSync uses the microphone for voice-note answers.",
+        "NSPhotoLibraryUsageDescription": "CircleSync lets you choose photos to share with your Circle.",
+        "NSLocationWhenInUseUsageDescription": "CircleSync checks you are near the café once, when you check in. Your location is never stored.",
+        "NSFaceIDUsageDescription": "Use Face ID to unlock CircleSync."
+      }
+    },
+    "android": {
+      "package": "app.circlesync.mobile",
+      "navigationBar": {
+        "backgroundColor": "#0B0309",
+        "barStyle": "light-content"
+      },
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0309",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0309",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      "expo-audio",
+      "@react-native-community/datetimepicker",
+      "expo-web-browser",
+      "expo-font",
+      "expo-sharing"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

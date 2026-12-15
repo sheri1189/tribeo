@@ -1,0 +1,39 @@
+import React from 'react';
+import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
+import { TextField, type FieldComponentProps, type TextFieldProps } from './TextField';
+
+export type TextFieldExtra = Omit<TextFieldProps, keyof FieldComponentProps<string>>;
+
+type Injected = 'value' | 'onChangeValue' | 'error' | 'onBlur' | 'success';
+
+/**
+ * Wraps react-hook-form `Controller` and renders any FieldComponent (TextField by default).
+ * Server/zod errors from `fieldState.error` become the field's error text; success shows a check once valid.
+ */
+export function FormField<T extends FieldValues, V = string, E extends object = TextFieldExtra>({
+  control, name, component, showSuccess, ...rest
+}: {
+  control: Control<T>;
+  name: Path<T>;
+  component?: React.ComponentType<FieldComponentProps<V> & E>;
+  showSuccess?: boolean;
+} & Omit<FieldComponentProps<V> & E, Injected>) {
+  const Cmp = (component ?? TextField) as React.ComponentType<FieldComponentProps<V> & E>;
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field: { value, onChange, onBlur }, fieldState: { error, isTouched, isDirty } }) => (
+        <Cmp
+          {...(rest as unknown as FieldComponentProps<V> & E)}
+          testID={(rest as { testID?: string }).testID ?? `field-${name}`}
+          value={value as V}
+          onChangeValue={onChange as (v: V) => void}
+          onBlur={onBlur}
+          error={error?.message}
+          success={showSuccess ? !error && (isTouched || isDirty) && !!value : undefined}
+        />
+      )}
+    />
+  );
+}

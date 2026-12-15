@@ -1,0 +1,217 @@
+{
+  "common": {
+    "continue": "Continue",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "cancel": "Cancel",
+    "save": "Save",
+    "retry": "Try again",
+    "close": "Close",
+    "confirm": "Confirm",
+    "skip": "Skip for now",
+    "edit": "Edit",
+    "delete": "Delete",
+    "send": "Send",
+    "loading": "Loading…",
+    "search": "Search",
+    "clear": "Clear",
+    "noMatches": "No matches",
+    "optional": "Optional",
+    "or": "or",
+    "yes": "Yes",
+    "no": "No",
+    "later": "Later",
+    "selected": "{{count}} of {{max}} selected",
+    "offline": "You're offline. Some things may be out of date.",
+    "offlineSaved": "No connection. Your answer is saved and will send when you're back online.",
+    "genericError": "Something went wrong. Please try again.",
+    "errorTitle": "That didn't work",
+    "emptyTitle": "Nothing here yet",
+    "language": "Language",
+    "settings": "Settings",
+    "late": "late",
+    "you": "You",
+    "today": "Today",
+    "day": "Day {{n}}",
+    "pull": "Pull to refresh",
+    "copied": "Copied"
+  },
+  "tabs": {
+    "circle": "Circle",
+    "today": "Today",
+    "thread": "Thread",
+    "season": "Journey",
+    "me": "Me"
+  },
+  "a11y": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "clearField": "Clear text",
+    "back": "Go back",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "dismissToast": "Dismiss message",
+    "selectCountry": "Select country code",
+    "otpDigit": "Digit {{n}} of {{total}}",
+    "play": "Play",
+    "pause": "Pause",
+    "record": "Start recording",
+    "stopRecording": "Stop recording",
+    "discard": "Discard recording",
+    "send": "Send"
+  },
+  "forms": {
+    "firstName": {
+      "label": "First name",
+      "placeholder": "e.g. Ayesha",
+      "helper": "This is what your Circle will call you."
+    },
+    "email": {
+      "label": "Email address",
+      "placeholder": "name@example.com",
+      "invalid": "Enter a valid email address."
+    },
+    "phone": {
+      "label": "Mobile number",
+      "placeholder": "300 1234567",
+      "helper": "We'll send a 6-digit code. Standard rates may apply.",
+      "invalid": "Enter a valid mobile number for the selected country."
+    },
+    "password": {
+      "label": "Password",
+      "placeholder": "At least 8 characters",
+      "required": "Enter your password."
+    },
+    "confirmPassword": {
+      "label": "Confirm password",
+      "placeholder": "Re-enter your password",
+      "mismatch": "Passwords don't match.",
+      "match": "Passwords match."
+    },
+    "currentPassword": {
+      "label": "Current password",
+      "placeholder": "Your current password"
+    },
+    "newPassword": {
+      "label": "New password",
+      "placeholder": "At least 8 characters"
+    },
+    "dob": {
+      "label": "Date of birth",
+      "placeholder": "DD / MM / YYYY",
+      "helper": "You must be 18 or older. Never shown to others.",
+      "underage": "You must be 18 or older to join CircleSync."
+    },
+    "city": {
+      "label": "City",
+      "placeholder": "Search your city",
+      "helper": "Circles are formed within one city."
+    },
+    "interestSearch": {
+      "placeholder": "Search interests, e.g. hiking"
+    },
+    "interestFree": {
+      "label": "Something you're weirdly into",
+      "placeholder": "e.g. restoring vintage cameras",
+      "helper": "Optional. Helps us find your people."
+    },
+    "answer": {
+      "label": "Your answer",
+      "placeholder": "Share your thoughts…"
+    },
+    "message": {
+      "placeholder": "Say something to your Circle…"
+    },
+    "appreciation": {
+      "placeholder": "Tell {{name}} what you liked…",
+      "helper": "Private — only {{name}} will see this."
+    },
+    "reportDetails": {
+      "label": "Details",
+      "placeholder": "Tell us what happened (optional)",
+      "helper": "Our team reviews every report."
+    },
+    "contactName": {
+      "label": "Name",
+      "placeholder": "e.g. Mom"
+    },
+    "contactPhone": {
+      "label": "Phone",
+      "placeholder": "300 1234567",
+      "helper": "We'll only alert them if you press SOS."
+    },
+    "selfie": {
+      "helper": "Take a clear selfie in good light. This is never shown to anyone."
+    },
+    "required": "This field is required.",
+    "tooShort": "Use at least {{n}} characters.",
+    "tooLong": "Use at most {{n}} characters.",
+    "nameInvalid": "Use 2–30 letters. Spaces, hyphens and apostrophes are fine.",
+    "counter": "{{count}} / {{max}}",
+    "typeToConfirm": "Type {{word}} to confirm"
+  },
+  "password": {
+    "reqLength": "At least 8 characters",
+    "reqLetter": "One letter",
+    "reqNumber": "One number",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "tooShort": "Use at least 8 characters.",
+    "needLetter": "Include at least one letter.",
+    "needNumber": "Include at least one number."
+  },
+  "otp": {
+    "title": "Enter the 6-digit code",
+    "sentTo": "We sent a code to {{phone}}",
+    "resendIn": "Resend code in {{s}}s",
+    "resend": "Resend code",
+    "changeNumber": "Change number",
+    "wrong": "That code didn't match. Try again or request a new one.",
+    "verified": "Verified"
+  },
+  "buttons": {
+    "createAccount": "Create account",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "getStarted": "Find my Circle"
+  },
+  "uikit": {
+    "title": "UI Kit",
+    "subtitle": "Every component in every state — visual QA reference."
+  },
+  "answers": {
+    "lockedAnswered": "Answered — answer to unlock",
+    "lockedWaiting": "Waiting for their answer",
+    "appreciate": "Appreciate",
+    "appreciated": "Appreciated"
+  },
+  "prompt": {
+    "hostYou": "You're today's Host",
+    "hostBy": "Today's question from {{name}}"
+  },
+  "voice": {
+    "deniedTitle": "Microphone access is off",
+    "deniedBody": "Allow microphone access in Settings to record a voice note.",
+    "openSettings": "Open Settings",
+    "recording": "Recording",
+    "tapToRecord": "Tap to record · up to {{max}}s"
+  },
+  "photo": {
+    "add": "Add a photo",
+    "change": "Change photo",
+    "camera": "Take a photo",
+    "gallery": "Choose from gallery",
+    "remove": "Remove photo",
+    "uploading": "Uploading…",
+    "denied": "Photo access is off. Allow it in Settings."
+  },
+  "state": {
+    "offlineTitle": "You're offline",
+    "offlineBody": "Check your connection and try again. Anything you saved will send when you're back."
+  }
+}

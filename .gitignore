@@ -1,0 +1,29 @@
+# secrets — never commit
+.env
+.env.local
+.env.secrets
+.env.*.local
+*.pem
+*.p8
+*.p12
+*.key
+*.jks
+
+# deps / build
+node_modules/
+.expo/
+dist/
+web-build/
+ios/
+android/
+*.tsbuildinfo
+coverage/
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+npm-debug.*
+supabase/.temp/
+supabase/.branches/
+dist-check/

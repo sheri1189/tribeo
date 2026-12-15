@@ -1,0 +1,68 @@
+import React from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { colors, type ColorToken } from '@/theme/colors';
+import { haptics } from '@/lib/haptics';
+import { Icon, type IconName } from './Icon';
+import { Text } from './Text';
+
+export type ListItemProps = {
+  title: string;
+  subtitle?: string;
+  icon?: IconName;
+  iconColor?: ColorToken;
+  trailing?: React.ReactNode;
+  onPress?: () => void;
+  chevron?: boolean;
+  destructive?: boolean;
+  disabled?: boolean;
+  testID?: string;
+};
+
+export function ListItem({ title, subtitle, icon, iconColor = 'primary', trailing, onPress, chevron, destructive, disabled, testID }: ListItemProps) {
+  const content = (
+    <View style={styles.row}>
+      {icon ? (
+        <View style={[styles.iconWrap, destructive && styles.iconDanger]}>
+          <Icon name={icon} size={20} color={destructive ? 'danger' : iconColor} />
+        </View>
+      ) : null}
+      <View style={styles.text}>
+        <Text variant="body" color={destructive ? 'danger' : 'textPrimary'}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text variant="caption" color="textMuted">
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      {trailing}
+      {chevron ? <Icon name="chevronRight" size={20} color="textMuted" /> : null}
+    </View>
+  );
+  if (!onPress) return <View testID={testID}>{content}</View>;
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      disabled={disabled}
+      onPress={() => {
+        haptics.light();
+        onPress();
+      }}
+      style={({ pressed }) => [pressed && styles.pressed, disabled && styles.disabled]}
+    >
+      {content}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 8 },
+  iconWrap: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.primaryFaint, alignItems: 'center', justifyContent: 'center' },
+  iconDanger: { backgroundColor: colors.dangerSoft },
+  text: { flex: 1, gap: 2 },
+  pressed: { backgroundColor: colors.surfaceHigh, borderRadius: 12 },
+  disabled: { opacity: 0.5 },
+});

@@ -213,5 +213,44 @@
   "state": {
     "offlineTitle": "آپ آف لائن ہیں",
     "offlineBody": "اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔ جو کچھ آپ نے محفوظ کیا ہے وہ کنکشن آتے ہی بھیج دیا جائے گا۔"
+  },
+  "auth": {
+    "welcomeTitle": "چھ لوگ۔ ایک سرکل۔ تیس دن۔",
+    "welcomeSub": "آپ کے مطابق چنے گئے چھوٹے گروپ سے ملیں، روزانہ ایک سوال کے ساتھ — پھر حقیقت میں ملیں۔",
+    "continuePhone": "فون کے ساتھ جاری رکھیں",
+    "continueEmail": "ای میل کے ساتھ جاری رکھیں",
+    "continueApple": "Apple کے ساتھ جاری رکھیں",
+    "continueGoogle": "Google کے ساتھ جاری رکھیں",
+    "signUpTitle": "اپنا اکاؤنٹ بنائیں",
+    "logInTitle": "خوش آمدید",
+    "forgot": "پاس ورڈ بھول گئے؟",
+    "noAccount": "نئے ہیں؟ اکاؤنٹ بنائیں",
+    "haveAccount": "پہلے سے اکاؤنٹ ہے؟ لاگ اِن کریں",
+    "invalidCredentials": "ای میل یا پاس ورڈ درست نہیں۔",
+    "checkInbox": "اپنا اِن باکس دیکھیں",
+    "sendLink": "ری سیٹ لنک بھیجیں",
+    "phoneTitle": "آپ کا نمبر کیا ہے؟",
+    "sendCode": "کوڈ بھیجیں",
+    "otpTitle": "کوڈ درج کریں",
+    "ageTitle": "آپ کب پیدا ہوئے؟",
+    "termsTitle": "چند بنیادی اصول",
+    "verifyTitle": "فوری سیلفی چیک",
+    "underReviewTitle": "جائزہ جاری ہے"
+  },
+  "onb": {
+    "basicsTitle": "بنیادی معلومات",
+    "interestsTitle": "آپ کو کیا پسند ہے؟",
+    "goalsTitle": "آپ اپنے سرکل سے کیا چاہتے ہیں؟",
+    "availabilityTitle": "آپ کب فارغ ہوتے ہیں؟",
+    "reviewTitle": "سب ٹھیک ہے؟",
+    "submit": "پول میں شامل ہوں",
+    "poolTitle": "آپ پول میں ہیں"
+  },
+  "profile": {
+    "title": "آپ کی پروفائل",
+    "language": "زبان",
+    "notifications": "اطلاعات",
+    "security": "سیکیورٹی",
+    "account": "اکاؤنٹ"
   }
 }

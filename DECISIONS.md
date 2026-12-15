@@ -41,3 +41,10 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-036 — Prompt bank has 120 (not 150) prompts** (30 per week-theme); the generator avoids repeats within a circle and the bank can grow by SQL insert.
 - **D-037 — `dev_mode` flag** gates `dev_promote_self()`; must be turned off before launch (PROGRESS Founder TODO #9).
 - **D-038 — Block checks in RLS use the security-definer `is_blocked_between()`**; a direct subquery on `blocks` fails for the blocked party (bug found by `test:rls`, fixed in 0008).
+- **D-040 — Flow order:** age gate → terms/consent → selfie verification → onboarding. Each gate is derived from profile columns (`date_of_birth`, `consented_at`, verification status, `onboarding_done`), so the app resumes correctly from any device.
+- **D-041 — Routing is centralised** in `AuthGate` (root layout) using pure functions `nextRoute` / `guardRedirect`; screens never navigate to the next gate themselves, they just refresh the profile.
+- **D-042 — Embeddings are mocked** (`mockEmbed`, hashed bag-of-words, 1024-d) behind `EmbeddingProvider`; a real provider is an Edge Function (needs deployment + `EMBEDDING_API_KEY`). Matching works either way.
+- **D-043 — Urdu coverage:** the auth/onboarding/profile headline strings are translated; remaining strings fall back to English until a native-speaker review (Founder TODO).
+- **D-044 — Apple/Google brand glyphs omitted** (icons must go through the lucide-only `Icon` wrapper); buttons are text-labelled.
+- **D-045 — Zod object-level refinements use `when: () => true`** so "passwords don't match" shows immediately instead of only after every other field is valid.
+- **D-046 — Password reset** uses the implicit/PKCE deep link `circlesync://reset-password` parsed by `parseAuthUrl`; the "request a reset" response never reveals whether the email exists.

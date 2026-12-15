@@ -9,7 +9,7 @@
 |-------|-------|
 | 0 Foundation & design system | done |
 | 1 Database & backend baseline | done |
-| 2 Auth, verification, onboarding, profile | not started |
+| 2 Auth, verification, onboarding, profile | done |
 | 3 Matching & Circle formation | not started |
 | 4 Daily ritual & reveal engine | not started |
 | 5 Thread, appreciation, notifications | not started |
@@ -52,12 +52,14 @@
 - Demo logins: `demo_1@circlesync.test` … `demo_40@circlesync.test`, password `Demo-Pass-123!` (demo only; `npm run demo:remove` deletes them).
 
 ## Phase 2 — Auth, verification, onboarding, profile
-- [ ] Welcome, sign-up (checklist, strength, confirm), log-in, forgot/reset, phone OTP, age gate, terms consent
-- [ ] Apple / Google sign-in (behind provider; needs Founder TODO)
-- [ ] Selfie capture + private upload + "under review" + dev auto-approve
-- [ ] Onboarding wizard (8 steps, autosave, resume)
-- [ ] Profile screen (12 avatars, reveal preview, settings)
-- [ ] `submit_onboarding` RPC + `embed-profile` function (mock embedding fallback)
+- [x] Auth screens: welcome (hero ring + value copy), sign up (checklist, strength meter, confirm, 3 consents), log in (eye toggle, forgot link), forgot/reset password (deep link), phone → OTP, age gate, terms consent (timestamp stored), Apple/Google buttons (Supabase OAuth; friendly message until configured)
+- [x] Selfie capture → private `selfies` bucket → `verifications` row; "under review" state; dev auto-approve flag (`app_config.dev_auto_approve_verification`, seeded ON); staff RPCs `admin_list_verifications` / `admin_review_verification`
+- [x] Onboarding wizard (7 steps, progress bar, autosave per step via `save_onboarding_draft`, resume at saved step), `submit_onboarding` RPC with mock embedding (EmbeddingProvider interface)
+- [x] "You're in the pool" screen (live count/position), `(main)` tabs shell
+- [x] Profile: avatar picker (12 SVG), real photo upload (private until Day 10), reveal-stage preview, language (en/ur + RTL), notifications + quiet hours, security (change password, sign out everywhere, delete account with type-to-confirm), export data
+- [x] Root `AuthGate` routing (pure `nextRoute`/`guardRedirect`, unit-tested)
+- [x] Verified live against the cloud DB: `npm run test:flow` (17 checks) and `npm run test:rls` (27 checks)
+- Not verifiable here (no device/emulator): on-screen visuals/screenshots; phone OTP needs an SMS provider; Apple/Google need provider setup (Founder TODO 4–5).
 
 ## Phase 3 — Matching & Circle formation
 - [ ] Pure TS `matching/` module + tests (deterministic, seeded)

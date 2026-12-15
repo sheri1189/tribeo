@@ -6,6 +6,8 @@ import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-goog
 import { NotoNastaliqUrdu_400Regular, NotoNastaliqUrdu_700Bold } from '@expo-google-fonts/noto-nastaliq-urdu';
 import { colors } from '@/theme/colors';
 import { AppProviders } from '@/components/AppProviders';
+import { AuthGate } from '@/features/auth/AuthGate';
+import { useAuth } from '@/features/auth/useAuth';
 import '@/i18n';
 
 void SplashScreen.preventAutoHideAsync();
@@ -18,10 +20,14 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded || error) void SplashScreen.hideAsync();
   }, [loaded, error]);
+  const init = useAuth((s) => s.init);
+  useEffect(() => init(), [init]);
   if (!loaded && !error) return null;
   return (
     <AppProviders>
+      <AuthGate>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'fade_from_bottom', animationDuration: 250 }} />
+      </AuthGate>
     </AppProviders>
   );
 }

@@ -35,3 +35,22 @@ jest.mock('expo-audio', () => ({
   requestRecordingPermissionsAsync: jest.fn(async () => ({ granted: true })),
   setAudioModeAsync: jest.fn(async () => undefined),
 }));
+
+// Unit tests never talk to Supabase; the real client starts auth timers that outlive the test run.
+jest.mock('@/lib/supabase', () => {
+  const chain: Record<string, unknown> = {};
+  const q = () => chain;
+  Object.assign(chain, { select: q, eq: q, order: q, update: q, insert: q, maybeSingle: async () => ({ data: null, error: null }), then: (r: (v: unknown) => void) => r({ data: [], error: null }) });
+  return {
+    supabase: {
+      from: () => chain,
+      rpc: async () => ({ data: null, error: null }),
+      auth: {
+        getSession: async () => ({ data: { session: null } }),
+        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => undefined } } }),
+        signOut: async () => ({ error: null }),
+      },
+      storage: { from: () => ({ upload: async () => ({ error: null }), createSignedUrl: async () => ({ data: null }) }) },
+    },
+  };
+});

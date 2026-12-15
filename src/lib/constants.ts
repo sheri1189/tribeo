@@ -16,3 +16,4 @@ export const LANGUAGES = [
   { code: 'ur', label: 'Urdu', native: 'اردو' },
 ] as const;
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];
+export const TERMS_VERSION = '2026-01';

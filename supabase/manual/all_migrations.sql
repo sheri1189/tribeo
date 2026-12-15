@@ -1,0 +1,1545 @@
+-- ===== 0001_extensions_config.sql =====
+-- 0001: extensions, enums, app_config and the Time Machine (effective_now)
+-- Safe on an empty database. Idempotent where practical.
+
+create extension if not exists pgcrypto;
+create extension if not exists vector with schema extensions;
+
+-- pg_cron / pg_net are optional (plan-dependent); jobs are skipped gracefully if unavailable.
+do $$ begin
+  begin create extension if not exists pg_cron; exception when others then raise notice 'pg_cron unavailable: %', sqlerrm; end;
+  begin create extension if not exists pg_net with schema extensions; exception when others then raise notice 'pg_net unavailable: %', sqlerrm; end;
+end $$;
+
+do $$ begin
+  create type user_role as enum ('user','moderator','admin');
+exception when duplicate_object then null; end $$;
+do $$ begin create type circle_type as enum ('mixed','women_only','men_only'); exception when duplicate_object then null; end $$;
+do $$ begin create type circle_status as enum ('forming','accepting','online_phase','season','permanent','paused','closed'); exception when duplicate_object then null; end $$;
+do $$ begin create type member_status as enum ('invited','active','paused','left','removed'); exception when duplicate_object then null; end $$;
+do $$ begin create type response_kind as enum ('text','voice','photo','video'); exception when duplicate_object then null; end $$;
+do $$ begin create type moderation_status as enum ('pending','approved','flagged','removed'); exception when duplicate_object then null; end $$;
+do $$ begin create type meetup_status as enum ('proposed','voting','confirmed','completed','cancelled'); exception when duplicate_object then null; end $$;
+do $$ begin create type report_status as enum ('open','reviewing','actioned','dismissed'); exception when duplicate_object then null; end $$;
+
+create table if not exists app_config (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz default now()
+);
+
+insert into app_config(key, value) values
+  ('time_multiplier', '1'),
+  ('ai_monthly_budget_usd', '200'),
+  ('ai_spend_month_usd', '0'),
+  ('ai_enabled', 'true'),
+  ('reveal_days', '{"voice":4,"photo":10,"video":30,"video_answers":20}'),
+  ('time_machine', '{"multiplier":1,"real_start":null,"base":null}'),
+  ('dev_mode', 'true'),
+  ('circle_size', '6'),
+  ('invite_hours', '48'),
+  ('prompt_window_hours', '24'),
+  ('prompt_expire_hours', '48')
+on conflict (key) do nothing;
+
+-- Single source of truth for "now" in SQL (mirrors src/lib/time.ts):
+--   effective = base + (real_now - real_start) * multiplier   |   real now() when the machine is unset.
+create or replace function effective_now() returns timestamptz
+language sql stable as $$
+  select coalesce(
+    (select case
+        when nullif(value->>'real_start','') is null or nullif(value->>'base','') is null then now()
+        else (value->>'base')::timestamptz
+             + (now() - (value->>'real_start')::timestamptz) * ((value->>'multiplier')::float8)
+      end
+     from app_config where key = 'time_machine'),
+    now());
+$$;
+
+create or replace function reveal_day(p_key text) returns int
+language sql stable as $$
+  select coalesce((select (value->>p_key)::int from app_config where key = 'reveal_days'),
+    case p_key when 'voice' then 4 when 'photo' then 10 when 'video' then 30 when 'video_answers' then 20 end);
+$$;
+
+create or replace function config_int(p_key text, p_default int) returns int
+language sql stable as $$
+  select coalesce((select (value #>> '{}')::int from app_config where key = p_key), p_default);
+$$;
+
+
+-- ===== 0002_schema.sql =====
+-- 0002: core schema (Section 11.1) + the small additions the build needs (documented in DECISIONS.md D-030..)
+
+create table if not exists cities (
+  id uuid primary key default gen_random_uuid(),
+  name text not null, country text not null, timezone text not null,
+  is_open boolean default false, pool_target int default 60,
+  unique (name, country)
+);
+
+create table if not exists interests_catalog (
+  slug text primary key, label text not null, category text not null, sort int default 0
+);
+
+create table if not exists profiles (
+  id uuid primary key references auth.users on delete cascade,
+  role user_role default 'user',
+  first_name text not null default '',
+  date_of_birth date,                       -- nullable until the age gate step
+  gender text check (gender in ('woman','man','non_binary','prefer_not')),
+  phone text,
+  city_id uuid references cities,
+  languages text[] default '{en}',
+  language text default 'en',
+  pronouns text,
+  avatar_key text,
+  photo_path text,                           -- real photo, locked until the reveal day
+  circle_pref circle_type default 'mixed',
+  age_pref_range int default 8,
+  interests text[] default '{}',
+  interest_text text,
+  goals text[] default '{}',
+  personality jsonb,
+  values_vec jsonb,
+  availability jsonb,
+  budget_band text,
+  notify_time time default '19:00',
+  timezone text default 'UTC',
+  quiet_start time default '22:00',
+  quiet_end time default '08:00',
+  notif_prefs jsonb default '{"prompt":true,"answered":true,"appreciation":true,"nudge":true,"meetup":true,"circle":true}',
+  interest_embedding extensions.vector(1024),
+  verified boolean default false,
+  verified_at timestamptz,
+  onboarding_done boolean default false,
+  onboarding_step int default 0,
+  onboarding_draft jsonb default '{}',
+  consented_at timestamptz,
+  terms_version text,
+  status text default 'active' check (status in ('active','paused','banned','suspended','deleted')),
+  strikes int default 0,
+  suspended_until timestamptz,
+  is_demo boolean default false,
+  created_at timestamptz default now()
+);
+create index if not exists profiles_city_idx on profiles (city_id);
+create index if not exists profiles_demo_idx on profiles (is_demo) where is_demo;
+create index if not exists profiles_embedding_idx on profiles using ivfflat (interest_embedding extensions.vector_cosine_ops) with (lists = 100);
+
+create table if not exists verifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references profiles on delete cascade,
+  selfie_path text not null, status text default 'pending' check (status in ('pending','approved','rejected')),
+  reviewed_by uuid, reviewed_at timestamptz, note text,
+  created_at timestamptz default now()
+);
+
+create table if not exists match_pool (
+  user_id uuid primary key references profiles on delete cascade,
+  city_id uuid references cities, joined_at timestamptz default now(), declines int default 0, priority int default 0
+);
+
+create table if not exists circles (
+  id uuid primary key default gen_random_uuid(),
+  name text, city_id uuid references cities, type circle_type default 'mixed',
+  status circle_status default 'forming',
+  started_at timestamptz, video_unlocks_at timestamptz,
+  invite_deadline timestamptz,
+  backfill_until timestamptz,
+  season_starts_on date, vibe jsonb,
+  permanent_votes jsonb default '{}',
+  graduated_at timestamptz,
+  is_demo boolean default false,
+  created_at timestamptz default now()
+);
+
+create table if not exists circle_members (
+  circle_id uuid references circles on delete cascade,
+  user_id uuid references profiles on delete cascade,
+  status member_status default 'invited',
+  joined_at timestamptz, accepted_at timestamptz, declined_at timestamptz, paused_until timestamptz,
+  why_fit text, shared_interests text[] default '{}',
+  last_active_at timestamptz,
+  primary key (circle_id, user_id)
+);
+create index if not exists circle_members_user_idx on circle_members (user_id);
+
+create table if not exists prompts_bank (
+  id uuid primary key default gen_random_uuid(), text text not null unique, theme text, week int,
+  allowed_kinds response_kind[] default '{text,voice,photo}', intensity int default 1, active boolean default true
+);
+
+create table if not exists daily_prompts (
+  id uuid primary key default gen_random_uuid(),
+  circle_id uuid references circles on delete cascade,
+  day_number int not null, host_id uuid references profiles on delete set null,
+  text text not null, source text default 'ai' check (source in ('ai','bank','host')),
+  theme text,
+  allowed_kinds response_kind[] default '{text,voice,photo}',
+  drops_at timestamptz not null, expires_at timestamptz not null,
+  unique (circle_id, day_number)
+);
+
+create table if not exists responses (
+  id uuid primary key default gen_random_uuid(),
+  prompt_id uuid references daily_prompts on delete cascade,
+  circle_id uuid references circles on delete cascade,
+  user_id uuid references profiles on delete cascade,
+  kind response_kind not null,
+  body text, media_path text, duration_sec int, transcript text,
+  is_late boolean default false,
+  moderation moderation_status default 'pending',
+  created_at timestamptz default effective_now(),
+  unique (prompt_id, user_id)
+);
+create index if not exists responses_prompt_idx on responses (prompt_id);
+
+create table if not exists appreciation_notes (
+  id uuid primary key default gen_random_uuid(),
+  response_id uuid references responses on delete cascade,
+  from_user uuid references profiles on delete cascade, to_user uuid references profiles on delete cascade,
+  note text check (char_length(note) <= 140), created_at timestamptz default effective_now(),
+  read_at timestamptz,
+  unique (response_id, from_user)
+);
+
+create table if not exists circle_messages (
+  id uuid primary key default gen_random_uuid(),
+  circle_id uuid references circles on delete cascade,
+  user_id uuid references profiles on delete set null, kind text default 'text' check (kind in ('text','voice','system')),
+  body text, media_path text, reply_to uuid references circle_messages,
+  moderation moderation_status default 'pending',
+  deleted_at timestamptz,
+  created_at timestamptz default effective_now()
+);
+create index if not exists circle_messages_idx on circle_messages (circle_id, created_at desc);
+
+create table if not exists video_sessions (
+  id uuid primary key default gen_random_uuid(), circle_id uuid references circles,
+  room_name text, started_at timestamptz, ended_at timestamptz, participants jsonb
+);
+
+create table if not exists seasons (
+  id uuid primary key default gen_random_uuid(), circle_id uuid references circles on delete cascade,
+  status text default 'voting', starts_on date, week_count int default 8,
+  votes jsonb default '{}', created_at timestamptz default now()
+);
+
+create table if not exists cafes (
+  id uuid primary key default gen_random_uuid(), city_id uuid references cities,
+  name text not null, address text, lat double precision, lng double precision,
+  price_band text, tags text[], is_partner boolean default false, offer text,
+  opening_hours jsonb, capacity int default 8, qr_secret text, active boolean default true,
+  unique (city_id, name)
+);
+
+create table if not exists meetups (
+  id uuid primary key default gen_random_uuid(), season_id uuid references seasons on delete cascade,
+  circle_id uuid references circles, week_no int not null, theme text,
+  cafe_id uuid references cafes, options jsonb,
+  scheduled_at timestamptz, status meetup_status default 'proposed',
+  activity_deck jsonb, unique (season_id, week_no)
+);
+
+create table if not exists meetup_rsvps (
+  meetup_id uuid references meetups on delete cascade, user_id uuid references profiles on delete cascade,
+  response text check (response in ('going','maybe','no')), checked_in_at timestamptz,
+  safety_pulse smallint, mood smallint, note text, primary key (meetup_id, user_id)
+);
+
+create table if not exists trusted_contacts (
+  id uuid primary key default gen_random_uuid(), user_id uuid references profiles on delete cascade,
+  name text, phone text
+);
+
+create table if not exists blocks (
+  blocker uuid references profiles on delete cascade, blocked uuid references profiles on delete cascade,
+  created_at timestamptz default now(), primary key (blocker, blocked)
+);
+
+create table if not exists reports (
+  id uuid primary key default gen_random_uuid(), reporter uuid references profiles on delete set null, target_user uuid references profiles on delete set null,
+  target_type text, target_id uuid, reason text, details text,
+  status report_status default 'open', handled_by uuid, resolution text, created_at timestamptz default now()
+);
+
+create table if not exists moderation_events (
+  id uuid primary key default gen_random_uuid(), user_id uuid, content_type text, content_id uuid,
+  provider text, categories jsonb, severity smallint, action text, created_at timestamptz default now()
+);
+
+create table if not exists feedback (
+  id uuid primary key default gen_random_uuid(), user_id uuid references profiles on delete cascade, circle_id uuid references circles on delete cascade,
+  moment text, closeness smallint, would_meet_again jsonb, note text, created_at timestamptz default now()
+);
+
+create table if not exists circle_health (
+  circle_id uuid references circles on delete cascade, day date, score smallint, signals jsonb, primary key (circle_id, day)
+);
+
+create table if not exists subscriptions (
+  user_id uuid primary key references profiles on delete cascade,
+  plan text, status text, provider text, current_period_end timestamptz, entitlements jsonb, updated_at timestamptz default now()
+);
+
+create table if not exists season_passes (
+  id uuid primary key default gen_random_uuid(), user_id uuid references profiles on delete set null, season_id uuid references seasons,
+  amount_cents int, currency text, provider text, provider_ref text, status text, created_at timestamptz default now()
+);
+
+create table if not exists device_tokens (
+  user_id uuid references profiles on delete cascade, token text primary key, platform text, updated_at timestamptz default now()
+);
+
+create table if not exists notifications (
+  id uuid primary key default gen_random_uuid(), user_id uuid references profiles on delete cascade,
+  type text, category text default 'circle', title text, body text, data jsonb default '{}',
+  dedupe_key text,
+  send_at timestamptz default effective_now(), sent_at timestamptz, read_at timestamptz,
+  unique (user_id, dedupe_key)
+);
+create index if not exists notifications_user_idx on notifications (user_id, send_at desc);
+
+create table if not exists ai_jobs (
+  id uuid primary key default gen_random_uuid(), job_type text, model text, input_tokens int, output_tokens int,
+  latency_ms int, cost_usd numeric(10,4), status text, error text, created_at timestamptz default now()
+);
+
+create table if not exists memory_items (
+  id uuid primary key default gen_random_uuid(), circle_id uuid references circles on delete cascade,
+  kind text, ref_id uuid, caption text, created_at timestamptz default now()
+);
+
+create table if not exists matching_runs (
+  id uuid primary key default gen_random_uuid(), city_id uuid references cities,
+  status text default 'requested', requested_by uuid, result jsonb, created_at timestamptz default now(), finished_at timestamptz
+);
+
+create table if not exists pricing (
+  id uuid primary key default gen_random_uuid(), country text not null, product text not null,
+  currency text not null, amount_cents int not null, unique (country, product)
+);
+
+
+-- ===== 0003_functions.sql =====
+-- 0003: helper functions used by RLS policies and RPCs. All SECURITY DEFINER helpers pin search_path.
+
+create or replace function is_staff() returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from profiles where id = auth.uid() and role in ('moderator','admin') and status <> 'banned');
+$$;
+
+create or replace function is_admin() returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from profiles where id = auth.uid() and role = 'admin' and status <> 'banned');
+$$;
+
+create or replace function is_circle_member(c uuid) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from circle_members m where m.circle_id = c and m.user_id = auth.uid() and m.status in ('invited','active','paused'));
+$$;
+
+create or replace function is_active_member(c uuid) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from circle_members m where m.circle_id = c and m.user_id = auth.uid() and m.status in ('active','paused'));
+$$;
+
+create or replace function has_answered(p uuid) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from responses r where r.prompt_id = p and r.user_id = auth.uid());
+$$;
+
+create or replace function is_blocked_between(a uuid, b uuid) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from blocks x where (x.blocker = a and x.blocked = b) or (x.blocker = b and x.blocked = a));
+$$;
+
+-- Day 1 is the day the circle started (effective time). 0 before start.
+create or replace function circle_day(c uuid) returns int language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce((select case when ci.started_at is null or effective_now() < ci.started_at then 0
+                      else floor(extract(epoch from (effective_now() - ci.started_at)) / 86400)::int + 1 end
+                   from circles ci where ci.id = c), 0);
+$$;
+
+-- Can the current user see `owner`'s real photo? Only circle-mates once the circle has reached the reveal day.
+create or replace function photo_visible_to_me(owner uuid) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select owner = auth.uid() or exists (
+    select 1
+    from circle_members a
+    join circle_members b on b.circle_id = a.circle_id
+    join circles c on c.id = a.circle_id
+    where a.user_id = auth.uid() and b.user_id = owner
+      and a.status in ('active','paused') and b.status in ('active','paused')
+      and circle_day(c.id) >= reveal_day('photo')
+      and not is_blocked_between(auth.uid(), owner));
+$$;
+
+-- Can the current user read media object `obj_name` that belongs to a response or a thread message?
+create or replace function media_readable(obj_name text) returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (
+    select 1 from responses r
+    where r.media_path = obj_name
+      and (r.user_id = auth.uid()
+           or (is_active_member(r.circle_id) and has_answered(r.prompt_id) and r.moderation = 'approved'
+               and not is_blocked_between(auth.uid(), r.user_id))))
+  or exists (
+    select 1 from circle_messages m
+    where m.media_path = obj_name and m.deleted_at is null
+      and (m.user_id = auth.uid()
+           or (is_active_member(m.circle_id) and m.moderation = 'approved' and not is_blocked_between(auth.uid(), m.user_id))));
+$$;
+
+-- Text moderation fast path (rules). Severity: 0 clean, 1 log only, 2 hold for review, 3 hold + escalate.
+-- `contact_info` is true when a phone/email/URL/social handle is present; it is only *blocking* before the photo-reveal day.
+create or replace function moderation_screen(p_text text, p_day int, out severity int, out categories text[], out contact_info boolean)
+language plpgsql immutable as $$
+declare t text := lower(coalesce(p_text, ''));
+begin
+  severity := 0; categories := '{}'; contact_info := false;
+  if t ~ '(\+?\d[\d\s\-\(\)\.]{7,}\d)' or t ~ '[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}'
+     or t ~ '(https?://|www\.)\S+' or t ~ '\m[a-z0-9\-]+\.(com|net|org|io|me|co|pk|app|ly)\M'
+     or t ~ '(^|\s)@[a-z0-9_.]{3,}'
+     or t ~ '\m(whatsapp|whats app|insta|instagram|snap|snapchat|telegram|facebook|tiktok|signal|dm me|text me|call me)\M' then
+    contact_info := true; categories := array_append(categories, 'contact_info');
+    severity := greatest(severity, 1);
+  end if;
+  if t ~ '\m(bitcoin|crypto|forex|western union|easypaisa|jazzcash|bank account|paypal|cashapp|gift ?card|send me money|invest with)\M' then
+    categories := array_append(categories, 'scam'); severity := greatest(severity, 2);
+  end if;
+  if t ~ '\m(slut|whore|bitch|faggot|nigger|retard|kys|kill yourself)\M' then
+    categories := array_append(categories, 'harassment'); severity := greatest(severity, 2);
+  end if;
+  if t ~ '\m(nude|nudes|horny|dick|pussy|sexting)\M' then
+    categories := array_append(categories, 'sexual'); severity := greatest(severity, 2);
+  end if;
+  if t ~ '(i''?ll kill you|i will kill you|rape you|i know where you live)' then
+    categories := array_append(categories, 'threat'); severity := 3;
+  end if;
+  if t ~ '\m(kill myself|suicide|end my life|want to die|self[- ]harm)\M' then
+    categories := array_append(categories, 'self_harm'); severity := greatest(severity, 3);
+  end if;
+end $$;
+
+-- ---- Triggers ----------------------------------------------------------------------------------------------------
+
+-- New auth user -> profile row. first name comes from sign-up metadata when present.
+create or replace function handle_new_user() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  insert into profiles (id, first_name, phone, language, is_demo)
+  values (
+    new.id,
+    left(coalesce(nullif(trim(new.raw_user_meta_data->>'first_name'), ''), ''), 30),
+    new.phone,
+    case when new.raw_user_meta_data->>'language' = 'ur' then 'ur' else 'en' end,
+    coalesce((new.raw_user_meta_data->>'is_demo')::boolean, false)
+  ) on conflict (id) do nothing;
+  return new;
+end $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users for each row execute function handle_new_user();
+
+-- Direct client updates (role = authenticated) may never touch trust/identity columns. Security-definer RPCs run as
+-- the owner (current_user = postgres) and are therefore allowed to.
+create or replace function protect_profile_columns() returns trigger language plpgsql as $$
+begin
+  if current_user in ('authenticated', 'anon') then
+    new.id := old.id;
+    new.role := old.role;
+    new.verified := old.verified;
+    new.verified_at := old.verified_at;
+    new.status := old.status;
+    new.strikes := old.strikes;
+    new.suspended_until := old.suspended_until;
+    new.is_demo := old.is_demo;
+    new.created_at := old.created_at;
+    new.interest_embedding := old.interest_embedding;
+    new.onboarding_done := old.onboarding_done;
+    new.consented_at := old.consented_at;
+    new.terms_version := old.terms_version;
+  end if;
+  return new;
+end $$;
+drop trigger if exists profiles_protect on profiles;
+create trigger profiles_protect before update on profiles for each row execute function protect_profile_columns();
+
+
+-- ===== 0004_rls.sql =====
+-- 0004: Row Level Security on EVERY table (Section 11.2). Default deny; policies are explicit.
+
+alter table app_config enable row level security;
+alter table cities enable row level security;
+alter table interests_catalog enable row level security;
+alter table profiles enable row level security;
+alter table verifications enable row level security;
+alter table match_pool enable row level security;
+alter table circles enable row level security;
+alter table circle_members enable row level security;
+alter table prompts_bank enable row level security;
+alter table daily_prompts enable row level security;
+alter table responses enable row level security;
+alter table appreciation_notes enable row level security;
+alter table circle_messages enable row level security;
+alter table video_sessions enable row level security;
+alter table seasons enable row level security;
+alter table cafes enable row level security;
+alter table meetups enable row level security;
+alter table meetup_rsvps enable row level security;
+alter table trusted_contacts enable row level security;
+alter table blocks enable row level security;
+alter table reports enable row level security;
+alter table moderation_events enable row level security;
+alter table feedback enable row level security;
+alter table circle_health enable row level security;
+alter table subscriptions enable row level security;
+alter table season_passes enable row level security;
+alter table device_tokens enable row level security;
+alter table notifications enable row level security;
+alter table ai_jobs enable row level security;
+alter table memory_items enable row level security;
+alter table matching_runs enable row level security;
+alter table pricing enable row level security;
+
+-- Clean slate so the migration is re-runnable.
+do $$ declare r record; begin
+  for r in select schemaname, tablename, policyname from pg_policies where schemaname = 'public' loop
+    execute format('drop policy if exists %I on %I.%I', r.policyname, r.schemaname, r.tablename);
+  end loop;
+end $$;
+
+-- Reference data
+create policy app_config_read on app_config for select to authenticated using (key not like 'secret\_%');
+create policy cities_read on cities for select to authenticated using (true);
+create policy interests_read on interests_catalog for select to authenticated using (true);
+create policy cafes_read on cafes for select to authenticated using (active);
+create policy pricing_read on pricing for select to authenticated using (true);
+
+-- profiles: own full row; staff read all. Circle-mates only via circle_member_public.
+create policy profiles_select_own on profiles for select to authenticated using (id = auth.uid() or is_staff());
+create policy profiles_update_own on profiles for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
+
+-- match_pool / circles / members
+create policy match_pool_own on match_pool for select to authenticated using (user_id = auth.uid() or is_staff());
+create policy circles_select on circles for select to authenticated using (is_circle_member(id) or is_staff());
+create policy circle_members_select on circle_members for select to authenticated
+  using (user_id = auth.uid() or is_circle_member(circle_id) or is_staff());
+
+-- prompts: members only, and only once dropped (no peeking at tomorrow's question)
+create policy daily_prompts_select on daily_prompts for select to authenticated
+  using ((is_active_member(circle_id) and drops_at <= effective_now()) or is_staff());
+
+-- THE core rule: hidden until you answer. Own rows always; others' only if you are an active member, you answered
+-- that prompt, the content is approved, and there is no block between you.
+create policy responses_select on responses for select to authenticated using (
+  user_id = auth.uid()
+  or ( is_active_member(circle_id) and has_answered(prompt_id) and moderation = 'approved'
+       and not exists (select 1 from blocks b where (b.blocker = auth.uid() and b.blocked = user_id) or (b.blocker = user_id and b.blocked = auth.uid())) )
+);
+-- NOTE: no INSERT/UPDATE/DELETE policy on responses. Writes go through submit_response() (late flag, moderation,
+-- contact-info blocking). Granting a raw insert policy would let clients self-approve content.
+
+create policy appreciation_select on appreciation_notes for select to authenticated using (to_user = auth.uid() or from_user = auth.uid());
+
+create policy circle_messages_select on circle_messages for select to authenticated using (
+  is_active_member(circle_id)
+  and (user_id = auth.uid() or (moderation = 'approved' and not is_blocked_between(auth.uid(), user_id)) or user_id is null)
+);
+
+create policy video_sessions_select on video_sessions for select to authenticated using (is_active_member(circle_id));
+create policy seasons_select on seasons for select to authenticated using (is_active_member(circle_id) or is_staff());
+create policy meetups_select on meetups for select to authenticated using (is_active_member(circle_id) or is_staff());
+create policy meetup_rsvps_own on meetup_rsvps for select to authenticated using (user_id = auth.uid());
+create policy memory_items_select on memory_items for select to authenticated using (is_active_member(circle_id));
+
+create policy trusted_contacts_all on trusted_contacts for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy blocks_select on blocks for select to authenticated using (blocker = auth.uid());
+create policy blocks_delete on blocks for delete to authenticated using (blocker = auth.uid());
+create policy feedback_own_insert on feedback for insert to authenticated with check (user_id = auth.uid());
+create policy feedback_own_select on feedback for select to authenticated using (user_id = auth.uid());
+create policy subscriptions_own on subscriptions for select to authenticated using (user_id = auth.uid());
+create policy season_passes_own on season_passes for select to authenticated using (user_id = auth.uid());
+create policy device_tokens_all on device_tokens for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy notifications_own on notifications for select to authenticated using (user_id = auth.uid());
+
+-- No client policies at all (deny): verifications, reports, moderation_events, ai_jobs, circle_health,
+-- prompts_bank, matching_runs. Staff reach them only through admin_* RPCs.
+
+-- Circle-mate directory: first name, avatar, interests; real photo only after the reveal day. SECURITY DEFINER view
+-- (owner bypasses RLS) with the visibility rule baked into the WHERE clause.
+create or replace view circle_member_public with (security_invoker = false) as
+select
+  cm.circle_id,
+  p.id as user_id,
+  p.first_name,
+  p.avatar_key,
+  p.interests,
+  cm.shared_interests,
+  cm.why_fit,
+  cm.status,
+  cm.joined_at,
+  (p.id = auth.uid()) as is_me,
+  case when photo_visible_to_me(p.id) then p.photo_path else null end as photo_path,
+  (p.photo_path is not null) as has_photo
+from circle_members cm
+join profiles p on p.id = cm.user_id
+where cm.status in ('invited','active','paused')
+  and exists (select 1 from circle_members me where me.circle_id = cm.circle_id and me.user_id = auth.uid() and me.status in ('invited','active','paused'))
+  and (p.id = auth.uid() or not is_blocked_between(auth.uid(), p.id));
+
+-- ---- Realtime (RLS applies per subscriber) --------------------------------------------------------------------------
+do $$ begin
+  begin alter publication supabase_realtime add table circle_messages; exception when others then null; end;
+  begin alter publication supabase_realtime add table responses; exception when others then null; end;
+  begin alter publication supabase_realtime add table notifications; exception when others then null; end;
+  begin alter publication supabase_realtime add table daily_prompts; exception when others then null; end;
+  begin alter publication supabase_realtime add table circle_members; exception when others then null; end;
+  begin alter publication supabase_realtime add table appreciation_notes; exception when others then null; end;
+end $$;
+
+-- ---- Privileges ---------------------------------------------------------------------------------------------------
+-- anon gets nothing. authenticated is constrained by RLS above.
+revoke all on all tables in schema public from anon;
+revoke all on all sequences in schema public from anon;
+revoke all on all functions in schema public from anon, public;
+alter default privileges in schema public revoke all on tables from anon;
+alter default privileges in schema public revoke execute on functions from anon, public;
+grant select on circle_member_public to authenticated;
+
+-- Clients may only INSERT/UPDATE/DELETE where a policy exists; tighten the grants to match intent.
+revoke insert, update, delete, truncate on all tables in schema public from authenticated;
+grant update on profiles to authenticated;
+grant insert on feedback to authenticated;
+grant delete on blocks to authenticated;
+grant insert, update, delete on trusted_contacts to authenticated;
+grant insert, update, delete on device_tokens to authenticated;
+grant execute on function effective_now(), reveal_day(text), config_int(text,int), is_staff(), is_admin(), is_circle_member(uuid),
+  is_active_member(uuid), has_answered(uuid), is_blocked_between(uuid,uuid), circle_day(uuid), photo_visible_to_me(uuid),
+  media_readable(text) to authenticated;
+
+
+-- ===== 0005_storage.sql =====
+-- 0005: private media buckets + policies. Signed URLs only (no public buckets).
+-- Path conventions:
+--   selfies   {user_id}/{uuid}.jpg                 (owner can upload; ONLY staff can read)
+--   photos    {user_id}/{uuid}.jpg                 (real profile photo; circle-mates can read after the reveal day)
+--   responses {circle_id}/{user_id}/{uuid}.ext     (photo/video answers; hidden until the reader has answered)
+--   voice     {circle_id}/{user_id}/{uuid}.m4a     (voice answers & thread voice notes; same rule as responses)
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
+  ('selfies',   'selfies',   false, 5242880,  array['image/jpeg','image/png','image/webp']),
+  ('photos',    'photos',    false, 5242880,  array['image/jpeg','image/png','image/webp']),
+  ('responses', 'responses', false, 31457280, array['image/jpeg','image/png','image/webp','video/mp4','video/quicktime']),
+  ('voice',     'voice',     false, 10485760, array['audio/mp4','audio/m4a','audio/x-m4a','audio/mpeg','audio/aac','audio/webm','audio/wav','audio/3gpp','audio/ogg'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+do $$ declare r record; begin
+  for r in select policyname from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname like 'cs\_%' loop
+    execute format('drop policy if exists %I on storage.objects', r.policyname);
+  end loop;
+end $$;
+
+-- selfies: owner uploads/replaces/deletes; staff (admin/moderator) read. Nobody else — not even the owner — reads.
+create policy cs_selfies_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'selfies' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy cs_selfies_update on storage.objects for update to authenticated
+  using (bucket_id = 'selfies' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy cs_selfies_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'selfies' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy cs_selfies_staff_read on storage.objects for select to authenticated
+  using (bucket_id = 'selfies' and public.is_staff());
+
+-- photos: owner manages; circle-mates read only once the circle reached the photo-reveal day.
+create policy cs_photos_insert on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy cs_photos_update on storage.objects for update to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy cs_photos_delete on storage.objects for delete to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy cs_photos_read on storage.objects for select to authenticated
+  using (bucket_id = 'photos' and public.photo_visible_to_me(((storage.foldername(name))[1])::uuid));
+
+-- responses + voice: write into your own circle/user folder; read = own, or "answered + approved" via media_readable().
+create policy cs_media_insert on storage.objects for insert to authenticated
+  with check (bucket_id in ('responses','voice')
+              and (storage.foldername(name))[2] = auth.uid()::text
+              and public.is_active_member(((storage.foldername(name))[1])::uuid));
+create policy cs_media_delete on storage.objects for delete to authenticated
+  using (bucket_id in ('responses','voice') and (storage.foldername(name))[2] = auth.uid()::text);
+create policy cs_media_read on storage.objects for select to authenticated
+  using (bucket_id in ('responses','voice')
+         and ((storage.foldername(name))[2] = auth.uid()::text or public.media_readable(name)));
+
+
+-- ===== 0006_rpc_core.sql =====
+-- 0006: client-facing RPCs (Section 12). Every function is SECURITY DEFINER with a pinned search_path and validates
+-- its inputs server-side. Errors are raised as short machine codes (e.g. 'contact_info_blocked') for the client to map.
+
+alter table profiles drop constraint if exists profiles_adult;
+alter table profiles add constraint profiles_adult check (date_of_birth is null or date_of_birth <= (current_date - interval '18 years'));
+
+-- ---- internal helpers ----------------------------------------------------------------------------------------------
+
+create or replace function notify_user(p_user uuid, p_type text, p_category text, p_title text, p_body text,
+  p_data jsonb default '{}', p_dedupe text default null, p_send_at timestamptz default null)
+returns void language sql security definer set search_path = public, pg_temp as $$
+  insert into notifications (user_id, type, category, title, body, data, dedupe_key, send_at)
+  values (p_user, p_type, p_category, p_title, p_body, coalesce(p_data, '{}'), p_dedupe, coalesce(p_send_at, effective_now()))
+  on conflict (user_id, dedupe_key) do nothing;
+$$;
+
+create or replace function system_message(p_circle uuid, p_body text) returns void
+language sql security definer set search_path = public, pg_temp as $$
+  insert into circle_messages (circle_id, user_id, kind, body, moderation) values (p_circle, null, 'system', p_body, 'approved');
+$$;
+
+create or replace function require_user() returns uuid language plpgsql stable as $$
+declare u uuid := auth.uid();
+begin
+  if u is null then raise exception 'not_authenticated'; end if;
+  return u;
+end $$;
+
+-- ---- time machine --------------------------------------------------------------------------------------------------
+
+create or replace function get_time_state() returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select jsonb_build_object(
+    'multiplier', coalesce((value->>'multiplier')::float8, 1),
+    'real_start', value->>'real_start',
+    'base', value->>'base',
+    'now', effective_now(),
+    'dev_mode', coalesce((select (value #>> '{}')::boolean from app_config where key = 'dev_mode'), false))
+  from app_config where key = 'time_machine';
+$$;
+
+-- p_multiplier: simulated seconds per real second (720 => "1 day = 2 minutes"). p_jump_days: skip forward instantly.
+create or replace function admin_set_time_multiplier(p_multiplier numeric, p_jump_days numeric default 0) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_now timestamptz;
+begin
+  if not is_admin() then raise exception 'forbidden'; end if;
+  if p_multiplier is null or p_multiplier < 1 or p_multiplier > 100000 then raise exception 'invalid_multiplier'; end if;
+  if p_jump_days < 0 or p_jump_days > 400 then raise exception 'invalid_jump'; end if;
+  v_now := effective_now() + make_interval(secs => (p_jump_days * 86400)::float8);
+  update app_config set value = jsonb_build_object('multiplier', p_multiplier, 'real_start', now(), 'base', v_now), updated_at = now()
+    where key = 'time_machine';
+  update app_config set value = to_jsonb(p_multiplier), updated_at = now() where key = 'time_multiplier';
+  return get_time_state();
+end $$;
+
+create or replace function admin_reset_time() returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not is_admin() then raise exception 'forbidden'; end if;
+  update app_config set value = '{"multiplier":1,"real_start":null,"base":null}', updated_at = now() where key = 'time_machine';
+  update app_config set value = '1', updated_at = now() where key = 'time_multiplier';
+  return get_time_state();
+end $$;
+
+-- Dev convenience: lets a tester promote their own account while app_config.dev_mode = true. MUST be switched off
+-- before launch (docs/LAUNCH_CHECKLIST.md): `update app_config set value='false' where key='dev_mode'`.
+create or replace function dev_promote_self() returns text language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  if not coalesce((select (value #>> '{}')::boolean from app_config where key = 'dev_mode'), false) then raise exception 'dev_mode_off'; end if;
+  update profiles set role = 'admin' where id = u;
+  return 'admin';
+end $$;
+
+-- ---- onboarding ---------------------------------------------------------------------------------------------------
+
+create or replace function save_onboarding_draft(p_step int, p_data jsonb) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  update profiles set onboarding_step = greatest(0, least(p_step, 20)),
+    onboarding_draft = coalesce(onboarding_draft, '{}') || coalesce(p_data, '{}') where id = u;
+end $$;
+
+create or replace function record_consent(p_terms_version text) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  update profiles set consented_at = now(), terms_version = left(coalesce(p_terms_version, 'v1'), 20) where id = u;
+end $$;
+
+create or replace function set_date_of_birth(p_dob date) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  if p_dob is null or p_dob > current_date - interval '18 years' then raise exception 'underage'; end if;
+  if p_dob < current_date - interval '110 years' then raise exception 'invalid_dob'; end if;
+  update profiles set date_of_birth = p_dob where id = u;
+end $$;
+
+create or replace function submit_verification(p_selfie_path text) returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); v_auto boolean;
+begin
+  if p_selfie_path is null or p_selfie_path not like u::text || '/%' then raise exception 'invalid_path'; end if;
+  insert into verifications (user_id, selfie_path) values (u, p_selfie_path);
+  -- Dev auto-approve flag (Section: "temporary dev auto-approve flag"). Real review happens in the admin queue.
+  v_auto := coalesce((select (value #>> '{}')::boolean from app_config where key = 'dev_auto_approve_verification'), false);
+  if v_auto then
+    update verifications set status = 'approved', reviewed_at = now() where user_id = u and status = 'pending';
+    update profiles set verified = true, verified_at = now() where id = u;
+    return 'approved';
+  end if;
+  return 'pending';
+end $$;
+
+create or replace function get_verification_status() returns text
+language sql stable security definer set search_path = public, pg_temp as $$
+  select case when (select verified from profiles where id = auth.uid()) then 'approved'
+              else coalesce((select status from verifications where user_id = auth.uid() order by created_at desc limit 1), 'none') end;
+$$;
+
+create or replace function submit_onboarding(p_payload jsonb, p_embedding float8[] default null) returns jsonb
+language plpgsql security definer set search_path = public, extensions, pg_temp as $$
+declare
+  u uuid := require_user();
+  pr profiles%rowtype;
+  v_first text := trim(p_payload->>'first_name');
+  v_city uuid := nullif(p_payload->>'city_id', '')::uuid;
+  v_interests text[] := coalesce(array(select jsonb_array_elements_text(p_payload->'interests')), '{}');
+  v_goals text[] := coalesce(array(select jsonb_array_elements_text(p_payload->'goals')), '{}');
+  v_langs text[] := coalesce(array(select jsonb_array_elements_text(p_payload->'languages')), '{en}');
+  v_gender text := p_payload->>'gender';
+  v_pref circle_type := coalesce(nullif(p_payload->>'circle_pref', '')::circle_type, 'mixed');
+begin
+  select * into pr from profiles where id = u;
+  if pr.date_of_birth is null then raise exception 'dob_required'; end if;
+  if pr.consented_at is null then raise exception 'consent_required'; end if;
+  if v_first is null or char_length(v_first) < 2 or char_length(v_first) > 30 then raise exception 'invalid_first_name'; end if;
+  if v_city is null or not exists (select 1 from cities where id = v_city) then raise exception 'invalid_city'; end if;
+  if coalesce(array_length(v_interests, 1), 0) < 5 or array_length(v_interests, 1) > 12 then raise exception 'invalid_interests'; end if;
+  if coalesce(array_length(v_goals, 1), 0) < 1 then raise exception 'invalid_goals'; end if;
+  if v_pref = 'women_only' and coalesce(v_gender, '') <> 'woman' then raise exception 'circle_type_gender_mismatch'; end if;
+  if v_pref = 'men_only' and coalesce(v_gender, '') <> 'man' then raise exception 'circle_type_gender_mismatch'; end if;
+  if p_embedding is not null and array_length(p_embedding, 1) <> 1024 then raise exception 'invalid_embedding'; end if;
+
+  update profiles set
+    first_name = v_first, city_id = v_city, languages = v_langs, pronouns = left(p_payload->>'pronouns', 30),
+    avatar_key = coalesce(p_payload->>'avatar_key', avatar_key), gender = v_gender, circle_pref = v_pref,
+    age_pref_range = coalesce((p_payload->>'age_pref_range')::int, 8), interests = v_interests,
+    interest_text = left(p_payload->>'interest_text', 120), goals = v_goals,
+    personality = p_payload->'personality', values_vec = p_payload->'values', availability = p_payload->'availability',
+    budget_band = p_payload->>'budget_band',
+    notify_time = coalesce(nullif(p_payload->>'notify_time', '')::time, notify_time),
+    timezone = coalesce(nullif(p_payload->>'timezone', ''), timezone),
+    interest_embedding = case when p_embedding is not null then p_embedding::extensions.vector(1024) else interest_embedding end,
+    onboarding_done = true, onboarding_step = 99
+  where id = u;
+
+  insert into match_pool (user_id, city_id) values (u, v_city)
+  on conflict (user_id) do update set city_id = excluded.city_id;
+
+  return get_pool_status();
+end $$;
+
+create or replace function get_pool_status() returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); v_city uuid; v_count int; v_target int; v_name text; v_open boolean; v_pos int; v_pri int; v_joined timestamptz;
+begin
+  select city_id into v_city from profiles where id = u;
+  if v_city is null then return jsonb_build_object('in_pool', false); end if;
+  select name, pool_target, is_open into v_name, v_target, v_open from cities where id = v_city;
+  select count(*) into v_count from match_pool mp join profiles p on p.id = mp.user_id where mp.city_id = v_city and p.onboarding_done;
+  select priority, joined_at into v_pri, v_joined from match_pool where user_id = u;
+  if v_pri is not null then
+    select count(*) + 1 into v_pos from match_pool mp where mp.city_id = v_city
+      and (mp.priority > v_pri or (mp.priority = v_pri and mp.joined_at < v_joined));
+  end if;
+  return jsonb_build_object('in_pool', v_pri is not null, 'city_id', v_city, 'city_name', v_name,
+    'pool_count', v_count, 'pool_target', v_target, 'city_open', v_open, 'position', v_pos);
+end $$;
+
+-- ---- circle lifecycle ---------------------------------------------------------------------------------------------
+
+create or replace function activate_circle(p_circle uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_start timestamptz := effective_now(); r record;
+begin
+  update circles set status = 'online_phase', started_at = v_start, video_unlocks_at = v_start + interval '30 days',
+    backfill_until = v_start + interval '10 days'
+  where id = p_circle and status in ('forming','accepting');
+  if not found then return; end if;
+  perform generate_due_prompts();
+  perform system_message(p_circle, 'Your Circle is open. Day 1 starts now — answer today''s question to unlock everyone''s.');
+  for r in select user_id from circle_members where circle_id = p_circle and status = 'active' loop
+    perform notify_user(r.user_id, 'circle_ready', 'circle', 'Your Circle is ready', 'Everyone said yes. Day 1 starts now.',
+      jsonb_build_object('circle_id', p_circle), 'circle_ready:' || p_circle);
+  end loop;
+end $$;
+
+create or replace function respond_to_circle_invite(p_circle uuid, p_accept boolean) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); cm circle_members%rowtype; ci circles%rowtype; v_active int; v_decl int;
+begin
+  select * into cm from circle_members where circle_id = p_circle and user_id = u for update;
+  if not found then raise exception 'not_invited'; end if;
+  select * into ci from circles where id = p_circle for update;
+  if cm.status <> 'invited' then raise exception 'already_responded'; end if;
+  if ci.invite_deadline is not null and effective_now() > ci.invite_deadline and ci.status in ('forming','accepting') then
+    raise exception 'invite_expired';
+  end if;
+
+  if p_accept then
+    update circle_members set status = 'active', accepted_at = effective_now(), joined_at = effective_now(), last_active_at = effective_now()
+      where circle_id = p_circle and user_id = u;
+    delete from match_pool where user_id = u;
+    select count(*) into v_active from circle_members where circle_id = p_circle and status = 'active';
+    if ci.status in ('forming','accepting') and v_active >= 5 then perform activate_circle(p_circle);
+    elsif ci.status in ('online_phase') then
+      -- late joiner / backfill: catch-up message
+      perform system_message(p_circle, 'A new member joined your Circle.');
+    end if;
+  else
+    select coalesce(declines, 0) into v_decl from match_pool where user_id = u;
+    if coalesce(v_decl, (select count(*) from circle_members where user_id = u and declined_at is not null)) >= 2 then
+      raise exception 'decline_limit';
+    end if;
+    update circle_members set status = 'left', declined_at = effective_now() where circle_id = p_circle and user_id = u;
+    insert into match_pool (user_id, city_id, declines, priority)
+      select u, p.city_id, coalesce(v_decl, 0) + 1, 1 from profiles p where p.id = u
+      on conflict (user_id) do update set declines = match_pool.declines + 1, priority = match_pool.priority + 1;
+    select count(*) into v_active from circle_members where circle_id = p_circle and status in ('active','invited');
+    if v_active < 4 and ci.status in ('forming','accepting') then perform dissolve_circle(p_circle); end if;
+  end if;
+  return get_circle_home(p_circle);
+end $$;
+
+-- Close a circle that could not form; accepted members go back to the pool with priority.
+create or replace function dissolve_circle(p_circle uuid) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare r record;
+begin
+  for r in select cm.user_id, p.city_id from circle_members cm join profiles p on p.id = cm.user_id
+           where cm.circle_id = p_circle and cm.status in ('active','invited') loop
+    insert into match_pool (user_id, city_id, priority) values (r.user_id, r.city_id, 2)
+      on conflict (user_id) do update set priority = greatest(match_pool.priority, 2);
+    perform notify_user(r.user_id, 'circle_dissolved', 'circle', 'We''re finding you another Circle',
+      'That group didn''t come together. You''re back at the front of the line.', jsonb_build_object('circle_id', p_circle));
+  end loop;
+  update circle_members set status = 'left' where circle_id = p_circle and status in ('active','invited');
+  update circles set status = 'closed' where id = p_circle;
+end $$;
+
+-- Cron: expire unanswered invitations (48h) and dissolve circles that did not reach 5 acceptances.
+create or replace function process_circle_invites() returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare r record; v_active int; n int := 0;
+begin
+  for r in select id from circles where status in ('forming','accepting') and invite_deadline is not null and effective_now() > invite_deadline loop
+    select count(*) into v_active from circle_members where circle_id = r.id and status = 'active';
+    if v_active >= 4 then
+      update circle_members set status = 'left', declined_at = effective_now() where circle_id = r.id and status = 'invited';
+      perform activate_circle(r.id);
+    else
+      perform dissolve_circle(r.id);
+    end if;
+    n := n + 1;
+  end loop;
+  return n;
+end $$;
+
+-- ---- home & prompts -----------------------------------------------------------------------------------------------
+
+create or replace function current_prompt_id(p_circle uuid) returns uuid language sql stable security definer set search_path = public, pg_temp as $$
+  select id from daily_prompts where circle_id = p_circle and drops_at <= effective_now() order by day_number desc limit 1;
+$$;
+
+create or replace function get_circle_home(p_circle uuid) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); ci circles%rowtype; v_day int; v_prompt uuid; v_members jsonb; v_my text; v_active int;
+begin
+  if not is_circle_member(p_circle) then raise exception 'not_a_member'; end if;
+  select * into ci from circles where id = p_circle;
+  v_day := circle_day(p_circle);
+  v_prompt := current_prompt_id(p_circle);
+  select status::text into v_my from circle_members where circle_id = p_circle and user_id = u;
+  select count(*) into v_active from circle_members where circle_id = p_circle and status in ('active','paused');
+  select coalesce(jsonb_agg(jsonb_build_object(
+      'user_id', m.user_id, 'first_name', m.first_name, 'avatar_key', m.avatar_key, 'interests', m.interests,
+      'shared_interests', m.shared_interests, 'why_fit', m.why_fit, 'status', m.status, 'is_me', m.is_me,
+      'photo_path', m.photo_path, 'has_photo', m.has_photo,
+      'answered_today', v_prompt is not null and exists (select 1 from responses r where r.prompt_id = v_prompt and r.user_id = m.user_id)
+    ) order by m.user_id), '[]'::jsonb) into v_members
+  from circle_member_public m where m.circle_id = p_circle;
+  return jsonb_build_object(
+    'circle', jsonb_build_object('id', ci.id, 'name', ci.name, 'status', ci.status, 'type', ci.type, 'started_at', ci.started_at,
+      'video_unlocks_at', ci.video_unlocks_at, 'invite_deadline', ci.invite_deadline, 'backfill_until', ci.backfill_until, 'day', v_day),
+    'my_status', v_my, 'active_count', v_active, 'members', v_members, 'current_prompt_id', v_prompt, 'now', effective_now());
+end $$;
+
+create or replace function get_my_circles() returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name, 'status', c.status, 'my_status', cm.status,
+      'started_at', c.started_at, 'day', circle_day(c.id), 'invite_deadline', c.invite_deadline) order by c.created_at desc), '[]'::jsonb)
+  from circle_members cm join circles c on c.id = cm.circle_id
+  where cm.user_id = auth.uid() and cm.status in ('invited','active','paused') and c.status <> 'closed';
+$$;
+
+create or replace function allowed_kinds_for_day(p_kinds response_kind[], p_day int) returns response_kind[]
+language sql immutable as $$
+  select coalesce(array(select k from unnest(p_kinds) k
+    where k = 'text' or (k = 'voice' and p_day >= reveal_day('voice')) or (k = 'photo' and p_day >= reveal_day('photo'))
+       or (k = 'video' and p_day >= reveal_day('video_answers'))), '{text}'::response_kind[]);
+$$;
+
+create or replace function get_today_prompt(p_circle uuid, p_day int default null) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); dp daily_prompts%rowtype; v_day int; v_status text; v_answered jsonb; v_mine uuid; v_host text;
+begin
+  if not is_active_member(p_circle) then raise exception 'not_a_member'; end if;
+  v_day := circle_day(p_circle);
+  select * into dp from daily_prompts where circle_id = p_circle and drops_at <= effective_now()
+    and (p_day is null or day_number = p_day) order by day_number desc limit 1;
+  if not found then return jsonb_build_object('prompt', null, 'day', v_day); end if;
+  select first_name into v_host from profiles where id = dp.host_id;
+  select id into v_mine from responses where prompt_id = dp.id and user_id = u;
+  select coalesce(jsonb_agg(jsonb_build_object('user_id', r.user_id, 'is_late', r.is_late, 'response_id', case when v_mine is not null then r.id end)), '[]'::jsonb)
+    into v_answered from responses r where r.prompt_id = dp.id and r.moderation <> 'removed'
+      and (r.user_id = u or not is_blocked_between(u, r.user_id));
+  v_status := case when effective_now() > dp.expires_at then 'closed'
+                   when effective_now() > dp.drops_at + make_interval(hours => config_int('prompt_window_hours', 24)) then 'late'
+                   else 'open' end;
+  return jsonb_build_object('day', v_day,
+    'prompt', jsonb_build_object('id', dp.id, 'day_number', dp.day_number, 'text', dp.text, 'theme', dp.theme,
+      'allowed_kinds', allowed_kinds_for_day(dp.allowed_kinds, v_day), 'host_id', dp.host_id, 'host_name', v_host,
+      'is_host', dp.host_id = u, 'drops_at', dp.drops_at, 'expires_at', dp.expires_at, 'status', v_status),
+    'answered', v_answered, 'my_response_id', v_mine);
+end $$;
+
+-- ---- answers --------------------------------------------------------------------------------------------------------
+
+create or replace function submit_response(p_prompt uuid, p_kind response_kind, p_body text default null,
+  p_media_path text default null, p_duration int default null) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  u uuid := require_user(); dp daily_prompts%rowtype; v_day int; v_late boolean; v_mod moderation_status := 'approved';
+  v_sev int; v_cats text[]; v_contact boolean; v_id uuid; v_crisis boolean := false; v_body text := nullif(trim(coalesce(p_body, '')), '');
+begin
+  select * into dp from daily_prompts where id = p_prompt;
+  if not found then raise exception 'prompt_not_found'; end if;
+  if not is_active_member(dp.circle_id) then raise exception 'not_a_member'; end if;
+  if (select status from profiles where id = u) in ('banned','suspended','deleted') then raise exception 'account_restricted'; end if;
+  if dp.drops_at > effective_now() then raise exception 'prompt_not_open'; end if;
+  if effective_now() > dp.expires_at then raise exception 'prompt_closed'; end if;
+  if exists (select 1 from responses where prompt_id = p_prompt and user_id = u) then raise exception 'already_answered'; end if;
+
+  v_day := circle_day(dp.circle_id);
+  if not (p_kind = any (allowed_kinds_for_day(dp.allowed_kinds, v_day))) then raise exception 'kind_not_allowed'; end if;
+  if p_kind = 'text' and (v_body is null or char_length(v_body) > 1000) then raise exception 'invalid_text'; end if;
+  if p_kind <> 'text' then
+    if p_media_path is null or p_media_path not like dp.circle_id::text || '/' || u::text || '/%' then raise exception 'invalid_media'; end if;
+    if v_body is not null and char_length(v_body) > 1000 then raise exception 'invalid_text'; end if;
+  end if;
+  if p_kind = 'voice' and (p_duration is null or p_duration < 1 or p_duration > 60) then raise exception 'invalid_duration'; end if;
+
+  select s.severity, s.categories, s.contact_info into v_sev, v_cats, v_contact from moderation_screen(v_body, v_day) s;
+  if v_contact and v_day < reveal_day('photo') then raise exception 'contact_info_blocked'; end if;
+  if v_sev >= 2 and not ('self_harm' = any (v_cats) and not (v_cats && array['threat','harassment','sexual','scam'])) then v_mod := 'flagged'; end if;
+  if 'self_harm' = any (v_cats) then v_crisis := true; end if;
+
+  v_late := effective_now() > dp.drops_at + make_interval(hours => config_int('prompt_window_hours', 24));
+  insert into responses (prompt_id, circle_id, user_id, kind, body, media_path, duration_sec, is_late, moderation)
+  values (p_prompt, dp.circle_id, u, p_kind, v_body, p_media_path, p_duration, v_late, v_mod) returning id into v_id;
+
+  if v_sev >= 1 or p_kind <> 'text' then
+    insert into moderation_events (user_id, content_type, content_id, provider, categories, severity, action)
+    values (u, 'response', v_id, 'rules', to_jsonb(v_cats), v_sev,
+      case when v_crisis then 'escalate' when v_mod = 'flagged' then 'hold' when p_kind <> 'text' then 'media_unscreened' else 'log' end);
+  end if;
+  update circle_members set last_active_at = effective_now() where circle_id = dp.circle_id and user_id = u;
+
+  -- "Someone answered": no content leak, max 2 per member per day.
+  insert into notifications (user_id, type, category, title, body, data, send_at)
+  select cm.user_id, 'answered', 'answered',
+         (select first_name from profiles where id = u) || ' answered', 'Answer to unlock theirs',
+         jsonb_build_object('circle_id', dp.circle_id, 'prompt_id', p_prompt), effective_now()
+  from circle_members cm
+  where cm.circle_id = dp.circle_id and cm.user_id <> u and cm.status in ('active','paused')
+    and not is_blocked_between(u, cm.user_id)
+    and not exists (select 1 from responses r2 where r2.prompt_id = p_prompt and r2.user_id = cm.user_id)
+    and (select count(*) from notifications n where n.user_id = cm.user_id and n.type = 'answered'
+         and n.send_at > effective_now() - interval '1 day') < 2;
+
+  return jsonb_build_object('id', v_id, 'is_late', v_late, 'moderation', v_mod, 'crisis', v_crisis);
+end $$;
+
+create or replace function send_appreciation(p_response uuid, p_note text) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); r responses%rowtype; v_note text := trim(coalesce(p_note, '')); v_id uuid; v_sev int; v_cats text[]; v_contact boolean;
+begin
+  select * into r from responses where id = p_response;
+  if not found then raise exception 'not_found'; end if;
+  if r.user_id = u then raise exception 'cannot_appreciate_self'; end if;
+  if not is_active_member(r.circle_id) or not has_answered(r.prompt_id) or r.moderation <> 'approved' or is_blocked_between(u, r.user_id) then
+    raise exception 'not_allowed';
+  end if;
+  if char_length(v_note) < 1 or char_length(v_note) > 140 then raise exception 'invalid_note'; end if;
+  if exists (select 1 from appreciation_notes where response_id = p_response and from_user = u) then raise exception 'already_sent'; end if;
+  if exists (select 1 from appreciation_notes where from_user = u and to_user = r.user_id and created_at > effective_now() - interval '1 day') then
+    raise exception 'daily_limit';
+  end if;
+  select s.severity, s.categories, s.contact_info into v_sev, v_cats, v_contact from moderation_screen(v_note, circle_day(r.circle_id)) s;
+  if v_contact and circle_day(r.circle_id) < reveal_day('photo') then raise exception 'contact_info_blocked'; end if;
+  if v_sev >= 2 then raise exception 'content_not_allowed'; end if;
+  insert into appreciation_notes (response_id, from_user, to_user, note) values (p_response, u, r.user_id, v_note) returning id into v_id;
+  perform notify_user(r.user_id, 'appreciation', 'appreciation', 'Someone appreciated your answer', 'Open to read their note',
+    jsonb_build_object('circle_id', r.circle_id, 'response_id', p_response, 'note_id', v_id));
+  return jsonb_build_object('id', v_id);
+end $$;
+
+create or replace function get_my_appreciation_notes() returns jsonb language sql stable security definer set search_path = public, pg_temp as $$
+  select coalesce(jsonb_agg(jsonb_build_object('id', n.id, 'note', n.note, 'created_at', n.created_at, 'read', n.read_at is not null,
+      'from_first_name', p.first_name, 'from_avatar_key', p.avatar_key, 'response_id', n.response_id) order by n.created_at desc), '[]'::jsonb)
+  from appreciation_notes n join profiles p on p.id = n.from_user
+  where n.to_user = auth.uid() and not is_blocked_between(auth.uid(), n.from_user);
+$$;
+
+create or replace function mark_notes_read() returns void language sql security definer set search_path = public, pg_temp as $$
+  update appreciation_notes set read_at = effective_now() where to_user = auth.uid() and read_at is null;
+$$;
+
+-- ---- thread ---------------------------------------------------------------------------------------------------------
+
+create or replace function post_message(p_circle uuid, p_body text default null, p_kind text default 'text',
+  p_media_path text default null, p_reply_to uuid default null) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); v_day int; v_body text := nullif(trim(coalesce(p_body, '')), ''); v_sev int; v_cats text[]; v_contact boolean;
+  v_mod moderation_status := 'approved'; v_id uuid; v_row circle_messages%rowtype;
+begin
+  if not is_active_member(p_circle) then raise exception 'not_a_member'; end if;
+  if (select status from profiles where id = u) in ('banned','suspended','deleted') then raise exception 'account_restricted'; end if;
+  if p_kind not in ('text','voice') then raise exception 'invalid_kind'; end if;
+  v_day := circle_day(p_circle);
+  if p_kind = 'text' and (v_body is null or char_length(v_body) > 2000) then raise exception 'invalid_text'; end if;
+  if p_kind = 'voice' then
+    if v_day < reveal_day('voice') then raise exception 'kind_not_allowed'; end if;
+    if p_media_path is null or p_media_path not like p_circle::text || '/' || u::text || '/%' then raise exception 'invalid_media'; end if;
+  end if;
+  if p_reply_to is not null and not exists (select 1 from circle_messages where id = p_reply_to and circle_id = p_circle) then raise exception 'invalid_reply'; end if;
+  select s.severity, s.categories, s.contact_info into v_sev, v_cats, v_contact from moderation_screen(v_body, v_day) s;
+  if v_contact and v_day < reveal_day('photo') then raise exception 'contact_info_blocked'; end if;
+  if v_sev >= 2 and not ('self_harm' = any (v_cats) and not (v_cats && array['threat','harassment','sexual','scam'])) then v_mod := 'flagged'; end if;
+  insert into circle_messages (circle_id, user_id, kind, body, media_path, reply_to, moderation)
+  values (p_circle, u, p_kind, v_body, p_media_path, p_reply_to, v_mod) returning * into v_row;
+  if v_sev >= 1 then
+    insert into moderation_events (user_id, content_type, content_id, provider, categories, severity, action)
+    values (u, 'message', v_row.id, 'rules', to_jsonb(v_cats), v_sev, case when v_mod = 'flagged' then 'hold' else 'log' end);
+  end if;
+  update circle_members set last_active_at = effective_now() where circle_id = p_circle and user_id = u;
+  return to_jsonb(v_row) || jsonb_build_object('crisis', 'self_harm' = any (v_cats));
+end $$;
+
+create or replace function delete_message(p_id uuid) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); m circle_messages%rowtype;
+begin
+  select * into m from circle_messages where id = p_id and user_id = u;
+  if not found then raise exception 'not_found'; end if;
+  if effective_now() - m.created_at > interval '5 minutes' then raise exception 'delete_window_passed'; end if;
+  update circle_messages set deleted_at = effective_now(), body = null, media_path = null where id = p_id;
+end $$;
+
+-- ---- safety ---------------------------------------------------------------------------------------------------------
+
+create or replace function block_user(p_user uuid) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  if p_user = u then raise exception 'invalid_target'; end if;
+  insert into blocks (blocker, blocked) values (u, p_user) on conflict do nothing;
+end $$;
+
+create or replace function unblock_user(p_user uuid) returns void language sql security definer set search_path = public, pg_temp as $$
+  delete from blocks where blocker = auth.uid() and blocked = p_user;
+$$;
+
+create or replace function report_content(p_target_user uuid, p_target_type text, p_target_id uuid, p_reason text, p_details text default null)
+returns uuid language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); v_id uuid;
+begin
+  if p_reason is null or char_length(p_reason) < 2 or char_length(p_reason) > 60 then raise exception 'invalid_reason'; end if;
+  if p_target_type not in ('user','response','message','circle') then raise exception 'invalid_target'; end if;
+  if p_target_user = u then raise exception 'invalid_target'; end if;
+  insert into reports (reporter, target_user, target_type, target_id, reason, details)
+  values (u, p_target_user, p_target_type, p_target_id, p_reason, left(p_details, 1000)) returning id into v_id;
+  -- Reported content is held for review: hide the specific response/message from everyone else.
+  if p_target_type = 'response' then update responses set moderation = 'flagged' where id = p_target_id and user_id = p_target_user and moderation = 'approved'; end if;
+  if p_target_type = 'message' then update circle_messages set moderation = 'flagged' where id = p_target_id and user_id = p_target_user and moderation = 'approved'; end if;
+  return v_id;
+end $$;
+
+create or replace function leave_circle(p_circle uuid) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); v_name text; v_left int;
+begin
+  update circle_members set status = 'left' where circle_id = p_circle and user_id = u and status in ('invited','active','paused');
+  if not found then raise exception 'not_a_member'; end if;
+  select first_name into v_name from profiles where id = u;
+  perform system_message(p_circle, v_name || ' has stepped away from the Circle.');
+  select count(*) into v_left from circle_members where circle_id = p_circle and status in ('active','paused');
+  if v_left < 2 then update circles set status = 'closed' where id = p_circle; end if;
+end $$;
+
+create or replace function pause_membership(p_circle uuid, p_days int) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  if p_days is null or p_days < 1 or p_days > 14 then raise exception 'invalid_days'; end if;
+  update circle_members set status = 'paused', paused_until = effective_now() + make_interval(days => p_days)
+    where circle_id = p_circle and user_id = u and status in ('active','paused');
+  if not found then raise exception 'not_a_member'; end if;
+  perform system_message(p_circle, (select first_name from profiles where id = u) || ' is taking a short break.');
+end $$;
+
+create or replace function resume_membership(p_circle uuid) returns void language sql security definer set search_path = public, pg_temp as $$
+  update circle_members set status = 'active', paused_until = null where circle_id = p_circle and user_id = auth.uid() and status = 'paused';
+$$;
+
+create or replace function process_paused_members() returns int language sql security definer set search_path = public, pg_temp as $$
+  with x as (update circle_members set status = 'active', paused_until = null where status = 'paused' and paused_until <= effective_now() returning 1)
+  select count(*)::int from x;
+$$;
+
+-- ---- notifications / devices ----------------------------------------------------------------------------------------
+
+create or replace function register_device_token(p_token text, p_platform text) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  if p_token is null or char_length(p_token) < 10 then raise exception 'invalid_token'; end if;
+  insert into device_tokens (user_id, token, platform) values (u, p_token, p_platform)
+  on conflict (token) do update set user_id = u, platform = excluded.platform, updated_at = now();
+end $$;
+
+create or replace function mark_notifications_read(p_ids uuid[] default null) returns void language sql security definer set search_path = public, pg_temp as $$
+  update notifications set read_at = effective_now() where user_id = auth.uid() and read_at is null and (p_ids is null or id = any (p_ids));
+$$;
+
+-- ---- account --------------------------------------------------------------------------------------------------------
+
+create or replace function export_my_data() returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  return jsonb_build_object(
+    'profile', (select to_jsonb(p) - 'interest_embedding' from profiles p where p.id = u),
+    'responses', coalesce((select jsonb_agg(to_jsonb(r)) from responses r where r.user_id = u), '[]'),
+    'messages', coalesce((select jsonb_agg(to_jsonb(m)) from circle_messages m where m.user_id = u), '[]'),
+    'notes_sent', coalesce((select jsonb_agg(to_jsonb(n)) from appreciation_notes n where n.from_user = u), '[]'),
+    'notes_received', coalesce((select jsonb_agg(to_jsonb(n)) from appreciation_notes n where n.to_user = u), '[]'),
+    'circles', coalesce((select jsonb_agg(to_jsonb(c)) from circle_members c where c.user_id = u), '[]'),
+    'trusted_contacts', coalesce((select jsonb_agg(to_jsonb(t)) from trusted_contacts t where t.user_id = u), '[]'),
+    'exported_at', now());
+end $$;
+
+-- Immediate erasure: remove from circles/pools, then delete the auth user (cascades profile + owned rows).
+create or replace function delete_account() returns void language plpgsql security definer set search_path = public, auth, pg_temp as $$
+declare u uuid := require_user(); r record;
+begin
+  for r in select circle_id from circle_members where user_id = u and status in ('invited','active','paused') loop
+    perform leave_circle(r.circle_id);
+  end loop;
+  delete from match_pool where user_id = u;
+  delete from auth.users where id = u;
+end $$;
+
+-- ---- admin (matching entry point; execution is completed in 0009_matching.sql) ---------------------------------------
+
+create or replace function admin_run_matching(p_city uuid) returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_id uuid; v_pool int;
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  select count(*) into v_pool from match_pool mp join profiles p on p.id = mp.user_id
+    where mp.city_id = p_city and p.onboarding_done and p.verified and p.status = 'active';
+  insert into matching_runs (city_id, requested_by, status) values (p_city, auth.uid(), 'requested') returning id into v_id;
+  return jsonb_build_object('run_id', v_id, 'pool_size', v_pool);
+end $$;
+
+-- ---- grants ---------------------------------------------------------------------------------------------------------
+grant execute on function
+  get_time_state(), admin_set_time_multiplier(numeric, numeric), admin_reset_time(), dev_promote_self(),
+  save_onboarding_draft(int, jsonb), record_consent(text), set_date_of_birth(date), submit_verification(text), get_verification_status(),
+  submit_onboarding(jsonb, float8[]), get_pool_status(), respond_to_circle_invite(uuid, boolean), get_circle_home(uuid), get_my_circles(),
+  get_today_prompt(uuid, int), submit_response(uuid, response_kind, text, text, int), send_appreciation(uuid, text),
+  get_my_appreciation_notes(), mark_notes_read(), post_message(uuid, text, text, text, uuid), delete_message(uuid), block_user(uuid),
+  unblock_user(uuid), report_content(uuid, text, uuid, text, text), leave_circle(uuid), pause_membership(uuid, int), resume_membership(uuid),
+  register_device_token(text, text), mark_notifications_read(uuid[]), export_my_data(), delete_account(), admin_run_matching(uuid)
+to authenticated;
+
+
+-- ===== 0007_prompts_cron.sql =====
+-- 0007: daily prompt engine (bank + host rotation), milestones, lazy ticking and pg_cron schedule.
+-- Everything here is plain SQL so it works without Edge Functions; an Edge Function can later *personalise* prompts
+-- (source = 'ai') by updating rows before they drop.
+
+alter table prompts_bank add column if not exists min_day int not null default 1;
+
+create or replace function week_theme(p_day int) returns text language sql immutable as $$
+  select case least(((p_day - 1) / 7) + 1, 4)
+    when 1 then 'Light & Lovely' when 2 then 'Stories & Moments' when 3 then 'Values & Dreams' else 'Real Talk & Anticipation' end;
+$$;
+
+-- Ensure prompts exist for every day up to (today + 1) so the host of tomorrow can accept / edit / swap in advance.
+create or replace function generate_due_prompts(p_circle uuid default null) returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare c record; d int; n int; v_hosts uuid[]; v_host uuid; b record; made int := 0; v_drop timestamptz; v_wk int;
+begin
+  for c in select * from circles where status in ('online_phase','season','permanent') and started_at is not null and (p_circle is null or id = p_circle) loop
+    d := circle_day(c.id);
+    v_hosts := array(select user_id from circle_members where circle_id = c.id and status in ('active','paused') order by accepted_at nulls last, user_id);
+    continue when coalesce(array_length(v_hosts, 1), 0) = 0;
+    for n in 1 .. least(d + 1, 30) loop
+      continue when exists (select 1 from daily_prompts where circle_id = c.id and day_number = n);
+      v_host := v_hosts[((n - 1) % array_length(v_hosts, 1)) + 1];
+      v_wk := least(((n - 1) / 7) + 1, 4);
+      select pb.* into b from prompts_bank pb
+        where pb.active and pb.min_day <= n and pb.week = v_wk
+          and not exists (select 1 from daily_prompts x where x.circle_id = c.id and x.text = pb.text)
+        order by md5(c.id::text || n::text || pb.id::text) limit 1;
+      if not found then
+        select pb.* into b from prompts_bank pb
+          where pb.active and pb.min_day <= n and not exists (select 1 from daily_prompts x where x.circle_id = c.id and x.text = pb.text)
+          order by md5(c.id::text || n::text || pb.id::text) limit 1;
+      end if;
+      continue when not found;
+      v_drop := c.started_at + make_interval(days => n - 1);
+      insert into daily_prompts (circle_id, day_number, host_id, text, source, theme, allowed_kinds, drops_at, expires_at)
+      values (c.id, n, v_host, b.text, 'bank', week_theme(n), allowed_kinds_for_day(b.allowed_kinds, n),
+              v_drop, v_drop + make_interval(hours => config_int('prompt_expire_hours', 48)))
+      on conflict (circle_id, day_number) do nothing;
+      made := made + 1;
+    end loop;
+  end loop;
+  return made;
+end $$;
+
+-- Host UX: see swap options for an upcoming prompt, and set a custom one before it drops.
+create or replace function host_prompt_options(p_circle uuid, p_day int) returns jsonb
+language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); dp daily_prompts%rowtype;
+begin
+  select * into dp from daily_prompts where circle_id = p_circle and day_number = p_day;
+  if not found or dp.host_id <> u then raise exception 'not_host'; end if;
+  return jsonb_build_object('current', jsonb_build_object('text', dp.text, 'drops_at', dp.drops_at, 'source', dp.source, 'can_edit', dp.drops_at > effective_now()),
+    'options', coalesce((select jsonb_agg(jsonb_build_object('text', o.text, 'theme', o.theme)) from (
+      select pb.text, pb.theme from prompts_bank pb
+      where pb.active and pb.min_day <= p_day and pb.week = least(((p_day - 1) / 7) + 1, 4) and pb.text <> dp.text
+        and not exists (select 1 from daily_prompts x where x.circle_id = p_circle and x.text = pb.text)
+      order by md5(dp.id::text || pb.id::text) limit 5) o), '[]'::jsonb));
+end $$;
+
+create or replace function host_set_prompt(p_circle uuid, p_day int, p_text text) returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); dp daily_prompts%rowtype; v_text text := trim(coalesce(p_text, '')); v_sev int; v_contact boolean; v_cats text[];
+begin
+  select * into dp from daily_prompts where circle_id = p_circle and day_number = p_day for update;
+  if not found or dp.host_id <> u then raise exception 'not_host'; end if;
+  if dp.drops_at <= effective_now() then raise exception 'prompt_already_dropped'; end if;
+  if char_length(v_text) < 8 or char_length(v_text) > 200 then raise exception 'invalid_text'; end if;
+  select s.severity, s.categories, s.contact_info into v_sev, v_cats, v_contact from moderation_screen(v_text, p_day) s;
+  if v_sev >= 2 or v_contact then raise exception 'content_not_allowed'; end if;
+  update daily_prompts set text = v_text, source = 'host' where id = dp.id;
+end $$;
+
+-- Milestones: Day-25 "meet soon" countdown, Day-30 video unlock (notification + thread message), once each.
+create or replace function process_milestones(p_circle uuid default null) returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare c record; r record; n int := 0; v_first boolean;
+begin
+  for c in select * from circles where status in ('online_phase','season','permanent') and started_at is not null and (p_circle is null or id = p_circle) loop
+    if circle_day(c.id) >= 25 then
+      for r in select user_id from circle_members where circle_id = c.id and status in ('active','paused') loop
+        perform notify_user(r.user_id, 'day25', 'circle', 'Meet your Circle soon', 'Group video unlocks in a few days. Say hello before then.',
+          jsonb_build_object('circle_id', c.id), 'day25:' || c.id);
+      end loop;
+    end if;
+    if c.video_unlocks_at is not null and effective_now() >= c.video_unlocks_at then
+      v_first := not exists (select 1 from circle_messages where circle_id = c.id and kind = 'system' and body like 'Group video is unlocked%');
+      if v_first then
+        perform system_message(c.id, 'Group video is unlocked. You''ve earned it — your first call is waiting.');
+        n := n + 1;
+      end if;
+      for r in select user_id from circle_members where circle_id = c.id and status in ('active','paused') loop
+        perform notify_user(r.user_id, 'video_unlocked', 'circle', 'Group video unlocked', 'Thirty days in. Your Circle can meet face to face now.',
+          jsonb_build_object('circle_id', c.id), 'video_unlocked:' || c.id);
+      end loop;
+    end if;
+  end loop;
+  return n;
+end $$;
+
+-- Lazy ticking: members call this when opening the app so the Time Machine works at any speed, independent of cron.
+create or replace function tick_circle(p_circle uuid) returns void language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not is_circle_member(p_circle) then raise exception 'not_a_member'; end if;
+  perform process_circle_invites();
+  perform generate_due_prompts(p_circle);
+  perform process_milestones(p_circle);
+  perform process_paused_members();
+end $$;
+
+create or replace function run_maintenance() returns jsonb language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  return jsonb_build_object('invites', process_circle_invites(), 'prompts', generate_due_prompts(), 'milestones', process_milestones(), 'resumed', process_paused_members());
+end $$;
+
+grant execute on function host_prompt_options(uuid, int), host_set_prompt(uuid, int, text), tick_circle(uuid) to authenticated;
+
+-- ---- pg_cron (skipped silently if the extension isn't available on this plan) -------------------------------------------
+do $$ begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    perform cron.schedule('cs-maintenance', '*/5 * * * *', $job$ select public.run_maintenance(); $job$);
+  else
+    raise notice 'pg_cron not installed: schedule public.run_maintenance() externally (Founder TODO).';
+  end if;
+exception when others then raise notice 'cron.schedule skipped: %', sqlerrm;
+end $$;
+
+
+-- ===== 0008_fix_block_visibility.sql =====
+-- 0008: responses_select must use the security-definer helper; a direct subquery on `blocks` runs under the caller's RLS
+-- and cannot see rows where the caller is the *blocked* party, so blocks were not honoured for them (found by test:rls).
+drop policy if exists responses_select on responses;
+create policy responses_select on responses for select to authenticated using (
+  user_id = auth.uid()
+  or ( is_active_member(circle_id) and has_answered(prompt_id) and moderation = 'approved'
+       and not is_blocked_between(auth.uid(), user_id) )
+);
+
+
+-- ===== seed.sql =====
+-- generated by scripts/build-seed.ts — idempotent
+
+insert into cities (name,country,timezone,is_open) values ('Lahore','PK','Asia/Karachi',true),('Karachi','PK','Asia/Karachi',true),('Islamabad','PK','Asia/Karachi',true),('London','GB','Europe/London',false),('Dubai','AE','Asia/Dubai',false),('Toronto','CA','America/Toronto',false) on conflict (name,country) do update set timezone = excluded.timezone, is_open = excluded.is_open;
+
+insert into interests_catalog (slug,label,category,sort) values ('coffee','Coffee & cafés','food',0),('cooking','Cooking','food',1),('baking','Baking','food',2),('street-food','Street food','food',3),('books','Books','mind',4),('poetry','Poetry','mind',5),('podcasts','Podcasts','mind',6),('history','History','mind',7),('philosophy','Philosophy','mind',8),('movies','Movies','fun',9),('tv','TV series','fun',10),('music','Music','fun',11),('gaming','Gaming','fun',12),('board-games','Board games','fun',13),('cricket','Cricket','active',14),('fitness','Fitness','active',15),('hiking','Hiking','active',16),('yoga','Yoga','active',17),('cycling','Cycling','active',18),('football','Football','active',19),('travel','Travel','outdoors',20),('photography','Photography','creative',21),('art','Art','creative',22),('writing','Writing','creative',23),('fashion','Fashion','creative',24),('tech','Tech','work',25),('startups','Startups','work',26),('design','Design','work',27),('volunteering','Volunteering','values',28),('faith','Faith & spirituality','values',29),('gardening','Gardening','outdoors',30),('pets','Pets','outdoors',31),('nature','Nature','outdoors',32),('languages','Languages','mind',33),('family','Family time','values',34) on conflict (slug) do update set label = excluded.label, category = excluded.category, sort = excluded.sort;
+
+insert into prompts_bank (text, theme, week, min_day, allowed_kinds) values
+('What is one small thing that made you smile this week?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is your go-to comfort food, and who first made it for you?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Describe your perfect lazy Sunday in three sentences.', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What song is stuck in your head lately?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Which fictional place would you most like to live in?', 'Light & Lovely', 1, 4, '{text}'::response_kind[]),
+('What is the best thing you ate recently?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Tea or coffee — and how do you take it?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is a tiny luxury you never skip?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What was your favourite cartoon or show as a kid?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Name one thing you are looking forward to this month.', 'Light & Lovely', 1, 4, '{text}'::response_kind[]),
+('What is the first thing you do when you wake up?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Which season feels most like you, and why?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is something you are weirdly good at?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is your favourite way to spend an hour alone?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('If you could instantly learn any skill, what would it be?', 'Light & Lovely', 1, 4, '{text}'::response_kind[]),
+('What is the last thing that made you laugh out loud?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Which smell takes you straight back to childhood?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is your simplest happy place?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Share the best compliment you have ever received.', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What are you reading, watching or playing right now?', 'Light & Lovely', 1, 4, '{text}'::response_kind[]),
+('What is a harmless opinion you will defend forever?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What does your ideal breakfast look like?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Which city would you move to for a year, no strings attached?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is a small habit that improved your life?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Describe your morning in three words.', 'Light & Lovely', 1, 4, '{text}'::response_kind[]),
+('What is your favourite thing about where you live?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is the nicest thing a stranger has done for you?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What is one thing in your bag or pocket you always carry?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('Which holiday or festival do you love most, and why?', 'Light & Lovely', 1, 1, '{text}'::response_kind[]),
+('What would your ideal rainy day include?', 'Light & Lovely', 1, 4, '{text}'::response_kind[]),
+('Tell us about a moment you felt really proud of yourself.', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('Describe a place from your childhood that you can still picture clearly.', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('What is a memory with a friend that still makes you smile?', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('Share a time you were brave when you did not feel brave.', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('What is the best trip you have ever taken, and what made it special?', 'Stories & Moments', 2, 11, '{text,voice,photo}'::response_kind[]),
+('Who taught you something important without meaning to?', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('What is a story your family always retells?', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('Describe a day you wish you could relive.', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('What is the most spontaneous thing you have ever done?', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('Tell us about a teacher who changed how you see things.', 'Stories & Moments', 2, 11, '{text,voice}'::response_kind[]),
+('What was the hardest goodbye you have had, and what did it teach you?', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('Share a moment where a small kindness meant a lot.', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('What is a risk you took that paid off?', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('Describe the first time you felt truly independent.', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('What was your first job, and what did it teach you?', 'Stories & Moments', 2, 11, '{text,photo}'::response_kind[]),
+('Tell us about a time you got really lost — literally or not.', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('What is the best advice you ignored, and how did it turn out?', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('Describe a perfect evening with people you love.', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('What is a mistake you are glad you made?', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('Share a photo-worthy moment from this week and what made it good.', 'Stories & Moments', 2, 11, '{text,voice,photo}'::response_kind[]),
+('What tradition would you like to keep alive?', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('Tell us about someone you admire and one thing they do differently.', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('What is a time you changed your mind about something big?', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('What is a moment you felt completely at home?', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('What is the funniest thing that ever went wrong for you?', 'Stories & Moments', 2, 11, '{text,voice}'::response_kind[]),
+('Describe a time you felt out of place and what you did.', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('Which friendship are you most grateful for, and why?', 'Stories & Moments', 2, 8, '{text,photo}'::response_kind[]),
+('What is something you learned the hard way?', 'Stories & Moments', 2, 8, '{text,voice}'::response_kind[]),
+('What was a turning point in your life?', 'Stories & Moments', 2, 8, '{text,voice,photo}'::response_kind[]),
+('What is a moment you wish you had recorded?', 'Stories & Moments', 2, 11, '{text,photo}'::response_kind[]),
+('What does a good life look like to you in five years?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('What value would you never compromise on?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('What are you quietly working toward right now?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What does friendship mean to you, in practice?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('What is something you wish people asked you more often?', 'Values & Dreams', 3, 18, '{text,voice,photo}'::response_kind[]),
+('What do you need more of in your life right now?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What do you think makes a relationship last?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('How do you recharge when you are drained?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('What is a belief you hold today that you did not hold ten years ago?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What would you do with a year off and no money worries?', 'Values & Dreams', 3, 18, '{text,voice}'::response_kind[]),
+('What does home mean to you?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('Which dream have you quietly set aside, and do you miss it?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('How do you want to be remembered by the people closest to you?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('What is the kindest thing you could do for yourself this week?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('What makes you feel most like yourself?', 'Values & Dreams', 3, 18, '{text,photo}'::response_kind[]),
+('What are you afraid to want?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('What does success mean to you, apart from money?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('How do you handle disagreement with someone you love?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What is something you are still learning to forgive?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('What do you hope this Circle becomes for you?', 'Values & Dreams', 3, 18, '{text,voice,photo}'::response_kind[]),
+('What do you want to be better at listening to?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What is one thing you would tell your younger self?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('How has your idea of family changed over time?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('What is a cause or community you care about?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What do you value most in the people around you?', 'Values & Dreams', 3, 18, '{text,voice}'::response_kind[]),
+('What is a boundary you are proud of setting?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('What does rest look like for you?', 'Values & Dreams', 3, 15, '{text,photo}'::response_kind[]),
+('What gives your week meaning?', 'Values & Dreams', 3, 15, '{text,voice}'::response_kind[]),
+('What do you need to hear today?', 'Values & Dreams', 3, 15, '{text,voice,photo}'::response_kind[]),
+('Where do you feel most hopeful?', 'Values & Dreams', 3, 18, '{text,photo}'::response_kind[]),
+('What is something you appreciate about each person here that you have not said yet?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What is one thing you would love to do together when you meet?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What has surprised you most about this Circle so far?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('Which answer from someone here stayed with you, and why?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What would make your first meet-up feel easy and warm?', 'Real Talk & Anticipation', 4, 25, '{text,voice,photo}'::response_kind[]),
+('What is a place in your city you would love to show everyone?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What are you nervous about, and what would help?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What is one thing you hope to give to this group?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What did you learn about yourself from these weeks?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What are you most excited to ask each person face to face?', 'Real Talk & Anticipation', 4, 25, '{text,voice}'::response_kind[]),
+('What is a small tradition this Circle could start?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('How have these conversations changed your week?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What is a moment from this month you are grateful for?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What is a goal you would like the Circle to cheer you on with?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What is the best part of being known slowly?', 'Real Talk & Anticipation', 4, 25, '{text,photo}'::response_kind[]),
+('What do you hope never changes about this group?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What would you like to thank this Circle for?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What is something you are ready to share that you have been holding back?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What do you want your first video call to feel like?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What is one thing you would like each person to know about you before we meet?', 'Real Talk & Anticipation', 4, 25, '{text,voice,photo}'::response_kind[]),
+('What is a memory you would like us to make together?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What was your favourite day so far, and why?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What question do you wish someone would ask you?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What has been the gentlest part of this journey?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What is one promise you would make to this Circle?', 'Real Talk & Anticipation', 4, 25, '{text,voice}'::response_kind[]),
+('What do you want to remember about this month?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What is something you are proud of this Circle for?', 'Real Talk & Anticipation', 4, 22, '{text,photo}'::response_kind[]),
+('What are you looking forward to most about meeting?', 'Real Talk & Anticipation', 4, 22, '{text,voice}'::response_kind[]),
+('What would you say to someone who is about to join a Circle like this?', 'Real Talk & Anticipation', 4, 22, '{text,voice,photo}'::response_kind[]),
+('What are you taking with you from these thirty days?', 'Real Talk & Anticipation', 4, 25, '{text,photo}'::response_kind[])
+on conflict (text) do update set theme = excluded.theme, week = excluded.week, min_day = excluded.min_day, allowed_kinds = excluded.allowed_kinds;
+
+insert into cafes (city_id, name, address, price_band, tags, capacity) select c.id, v.name, v.addr, v.band, string_to_array(v.tags, ','), 8 from (values
+('Lahore', 'Cafe Aylanto', 'Gulberg III', '$$', 'quiet,garden'),
+('Lahore', 'Butlers Chocolate Café', 'DHA Phase 5', '$$', 'dessert,family'),
+('Lahore', 'Espresso Lahore', 'MM Alam Road', '$$', 'coffee,work-friendly'),
+('Lahore', 'Chaaye Khana', 'Gulberg', '$', 'chai,casual'),
+('Karachi', 'Café Flo', 'Clifton', '$$', 'quiet,view'),
+('Karachi', 'Dhaaba Tea House', 'Zamzama', '$', 'chai,casual'),
+('Karachi', 'Mocca Bean', 'DHA Phase 6', '$$', 'coffee,garden'),
+('Karachi', 'The Bun Kabab Cafe', 'Khadda Market', '$', 'casual,local'),
+('Islamabad', 'Cafe Bistro Ten', 'F-7 Markaz', '$$', 'quiet,coffee'),
+('Islamabad', 'Chaaye Khana Isb', 'F-6', '$', 'chai,casual'),
+('Islamabad', 'Mocca Margalla', 'Margalla Road', '$$', 'view,garden'),
+('Islamabad', 'Street 1 Cafe', 'F-7', '$$', 'work-friendly')
+) as v(city, name, addr, band, tags) join cities c on c.name = v.city and c.country = 'PK' on conflict (city_id, name) do nothing;
+
+insert into pricing (country, product, currency, amount_cents) values ('PK','season_pass','PKR',299900),('PK','plus_monthly','PKR',99900),('DEFAULT','season_pass','USD',1499),('DEFAULT','plus_monthly','USD',499) on conflict (country, product) do nothing;

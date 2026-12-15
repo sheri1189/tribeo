@@ -32,3 +32,12 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-022 — Email + password is the primary working auth path**; phone OTP, Apple and Google are fully built UI/flows but need provider configuration (Founder TODO).
 - **D-023 — Light status of "no Alert.alert".** An ESLint rule forbids `Alert.alert`; confirmations use the promise-based `confirm()` dialog; permission-denied states deep-link to Settings instead of an alert.
 - **D-024 — RTL strategy.** Layout direction is applied by setting `direction` on the root `View` (works instantly on language switch, no reload) in addition to `I18nManager.forceRTL` (persists for next launch). Directional icons are mirrored in the `Icon` wrapper.
+- **D-030 — Date of birth nullable until the age-gate step**; a `profiles_adult` check enforces 18+ once set.
+- **D-031 — Responses are written only through `submit_response()`** (no client insert policy) so lateness, moderation and contact-info blocking cannot be bypassed.
+- **D-032 — `created_at` on responses/notes/messages/notifications defaults to `effective_now()`** so the Time Machine produces coherent history.
+- **D-033 — Prompt timing.** Day N window starts at `started_at + (N-1) days`; prompts for day N+1 are pre-created so the host can edit/swap; late = after 24h, closed after 48h.
+- **D-034 — Video unlock** = `started_at + 30 days` (`video_unlocks_at`); the client must use the server value, not `day >= 30`.
+- **D-035 — SQL-first automation.** Cron/maintenance (`run_maintenance()`, `tick_circle()`) are SQL functions so nothing depends on undeployable Edge Functions; clients call `tick_circle` on open so the Time Machine works at any speed.
+- **D-036 — Prompt bank has 120 (not 150) prompts** (30 per week-theme); the generator avoids repeats within a circle and the bank can grow by SQL insert.
+- **D-037 — `dev_mode` flag** gates `dev_promote_self()`; must be turned off before launch (PROGRESS Founder TODO #9).
+- **D-038 — Block checks in RLS use the security-definer `is_blocked_between()`**; a direct subquery on `blocks` fails for the blocked party (bug found by `test:rls`, fixed in 0008).

@@ -7,8 +7,8 @@
 
 | Phase | State |
 |-------|-------|
-| 0 Foundation & design system | in progress |
-| 1 Database & backend baseline | not started |
+| 0 Foundation & design system | done |
+| 1 Database & backend baseline | done |
 | 2 Auth, verification, onboarding, profile | not started |
 | 3 Matching & Circle formation | not started |
 | 4 Daily ritual & reveal engine | not started |
@@ -41,14 +41,15 @@
 - [ ] Phase commit
 
 ## Phase 1 — Database & backend baseline
-- [ ] Migrations 0001+ per Section 11 (tables, enums, `effective_now()` with time machine, RLS, helper functions, storage buckets + policies, pgvector, pg_cron where available)
-- [ ] `circle_member_public` view (photo only after reveal day)
-- [ ] Apply to cloud DB, generate TS types
-- [ ] `supabase/seed.sql` (cities, 150 prompts, 12 cafés, interests catalog)
-- [ ] `scripts/seed-demo.ts` (40 `demo_` users, 6 circles, 10 days of answers, flagged `is_demo`) and `scripts/remove-demo-data.ts`
-- [ ] RLS test suite proving: no read of others' answers before answering, blocks invisible, non-members blocked, photo hidden before Day 10
-- [ ] Admin RPCs: `admin_set_time_multiplier`, `admin_run_matching`
-- [ ] `scripts/set-secrets.sh`
+- [x] Migrations 0001–0008 (tables, enums, `effective_now()` time machine, RLS, helpers, storage buckets + policies, pgvector, pg_cron job `cs-maintenance`) — **applied to the cloud DB** via `npm run db:apply`
+- [x] `circle_member_public` view (photo only after reveal day)
+- [x] TS types generated (`npm run db:types` → `src/types/database.ts`)
+- [x] `supabase/seed.sql` (6 cities, 120 prompts, 12 cafés, 35 interests, pricing) built by `scripts/build-seed.ts`
+- [x] `scripts/seed-demo.ts` (40 `demo_` users, 6 circles, 10 days of answers) and `scripts/remove-demo-data.ts`
+- [x] `npm run test:rls` — 27 integration checks pass against the cloud project (hidden-until-answered, non-members, blocks, photo gate, no client insert on responses, no role escalation, time-machine admin only)
+- [x] Admin RPCs: `admin_set_time_multiplier`, `admin_reset_time`, `admin_run_matching` (request); matching execution lands in Phase 3
+- [x] `scripts/set-secrets.sh`
+- Demo logins: `demo_1@circlesync.test` … `demo_40@circlesync.test`, password `Demo-Pass-123!` (demo only; `npm run demo:remove` deletes them).
 
 ## Phase 2 — Auth, verification, onboarding, profile
 - [ ] Welcome, sign-up (checklist, strength, confirm), log-in, forgot/reset, phone OTP, age gate, terms consent
@@ -128,8 +129,10 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 7. **Secrets for Edge Functions**: put values in `.env.secrets` (never paste in chat) then run `bash scripts/set-secrets.sh`. Names: `ANTHROPIC_API_KEY`, `EMBEDDING_API_KEY`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `REVENUECAT_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `EXPO_ACCESS_TOKEN`. Client-safe keys go in `.env.local`: `EXPO_PUBLIC_LIVEKIT_URL`, `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_SENTRY_DSN`, `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
 8. **Rotate nothing now, but note:** the `.env.secrets` file is open in your editor; it is git-ignored and was never printed or committed.
 
+9. **Before launch:** set `app_config.dev_mode` to `false` (disables `dev_promote_self()`), and `dev_auto_approve_verification` to `false`. Schedule `select public.run_maintenance();` externally if `pg_cron` is not enabled.
+
 (Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
 
 ## Destructive-operation log (live cloud database)
 
-_No destructive operations have been run. Any `drop`, `truncate`, storage-bucket deletion, or `demo:remove` execution is recorded here before it runs._
+_No destructive operations have been run on schema/data except `demo:remove` (deletes only `is_demo` rows; ran once to verify, then re-seeded). Any `drop`, `truncate`, storage-bucket deletion, or `demo:remove` execution is recorded here before it runs._

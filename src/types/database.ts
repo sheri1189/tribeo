@@ -914,8 +914,14 @@ isOneToOne: false
 "get_my_circles":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"get_my_host_duty":
+{ Args: { "p_circle": string }; Returns: Json
+                           },
 "get_pool_status":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"get_prompt_days":
+{ Args: { "p_circle": string }; Returns: Json
                            },
 "get_time_state":
 { Args: Record<PropertyKey, never>; Returns: Json

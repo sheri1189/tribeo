@@ -105,7 +105,8 @@
     "test:rls": "tsx scripts/test-rls.ts",
     "test:flow": "tsx scripts/test-flow.ts",
     "test:circle": "tsx scripts/test-circle-flow.ts",
-    "match:run": "tsx scripts/run-matching.ts"
+    "match:run": "tsx scripts/run-matching.ts",
+    "test:days": "tsx scripts/test-ten-days.ts"
   },
   "private": true,
   "jest": {

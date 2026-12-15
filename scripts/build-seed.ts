@@ -69,7 +69,8 @@ const wk: Record<number, string[]> = {
 const prompts: { t: string; wk: number; md: number; kinds: string }[] = [];
 for (const w of [1, 2, 3, 4]) wk[w].forEach((t, i) => {
   const md = (w - 1) * 7 + 1;
-  const kinds = w === 1 ? '{text}' : i % 3 === 0 ? '{text,voice}' : i % 3 === 1 ? '{text,voice,photo}' : '{text,photo}';
+  // Voice is gated by day (from Day 4) and photos by day (from Day 10) at generation/submit time; prompts just declare what they suit.
+  const kinds = w === 1 ? '{text,voice}' : i % 3 === 0 ? '{text,voice}' : '{text,voice,photo}';
   prompts.push({ t, wk: w, md: i % 5 === 4 ? md + 3 : md, kinds });
 });
 out.push('insert into prompts_bank (text, theme, week, min_day, allowed_kinds) values\n' + prompts.map((p) =>

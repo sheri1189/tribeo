@@ -24,6 +24,7 @@ export default function DevHome() {
     <AuthLayout title="Developer tools" subtitle={`Signed in as ${profile?.first_name ?? '?'} (${profile?.role ?? 'user'})`} onBack={() => router.back()} testID="screen-dev">
       <Card>
         <ListItem icon="settings" title="UI kit" chevron onPress={() => router.push('/dev/ui-kit')} />
+        <ListItem icon="time" title="Time Machine" chevron onPress={() => router.push('/dev/time-machine')} testID="li-time" />
         <ListItem icon="shield" title="Promote me to admin" subtitle="Needs app_config.dev_mode = true" onPress={() => void promote()} testID="li-promote" />
         {staff ? <ListItem icon="sparkles" title="Admin" chevron onPress={() => router.push('/admin')} testID="li-admin" /> : null}
       </Card>

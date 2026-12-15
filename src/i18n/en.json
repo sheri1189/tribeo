@@ -493,5 +493,46 @@
     "approve": "Approve",
     "reject": "Reject",
     "selfie": "Selfie"
+  },
+  "today": {
+    "submit": "Share my answer",
+    "caption": "Caption",
+    "captionPlaceholder": "Say something about this photo…",
+    "lateInfo": "This question is still open. Answering late is completely fine.",
+    "closed": "This question has closed. You can still read it, but new answers are no longer accepted.",
+    "noneTitle": "Your first question is on its way",
+    "noneBody": "Come back when Day 1 begins.",
+    "othersLocked": "Answer to unlock everyone else",
+    "everyone": "Your Circle's answers",
+    "heldForReview": "Your answer is shared and being checked by our team.",
+    "crisis": "If you're going through something hard, you're not alone — the Safety Center has people you can reach.",
+    "kind": {
+      "text": "Text",
+      "voice": "Voice",
+      "photo": "Photo"
+    },
+    "err": {
+      "contact_info_blocked": "Please keep phone numbers, handles and links out for now — they unlock later in your Circle.",
+      "prompt_closed": "This question has closed.",
+      "already_answered": "You've already answered this one.",
+      "kind_not_allowed": "That type of answer isn't available yet.",
+      "prompt_not_open": "This question hasn't dropped yet.",
+      "invalid_text": "Your answer needs 1–1,000 characters.",
+      "invalid_media": "We couldn't use that file. Please try again.",
+      "invalid_duration": "Voice answers can be up to 60 seconds.",
+      "account_restricted": "Your account can't post right now."
+    },
+    "host": {
+      "badge": "You're hosting Day {{n}}",
+      "drops": "drops in {{time}}",
+      "yours": "Written by you",
+      "suggested": "Suggested for your Circle",
+      "change": "Change the question",
+      "writeOwn": "Write your own",
+      "placeholder": "Ask something that gets people talking…",
+      "use": "Use my question",
+      "saved": "Question updated.",
+      "invalid": "Use 8–200 characters."
+    }
   }
 }

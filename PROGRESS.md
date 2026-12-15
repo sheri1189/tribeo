@@ -11,7 +11,7 @@
 | 1 Database & backend baseline | done |
 | 2 Auth, verification, onboarding, profile | done |
 | 3 Matching & Circle formation | done |
-| 4 Daily ritual & reveal engine | not started |
+| 4 Daily ritual & reveal engine | done |
 | 5 Thread, appreciation, notifications | not started |
 | 6 Safety & moderation | not started |
 | 7 Health, video, Season & meetups | not started |
@@ -73,11 +73,14 @@
 - Mocked: Claude-written "why you fit" (template fallback until an LLM Edge Function is deployed + `ANTHROPIC_API_KEY`).
 
 ## Phase 4 — Daily ritual & reveal engine
-- [ ] `prompt-drop` + `generate-prompt` (bank + AI personalisation + host rotation)
-- [ ] Today screen + composer (text / voice / photo), draft autosave
-- [ ] Submit → RLS unlock → reveal carousel
-- [ ] Locked cards leak nothing (verified by test)
-- [ ] Slow-reveal rules, late answers, 48h expiry, Host UI
+- [x] Prompt engine in SQL (`generate_due_prompts`, bank + host rotation + week themes, kinds filtered by day), run lazily via `tick_circle()` on every app open and by pg_cron `run_maintenance()` every 5 min
+- [x] Today screen: prompt card, day history chips, text composer (1–1000, counter, draft autosave per prompt), voice (≤60s recorder + waveform + playback), photo (compress ≤1600px + caption), late banner / closed state
+- [x] Submit through `submit_response` (server-side moderation + contact-info block) → reveal list with 600ms card reveal + haptics; locked cards carry no content (RLS returns zero rows before you answer)
+- [x] Slow reveal: voice from Day 4, photos (answers + profile photos) from Day 10, video answers from Day 20 — enforced in SQL
+- [x] Late answers (>24h) tagged quietly, prompts close at 48h
+- [x] Rotating Host: see tomorrow's question, swap for a bank option or write your own (`host_prompt_options`, `host_set_prompt`; locked once dropped)
+- [x] Dev Time Machine screen (`/dev/time-machine`, admin only): speeds 1×…1 day = 2 min, +1/3/7/30 day jumps, reset
+- [x] `npm run test:days` — 243 checks over a 10-day, 6-user simulation (locking/unlocking each day, kinds by day, host rotation, late/closed, photo reveal)
 
 ## Phase 5 — Thread, appreciation, notifications
 - [ ] Thread (realtime, FlashList, optimistic send, replies, system messages)

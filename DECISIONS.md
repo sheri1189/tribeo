@@ -48,3 +48,4 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-044 — Apple/Google brand glyphs omitted** (icons must go through the lucide-only `Icon` wrapper); buttons are text-labelled.
 - **D-045 — Zod object-level refinements use `when: () => true`** so "passwords don't match" shows immediately instead of only after every other field is valid.
 - **D-046 — Password reset** uses the implicit/PKCE deep link `circlesync://reset-password` parsed by `parseAuthUrl`; the "request a reset" response never reveals whether the email exists.
+- **D-050 — Matching second pass:** leftovers after the strict pass (everyone needs ≥2 bonds S≥0.6) get one more pass needing ≥1 bond, so small pools still form Circles; everything else (type, age, language, blocks, past circles, shared slots) stays hard.

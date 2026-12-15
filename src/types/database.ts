@@ -836,8 +836,29 @@ isOneToOne: false
             "activate_circle":
 { Args: { "p_circle": string }; Returns: undefined
                            },
+"admin_apply_matching":
+{ Args: { "p_city": string,"p_groups": Json,"p_run"?: string }; Returns: number
+                           },
+"admin_backfill":
+{ Args: { "p_circle": string,"p_shared"?: (string)[],"p_user": string,"p_why"?: string }; Returns: undefined
+                           },
+"admin_get_candidates":
+{ Args: { "p_ids": (string)[] }; Returns: Json
+                           },
+"admin_get_match_pool":
+{ Args: { "p_city": string }; Returns: Json
+                           },
+"admin_list_verifications":
+{ Args: { "p_status"?: string }; Returns: Json
+                           },
+"admin_open_circles":
+{ Args: { "p_city": string }; Returns: Json
+                           },
 "admin_reset_time":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_review_verification":
+{ Args: { "p_approve": boolean,"p_id": string,"p_note"?: string }; Returns: undefined
                            },
 "admin_run_matching":
 { Args: { "p_city": string }; Returns: Json
@@ -856,6 +877,9 @@ isOneToOne: false
                            },
 "config_int":
 { Args: { "p_default": number,"p_key": string }; Returns: number
+                           },
+"create_circles_from_groups":
+{ Args: { "p_city": string,"p_groups": Json,"p_run"?: string }; Returns: number
                            },
 "current_prompt_id":
 { Args: { "p_circle": string }; Returns: string
@@ -911,6 +935,9 @@ isOneToOne: false
 "host_set_prompt":
 { Args: { "p_circle": string,"p_day": number,"p_text": string }; Returns: undefined
                            },
+"invite_to_circle":
+{ Args: { "p_circle": string,"p_shared"?: (string)[],"p_user": string,"p_why"?: string }; Returns: undefined
+                           },
 "is_active_member":
 { Args: { "c": string }; Returns: boolean
                            },
@@ -934,6 +961,9 @@ isOneToOne: false
                            },
 "mark_notifications_read":
 { Args: { "p_ids"?: (string)[] }; Returns: undefined
+                           },
+"match_pool_candidates":
+{ Args: { "p_city": string }; Returns: Json
                            },
 "media_readable":
 { Args: { "obj_name": string }; Returns: boolean

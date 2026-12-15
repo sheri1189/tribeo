@@ -4,6 +4,7 @@ import { useRouter, useSegments } from 'expo-router';
 import { colors } from '@/theme/colors';
 import { useAuth, useNextRoute } from './useAuth';
 import { guardRedirect } from './routing';
+import { useTimeSync } from '@/lib/useTime';
 import { useIsRootNavigationReady } from './useRootReady';
 
 /** Keeps the user on the right side of the auth/onboarding wall. Renders children always; navigates when needed. */
@@ -15,6 +16,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   const signedIn = useAuth((s) => !!s.session);
   const ready = useAuth((s) => s.ready);
   const navReady = useIsRootNavigationReady();
+  useTimeSync(signedIn);
 
   useEffect(() => {
     if (!ready || !navReady) return;

@@ -10,7 +10,7 @@
 | 0 Foundation & design system | done |
 | 1 Database & backend baseline | done |
 | 2 Auth, verification, onboarding, profile | done |
-| 3 Matching & Circle formation | not started |
+| 3 Matching & Circle formation | done |
 | 4 Daily ritual & reveal engine | not started |
 | 5 Thread, appreciation, notifications | not started |
 | 6 Safety & moderation | not started |
@@ -62,12 +62,15 @@
 - Not verifiable here (no device/emulator): on-screen visuals/screenshots; phone OTP needs an SMS provider; Apple/Google need provider setup (Founder TODO 4–5).
 
 ## Phase 3 — Matching & Circle formation
-- [ ] Pure TS `matching/` module + tests (deterministic, seeded)
-- [ ] `matching-run` Edge Function; `scripts/simulate-matching.ts`
-- [ ] Circle reveal animation, accept/decline (48h), backfill <5
-- [ ] Circle Home (six seats, day counter, Day-30 ring)
-- [ ] "Why you fit" (LLM client with template fallback)
-- [ ] Founding waitlist progress UI
+- [x] Matching engine as a pure, seeded TS module `src/features/matching` (hard filters, pairwise score, group score, greedy + 200-swap search, waiting-time relaxation, backfill, "Why you fit" template) — 15 unit tests
+- [x] `scripts/simulate-matching.ts` (`npm run sim:matching`), `scripts/run-matching.ts` (`npm run match:run -- Lahore [--dry]`)
+- [x] SQL glue: `match_pool_candidates`, `create_circles_from_groups`, `invite_to_circle`, staff wrappers `admin_get_match_pool` / `admin_apply_matching` / `admin_backfill` / `admin_open_circles` / `admin_get_candidates`
+- [x] Admin screens: matching (run → review proposed Circles → create + invite, fill open seats) and verification queue (`/admin`, staff only; promote yourself in `/dev` while `dev_mode` is on)
+- [x] Invite flow: animated "Meet your Circle" reveal, seat sheet (shared interests / why you fit), accept / decline with 48h countdown, waiting state, backfill window; activation at ≥5 acceptances (≥4 at the deadline) sets `started_at`, `video_unlocks_at = +30d`, Day-1/2 prompts
+- [x] Circle Home: six-seat ring with answered-today segments, Day-N progress arc to the Day-30 unlock, entry to Today
+- [x] Founding-waitlist progress UI (pool screen)
+- [x] `npm run test:circle` (20 live checks: invites, activation, decline → priority, dissolve)
+- Mocked: Claude-written "why you fit" (template fallback until an LLM Edge Function is deployed + `ANTHROPIC_API_KEY`).
 
 ## Phase 4 — Daily ritual & reveal engine
 - [ ] `prompt-drop` + `generate-prompt` (bank + AI personalisation + host rotation)

@@ -103,7 +103,9 @@
     "demo:remove": "tsx scripts/remove-demo-data.ts",
     "sim:matching": "tsx scripts/simulate-matching.ts",
     "test:rls": "tsx scripts/test-rls.ts",
-    "test:flow": "tsx scripts/test-flow.ts"
+    "test:flow": "tsx scripts/test-flow.ts",
+    "test:circle": "tsx scripts/test-circle-flow.ts",
+    "match:run": "tsx scripts/run-matching.ts"
   },
   "private": true,
   "jest": {

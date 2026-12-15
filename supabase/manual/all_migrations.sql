@@ -1425,6 +1425,169 @@ end $$;
 grant execute on function admin_list_verifications(text), admin_review_verification(uuid, boolean, text) to authenticated;
 
 
+-- ===== 0010_matching.sql =====
+-- 0010: matching glue. The algorithm itself is the pure TS module src/features/matching (shared by the admin screen,
+-- scripts/run-matching.ts and — when deployed — the matching-run Edge Function). SQL only reads candidates and writes invites.
+
+create or replace function match_pool_candidates(p_city uuid) returns jsonb
+language sql stable security definer set search_path = public, extensions, pg_temp as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+    'id', p.id, 'first_name', p.first_name, 'gender', p.gender,
+    'age', extract(year from age(p.date_of_birth))::int, 'circle_pref', p.circle_pref, 'age_pref_range', p.age_pref_range,
+    'languages', p.languages, 'interests', p.interests, 'goals', p.goals, 'personality', p.personality, 'values', p.values_vec,
+    'availability', p.availability, 'embedding', p.interest_embedding::text,
+    'waiting_days', extract(epoch from (now() - mp.joined_at)) / 86400.0, 'priority', mp.priority, 'declines', mp.declines,
+    'past_mates', coalesce((select jsonb_agg(distinct o.user_id) from circle_members me join circle_members o on o.circle_id = me.circle_id
+                            where me.user_id = p.id and o.user_id <> p.id and me.joined_at is not null and o.joined_at is not null), '[]'::jsonb),
+    'blocked', coalesce((select jsonb_agg(x) from (select blocked as x from blocks where blocker = p.id union select blocker from blocks where blocked = p.id) b), '[]'::jsonb)
+  ) order by mp.priority desc, mp.joined_at), '[]'::jsonb)
+  from match_pool mp join profiles p on p.id = mp.user_id
+  where mp.city_id = p_city and p.onboarding_done and p.verified and p.status = 'active' and p.date_of_birth is not null
+    and not exists (select 1 from circle_members cm join circles c on c.id = cm.circle_id
+                    where cm.user_id = p.id and cm.status in ('invited','active','paused') and c.status in ('forming','accepting','online_phase','season','permanent','paused'));
+$$;
+
+create or replace function create_circles_from_groups(p_city uuid, p_groups jsonb, p_run uuid default null) returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare g jsonb; m jsonb; v_circle uuid; v_n int := 0; v_deadline timestamptz := effective_now() + make_interval(hours => config_int('invite_hours', 48)); v_name text;
+begin
+  for g in select * from jsonb_array_elements(coalesce(p_groups, '[]'::jsonb)) loop
+    v_name := (array['Lantern','Saffron','Monsoon','Jasmine','Cedar','Mulberry','Willow','Ember','Harbor','Orchard'])[1 + floor(random() * 10)::int] || ' Circle';
+    insert into circles (name, city_id, type, status, invite_deadline, vibe)
+      values (v_name, p_city, coalesce(g->>'type', 'mixed')::circle_type, 'accepting', v_deadline, jsonb_build_object('score', g->'score', 'min_pair', g->'minPair'))
+      returning id into v_circle;
+    for m in select * from jsonb_array_elements(g->'members') loop
+      insert into circle_members (circle_id, user_id, status, why_fit, shared_interests)
+        values (v_circle, (m->>'user_id')::uuid, 'invited', m->>'why_fit', coalesce(array(select jsonb_array_elements_text(m->'shared_interests')), '{}'));
+      perform notify_user((m->>'user_id')::uuid, 'circle_invite', 'circle', 'Meet your Circle',
+        'Five people who fit you are waiting. You have 48 hours to say yes.', jsonb_build_object('circle_id', v_circle), 'circle_invite:' || v_circle);
+    end loop;
+    v_n := v_n + 1;
+  end loop;
+  if p_run is not null then
+    update matching_runs set status = 'completed', result = jsonb_build_object('groups', v_n), finished_at = now() where id = p_run;
+  end if;
+  return v_n;
+end $$;
+
+-- Add one pool member to a running Circle (backfill window). The member accepts through respond_to_circle_invite().
+create or replace function invite_to_circle(p_circle uuid, p_user uuid, p_why text default null, p_shared text[] default '{}') returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not exists (select 1 from circles where id = p_circle and status in ('online_phase','season') and (backfill_until is null or effective_now() <= backfill_until)) then
+    raise exception 'backfill_closed';
+  end if;
+  insert into circle_members (circle_id, user_id, status, why_fit, shared_interests) values (p_circle, p_user, 'invited', p_why, coalesce(p_shared, '{}'))
+    on conflict (circle_id, user_id) do update set status = 'invited', why_fit = excluded.why_fit, shared_interests = excluded.shared_interests, declined_at = null;
+  perform notify_user(p_user, 'circle_invite', 'circle', 'A Circle has a seat for you', 'A Circle that fits you has an open seat. Tap to meet them.',
+    jsonb_build_object('circle_id', p_circle), 'circle_invite:' || p_circle);
+end $$;
+
+-- Staff wrappers (the app's admin screen). Internal functions above are not callable by clients.
+create or replace function admin_get_match_pool(p_city uuid) returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  return match_pool_candidates(p_city);
+end $$;
+
+create or replace function admin_apply_matching(p_city uuid, p_groups jsonb, p_run uuid default null) returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  return create_circles_from_groups(p_city, p_groups, p_run);
+end $$;
+
+create or replace function admin_backfill(p_circle uuid, p_user uuid, p_why text default null, p_shared text[] default '{}') returns void
+language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  perform invite_to_circle(p_circle, p_user, p_why, p_shared);
+end $$;
+
+-- Circles that are running with open seats inside the backfill window (staff).
+create or replace function admin_open_circles(p_city uuid) returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', c.id, 'name', c.name, 'active', n.active, 'members', n.ids) order by c.created_at)
+    from circles c cross join lateral (select count(*) filter (where status in ('active','invited')) active, jsonb_agg(user_id) filter (where status in ('active','paused','invited')) ids
+                                       from circle_members where circle_id = c.id) n
+    where c.city_id = p_city and c.status = 'online_phase' and (c.backfill_until is null or effective_now() <= c.backfill_until) and n.active < 6), '[]'::jsonb);
+end $$;
+
+revoke all on function match_pool_candidates(uuid), create_circles_from_groups(uuid, jsonb, uuid), invite_to_circle(uuid, uuid, text, text[]) from public, anon, authenticated;
+grant execute on function admin_get_match_pool(uuid), admin_apply_matching(uuid, jsonb, uuid), admin_backfill(uuid, uuid, text, text[]), admin_open_circles(uuid) to authenticated;
+
+
+-- ===== 0011_admin_candidates.sql =====
+-- 0011: candidate JSON for arbitrary users (used to score backfills against an existing Circle's members). Staff only.
+create or replace function admin_get_candidates(p_ids uuid[]) returns jsonb
+language plpgsql stable security definer set search_path = public, extensions, pg_temp as $$
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  return coalesce((select jsonb_agg(jsonb_build_object(
+    'id', p.id, 'first_name', p.first_name, 'gender', p.gender, 'age', extract(year from age(p.date_of_birth))::int,
+    'circle_pref', p.circle_pref, 'age_pref_range', p.age_pref_range, 'languages', p.languages, 'interests', p.interests, 'goals', p.goals,
+    'personality', p.personality, 'values', p.values_vec, 'availability', p.availability, 'embedding', p.interest_embedding::text,
+    'waiting_days', 0, 'priority', 0,
+    'past_mates', coalesce((select jsonb_agg(distinct o.user_id) from circle_members me join circle_members o on o.circle_id = me.circle_id
+                            where me.user_id = p.id and o.user_id <> p.id and me.joined_at is not null and o.joined_at is not null), '[]'::jsonb),
+    'blocked', coalesce((select jsonb_agg(x) from (select blocked as x from blocks where blocker = p.id union select blocker from blocks where blocked = p.id) b), '[]'::jsonb)
+  )) from profiles p where p.id = any (p_ids)), '[]'::jsonb);
+end $$;
+grant execute on function admin_get_candidates(uuid[]) to authenticated;
+
+-- The staff wrapper records the matching run itself (matching_runs has no client write policy).
+create or replace function admin_apply_matching(p_city uuid, p_groups jsonb, p_run uuid default null) returns int
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare v_run uuid := p_run;
+begin
+  if not is_staff() then raise exception 'forbidden'; end if;
+  if v_run is null then insert into matching_runs (city_id, status, requested_by) values (p_city, 'requested', auth.uid()) returning id into v_run; end if;
+  return create_circles_from_groups(p_city, p_groups, v_run);
+end $$;
+
+
+-- ===== 0012_fix_decline.sql =====
+-- 0012: declining must not try to return the circle home (the decliner is no longer a member → not_a_member rolled the decline back).
+create or replace function respond_to_circle_invite(p_circle uuid, p_accept boolean) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user(); cm circle_members%rowtype; ci circles%rowtype; v_active int; v_decl int;
+begin
+  select * into cm from circle_members where circle_id = p_circle and user_id = u for update;
+  if not found then raise exception 'not_invited'; end if;
+  select * into ci from circles where id = p_circle for update;
+  if cm.status <> 'invited' then raise exception 'already_responded'; end if;
+  if ci.invite_deadline is not null and effective_now() > ci.invite_deadline and ci.status in ('forming','accepting') then
+    raise exception 'invite_expired';
+  end if;
+
+  if p_accept then
+    update circle_members set status = 'active', accepted_at = effective_now(), joined_at = effective_now(), last_active_at = effective_now()
+      where circle_id = p_circle and user_id = u;
+    delete from match_pool where user_id = u;
+    select count(*) into v_active from circle_members where circle_id = p_circle and status = 'active';
+    if ci.status in ('forming','accepting') and v_active >= 5 then perform activate_circle(p_circle);
+    elsif ci.status in ('online_phase') then
+      -- late joiner / backfill: catch-up message
+      perform system_message(p_circle, 'A new member joined your Circle.');
+    end if;
+  else
+    select coalesce(declines, 0) into v_decl from match_pool where user_id = u;
+    if coalesce(v_decl, (select count(*) from circle_members where user_id = u and declined_at is not null)) >= 2 then
+      raise exception 'decline_limit';
+    end if;
+    update circle_members set status = 'left', declined_at = effective_now() where circle_id = p_circle and user_id = u;
+    insert into match_pool (user_id, city_id, declines, priority)
+      select u, p.city_id, coalesce(v_decl, 0) + 1, 1 from profiles p where p.id = u
+      on conflict (user_id) do update set declines = match_pool.declines + 1, priority = match_pool.priority + 1;
+    select count(*) into v_active from circle_members where circle_id = p_circle and status in ('active','invited');
+    if v_active < 4 and ci.status in ('forming','accepting') then perform dissolve_circle(p_circle); end if;
+  end if;
+  if not p_accept then return jsonb_build_object('declined', true); end if;
+  return get_circle_home(p_circle);
+end $$;
+
+
 -- ===== seed.sql =====
 -- generated by scripts/build-seed.ts — idempotent
 

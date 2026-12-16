@@ -27,6 +27,7 @@ Remove all demo data with `npm run demo:remove`.
 | Command | What it does |
 |---|---|
 | `npm run db:apply` | applies new files in `supabase/migrations` over the direct connection |
+| `npm run db:apply -- --seed` | the same, then loads cities, prompts, cafés, interests and prices (needed once on a new project) |
 | `npm run db:types` | regenerates `src/types/database.ts` |
 | `npm run db:drift` | checks live SQL functions match the migration files |
 | `npm run audit:security` | checks RLS, function grants and delete rules |

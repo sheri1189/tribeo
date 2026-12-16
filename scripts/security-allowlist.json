@@ -3,7 +3,7 @@
   "admin_list_reports", "admin_list_verifications", "admin_open_circles", "admin_reset_time", "admin_resolve_report",
   "admin_review_verification", "admin_run_matching", "admin_set_time_multiplier", "admin_set_user_status", "begin_erasure",
   "block_user", "check_in", "circle_day", "delete_account", "delete_message", "dev_promote_self", "erasing_now", "export_my_data",
-  "get_circle_home", "get_graduation", "get_meetup", "get_memory_book", "get_my_appreciation_notes", "get_my_blocks",
+  "get_circle_home", "get_circle_insights", "get_graduation", "get_meetup", "get_memory_book", "get_my_appreciation_notes", "get_my_blocks",
   "get_my_circles", "get_my_host_duty", "get_my_reports", "get_pool_status", "get_prompt_days", "get_season", "get_time_state",
   "get_today_prompt", "get_verification_status", "has_answered", "host_prompt_options", "host_set_prompt", "is_active_member",
   "is_admin", "is_blocked_between", "is_circle_member", "is_staff", "leave_circle", "mark_notes_read", "mark_notifications_read",

@@ -10,6 +10,12 @@ import { haptics } from '@/lib/haptics';
 export function useFormChain<K extends string>(order: readonly K[], onDone?: () => void) {
   const refs = useRef<Partial<Record<K, TextInputRef | null>>>({});
 
+  // One ref callback per field for the life of the form (a new one each render would blur the focused input).
+  const setters = useRef<Partial<Record<K, (r: TextInputRef | null) => void>>>({});
+  const setterFor = useCallback((k: K) => (setters.current[k] ??= (r) => {
+    refs.current[k] = r;
+  }), []);
+
   const focus = useCallback((k: K) => refs.current[k]?.focus(), []);
 
   const props = useCallback(
@@ -17,9 +23,7 @@ export function useFormChain<K extends string>(order: readonly K[], onDone?: () 
       const idx = order.indexOf(k);
       const last = idx === order.length - 1;
       return {
-        inputRef: (r: TextInputRef | null) => {
-          refs.current[k] = r;
-        },
+        inputRef: setterFor(k),
         returnKeyType: (last ? 'done' : 'next') as 'done' | 'next',
         onSubmitEditing: () => {
           if (last) onDone?.();
@@ -27,7 +31,7 @@ export function useFormChain<K extends string>(order: readonly K[], onDone?: () 
         },
       };
     },
-    [order, onDone, focus],
+    [order, onDone, focus, setterFor],
   );
 
   /** Focus first invalid field + warning haptic (Section 8.5). Pass as handleSubmit's 2nd arg. */

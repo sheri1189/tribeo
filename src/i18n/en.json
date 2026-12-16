@@ -300,7 +300,10 @@
     "passwordChanged": "Password updated.",
     "wrongCurrent": "Your current password is incorrect.",
     "checkEmailConfirm": "Check your email to confirm your account, then log in.",
-    "rateLimited": "Too many attempts. Please wait a minute and try again."
+    "rateLimited": "Too many attempts. Please wait a minute and try again.",
+    "featureMatch": "Matched for you",
+    "featureDaily": "One question a day",
+    "featureSafe": "Verified and safe"
   },
   "onb": {
     "step": "Step {{n}} of {{total}}",
@@ -809,5 +812,16 @@
     "voteBody": "You finished your Season. Vote to keep going as a permanent Circle.",
     "voteYes": "Keep our Circle",
     "voteNo": "Not now"
+  },
+  "insights": {
+    "title": "Your Circle at a glance",
+    "streak": "Day streak",
+    "answers": "Your answers",
+    "notes": "Notes received",
+    "rate": "Circle participation",
+    "week": "Last 7 questions",
+    "weekHint": "How many answered. Pink bars are days you joined in.",
+    "dayShort": "D{{n}}",
+    "showingUp": "Who has been showing up"
   }
 }

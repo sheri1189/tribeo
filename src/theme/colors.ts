@@ -1,12 +1,12 @@
 // Midnight Rose — the ONLY place colour literals may live (Section 8.1). No blue, no light backgrounds.
 export const colors = {
   bg: '#0B0309',
-  bgElevated: '#140610',
-  surface: '#1C0A16',
-  surfaceRaised: '#261120',
-  surfaceHigh: '#321929',
-  border: '#4B2140',
-  borderStrong: '#6A2E59',
+  bgElevated: '#170818',
+  surface: '#220E24',
+  surfaceRaised: '#2F1532',
+  surfaceHigh: '#3E1D42',
+  border: '#572A58',
+  borderStrong: '#81407C',
   overlay: '#0B0309CC',
 
   primary: '#FF3E9D',
@@ -38,6 +38,9 @@ export const colors = {
   warningSoft: '#FFB84D26',
   dangerSoft: '#FF547026',
   goldSoft: '#FFC16626',
+  coral: '#FF7A70',
+  coralSoft: '#FF7A7030',
+  orchidSoft: '#E04FD630',
   sheen: '#FFFFFF10',
   transparent: '#00000000',
   shadow: '#000000',
@@ -56,6 +59,17 @@ export const gradients = {
   glow: [colors.primaryGlow, colors.transparent] as const,
   sheen: [colors.sheen, colors.transparent] as const,
   hero: [colors.surfaceRaised, colors.bg] as const,
+  dim: [colors.borderStrong, colors.border] as const,
 };
+
+/** Accent pairs used to tell icons and stats apart at a glance. */
+export const accents = {
+  pink: { color: 'primary', soft: colors.primarySoft },
+  orchid: { color: 'orchid', soft: colors.orchidSoft },
+  gold: { color: 'gold', soft: colors.goldSoft },
+  mint: { color: 'success', soft: colors.successSoft },
+  coral: { color: 'coral', soft: colors.coralSoft },
+} as const;
+export type Accent = keyof typeof accents;
 
 export type ColorToken = Exclude<keyof typeof colors, 'members' | 'avatarSkin' | 'avatarHair'>;

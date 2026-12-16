@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { colors, type ColorToken } from '@/theme/colors';
+import { accents, colors, type Accent, type ColorToken } from '@/theme/colors';
 import { haptics } from '@/lib/haptics';
 import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
@@ -10,6 +10,7 @@ export type ListItemProps = {
   subtitle?: string;
   icon?: IconName;
   iconColor?: ColorToken;
+  accent?: Accent;
   trailing?: React.ReactNode;
   onPress?: () => void;
   chevron?: boolean;
@@ -18,12 +19,12 @@ export type ListItemProps = {
   testID?: string;
 };
 
-export function ListItem({ title, subtitle, icon, iconColor = 'primary', trailing, onPress, chevron, destructive, disabled, testID }: ListItemProps) {
+export function ListItem({ title, subtitle, icon, iconColor = 'primary', accent = 'pink', trailing, onPress, chevron, destructive, disabled, testID }: ListItemProps) {
   const content = (
     <View style={styles.row}>
       {icon ? (
-        <View style={[styles.iconWrap, destructive && styles.iconDanger]}>
-          <Icon name={icon} size={20} color={destructive ? 'danger' : iconColor} />
+        <View style={[styles.iconWrap, { backgroundColor: accents[accent].soft }, destructive && styles.iconDanger]}>
+          <Icon name={icon} size={20} color={destructive ? 'danger' : accent === 'pink' ? iconColor : accents[accent].color} />
         </View>
       ) : null}
       <View style={styles.text}>
@@ -60,7 +61,7 @@ export function ListItem({ title, subtitle, icon, iconColor = 'primary', trailin
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 8 },
-  iconWrap: { width: 40, height: 40, borderRadius: 12, backgroundColor: colors.primaryFaint, alignItems: 'center', justifyContent: 'center' },
+  iconWrap: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   iconDanger: { backgroundColor: colors.dangerSoft },
   text: { flex: 1, gap: 2 },
   pressed: { backgroundColor: colors.surfaceHigh, borderRadius: 12 },

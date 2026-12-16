@@ -18,8 +18,8 @@ export function SocialButtons({ onDone }: { onDone?: () => void }) {
   };
   return (
     <View style={{ gap: spacing.md }}>
-      <Button title={t('auth.continueApple')} variant="secondary" loading={busy === 'apple'} disabled={!!busy} onPress={() => run('apple')} testID="btn-apple" />
-      <Button title={t('auth.continueGoogle')} variant="secondary" loading={busy === 'google'} disabled={!!busy} onPress={() => run('google')} testID="btn-google" />
+      <Button title={t('auth.continueApple')} variant="secondary" leadingIcon="device" loading={busy === 'apple'} disabled={!!busy} onPress={() => run('apple')} testID="btn-apple" />
+      <Button title={t('auth.continueGoogle')} variant="secondary" leadingIcon="globe" loading={busy === 'google'} disabled={!!busy} onPress={() => run('google')} testID="btn-google" />
     </View>
   );
 }

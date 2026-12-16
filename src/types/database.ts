@@ -1048,6 +1048,9 @@ isOneToOne: false
 "get_circle_home":
 { Args: { "p_circle": string }; Returns: Json
                            },
+"get_circle_insights":
+{ Args: { "p_circle": string }; Returns: Json
+                           },
 "get_graduation":
 { Args: { "p_circle": string }; Returns: Json
                            },

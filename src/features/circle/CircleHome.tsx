@@ -16,6 +16,7 @@ import { useNow } from '@/lib/useTime';
 import { formatCountdown, msUntil } from '@/lib/time';
 import { REVEAL_DAYS, VIDEO_UNLOCK_DAY } from '@/lib/constants';
 import { canUseGroupVideo, revealStage } from './reveal';
+import { CircleInsights } from './CircleInsights';
 import { MembershipCard } from './MembershipCard';
 import { SeatActions } from './SeatActions';
 import { t } from '@/i18n';
@@ -79,6 +80,7 @@ export function CircleHome({ circleId }: { circleId: string }) {
           <Button title={t('video.joinAudio')} leadingIcon="mic" variant="secondary" onPress={() => router.push({ pathname: '/room/[circleId]', params: { circleId, mode: 'audio' } })} testID="btn-join-audio" />
         ) : null}
         <Button title={t('circle.openToday')} leadingIcon="tabToday" onPress={() => router.navigate('/(main)/today')} testID="btn-open-today" />
+        <CircleInsights circleId={circleId} day={day} />
         <MembershipCard circleId={circleId} paused={home?.my_status === 'paused'} />
       </StateView>
 

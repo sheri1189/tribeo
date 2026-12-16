@@ -108,12 +108,12 @@ export default function Me() {
 
       <SectionHeader title={t('profile.account')} />
       <Card>
-        <ListItem icon="bellRing" title={t('push.inbox')} chevron onPress={() => router.push('/notifications')} testID="li-inbox" />
-        <ListItem icon="bell" title={t('profile.notifications')} chevron onPress={() => router.push('/settings/notifications')} testID="li-notifications" />
-        <ListItem icon="password" title={t('profile.security')} chevron onPress={() => router.push('/settings/security')} testID="li-security" />
-        <ListItem icon="safety" title={t('safety.center')} chevron onPress={() => router.push('/safety')} testID="li-safety" />
-        <ListItem icon="crown" title={t('pay.title')} chevron onPress={() => router.push('/paywall')} testID="li-paywall" />
-        <ListItem icon="download" title={t('profile.exportData')} onPress={() => void exportData()} testID="li-export" />
+        <ListItem icon="bellRing" accent="gold" title={t('push.inbox')} chevron onPress={() => router.push('/notifications')} testID="li-inbox" />
+        <ListItem icon="bell" accent="gold" title={t('profile.notifications')} chevron onPress={() => router.push('/settings/notifications')} testID="li-notifications" />
+        <ListItem icon="password" accent="orchid" title={t('profile.security')} chevron onPress={() => router.push('/settings/security')} testID="li-security" />
+        <ListItem icon="safety" accent="mint" title={t('safety.center')} chevron onPress={() => router.push('/safety')} testID="li-safety" />
+        <ListItem icon="crown" accent="gold" title={t('pay.title')} chevron onPress={() => router.push('/paywall')} testID="li-paywall" />
+        <ListItem icon="download" accent="coral" title={t('profile.exportData')} onPress={() => void exportData()} testID="li-export" />
         {profile?.role === 'admin' || profile?.role === 'moderator' ? <ListItem icon="shield" title={t('admin.title')} chevron onPress={() => router.push('/admin')} testID="li-admin" /> : null}
         {devToolsEnabled() ? <ListItem icon="settings" title={t('profile.devTools')} chevron onPress={() => router.push('/dev')} testID="li-dev" /> : null}
         <ListItem icon="leave" title={t('buttons.logOut')} destructive onPress={() => void logOut()} testID="li-logout" />

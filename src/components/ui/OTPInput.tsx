@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import { colors } from '@/theme/colors';
@@ -33,6 +33,12 @@ export function OTPInput({ value, onChangeValue, onComplete, error, loading, suc
   const reduce = useReducedMotion();
   const [focusIdx, setFocusIdx] = useState(0);
   const [left, setLeft] = useState(resendSeconds);
+  const setters = useMemo(
+    () => Array.from({ length: LENGTH }, (_, i) => (r: TextInputRef | null) => {
+      refs.current[i] = r;
+    }),
+    [],
+  );
   const digits = value.padEnd(LENGTH, ' ').split('');
 
   useEffect(() => {
@@ -90,9 +96,7 @@ export function OTPInput({ value, onChangeValue, onComplete, error, loading, suc
           return (
             <TextInput
               key={i}
-              ref={(r) => {
-                refs.current[i] = r;
-              }}
+              ref={setters[i]}
               testID={`${testID}-${i}`}
               value={filled ? d : ''}
               onChangeText={(txt) => onChangeAt(i, txt)}

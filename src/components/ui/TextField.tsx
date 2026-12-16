@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
 import { colors } from '@/theme/colors';
 import { fontFamily } from '@/theme/typography';
@@ -39,14 +39,17 @@ export const TextField = forwardRef<TextInputRef, TextFieldProps>(function TextF
   const wrapRef = useRef<ViewRef>(null);
   const { ensureVisible } = useScrollIntoView();
   const lang = useLanguage((s) => s.language);
-  const setRefs = useCallback(
-    (r: TextInputRef | null) => {
-      inputRef?.(r);
-      if (typeof ref === 'function') ref(r);
-      else if (ref) (ref as React.MutableRefObject<TextInputRef | null>).current = r;
-    },
-    [inputRef, ref],
-  );
+  // TextInput blurs itself whenever its ref callback changes identity, so this one must never change.
+  const latest = useRef({ inputRef, ref });
+  useLayoutEffect(() => {
+    latest.current = { inputRef, ref };
+  });
+  const setRefs = useCallback((r: TextInputRef | null) => {
+    const { inputRef: given, ref: forwarded } = latest.current;
+    given?.(r);
+    if (typeof forwarded === 'function') forwarded(r);
+    else if (forwarded) (forwarded as React.MutableRefObject<TextInputRef | null>).current = r;
+  }, []);
 
   const showClear = clearable && !!value && focused && !disabled && !readOnly;
   const trailingNode = trailing ?? (loading ? <ActivityIndicator color={colors.primary} /> : showClear ? (

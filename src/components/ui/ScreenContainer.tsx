@@ -50,8 +50,7 @@ export function ScreenContainer({
       ref={scrollRef}
       testID="screen-scroll"
       keyboardShouldPersistTaps="handled"
-      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
-      automaticallyAdjustKeyboardInsets
+      keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'none'}
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[padded && styles.padded, { paddingBottom: footer ? 16 : bottom + 24 }, contentStyle]}
       refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} progressBackgroundColor={colors.surfaceRaised} /> : undefined}
@@ -64,7 +63,7 @@ export function ScreenContainer({
 
   return (
     <ScrollContext.Provider value={ctx}>
-      <KeyboardAvoidingView style={[styles.root, { paddingTop: top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined} testID={testID}>
+      <KeyboardAvoidingView style={[styles.root, { paddingTop: top }]} behavior="padding" testID={testID}>
         <StatusBar style="light" />
         <View style={styles.flex} onTouchStart={undefined}>
           {body}

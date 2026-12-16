@@ -74,3 +74,7 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 
 - Seed, demo data, defaults and placeholders are US: open cities New York, Los Angeles, Chicago; USD pricing only; default phone country US. Café names are placeholders to replace with real partners before launch. Where the blueprint names Pakistani launch data, this overrides it.
 - Forms never move focus on their own (overrides the Section 8.5 return-key chain and first-invalid focus): every single-line field shows `done`. The user found focus jumping while going back to edit a field. Android also no longer gets a second programmatic scroll on focus.
+
+## 2026-12-16 — Real cause of the form focus jumping
+
+The frame around each input gained `elevation` on focus and lost it on a validation error. On Android (New Architecture) `elevation` decides whether a view owns its children, so each change re-parented the TextInput, which dropped focus to the next field: exactly when an email became valid, or a new password became too short. Fixed with `collapsable={false}` on `FieldFrame` and no elevation on its glow. Keep any view that wraps an input stable this way. The earlier return-key removal did not address this.

@@ -63,7 +63,10 @@ export type FieldFrameProps = {
 export function FieldFrame({ icon, focused, error, success, disabled, leading, trailing, children, height = sizes.inputHeight, multiline, style }: FieldFrameProps) {
   const borderColor = error ? colors.danger : focused ? colors.primary : colors.border;
   return (
+    // collapsable={false} must stay: without it, a style that appears on focus or error (elevation, shadow,
+    // opacity) makes Android re-parent the TextInput, which drops focus to the next field mid-typing.
     <View
+      collapsable={false}
       style={[
         styles.frame,
         multiline ? { minHeight: height } : { height },
@@ -89,7 +92,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, backgroundColor: colors.surfaceRaised,
     borderRadius: radius.input, borderWidth: 1,
   },
-  glow: { shadowColor: colors.primary, shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 3 },
+  glow: { shadowColor: colors.primary, shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } },
   disabled: { opacity: 0.5 },
   icon: { marginEnd: 0 },
   inputWrap: { flex: 1, justifyContent: 'center' },

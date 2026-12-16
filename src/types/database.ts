@@ -893,6 +893,9 @@ isOneToOne: false
 "dev_promote_self":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"dispatch_notifications":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "dissolve_circle":
 { Args: { "p_circle": string }; Returns: undefined
                            },
@@ -940,6 +943,9 @@ isOneToOne: false
                            },
 "host_set_prompt":
 { Args: { "p_circle": string,"p_day": number,"p_text": string }; Returns: undefined
+                           },
+"in_quiet_hours":
+{ Args: { "p_user": string }; Returns: boolean
                            },
 "invite_to_circle":
 { Args: { "p_circle": string,"p_shared"?: (string)[],"p_user": string,"p_why"?: string }; Returns: undefined
@@ -1025,6 +1031,9 @@ isOneToOne: false
 "save_onboarding_draft":
 { Args: { "p_data": Json,"p_step": number }; Returns: undefined
                            },
+"schedule_prompt_notifications":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "send_appreciation":
 { Args: { "p_note": string,"p_response": string }; Returns: Json
                            },
@@ -1048,6 +1057,9 @@ isOneToOne: false
                            },
 "unblock_user":
 { Args: { "p_user": string }; Returns: undefined
+                           },
+"unread_notification_count":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "week_theme":
 { Args: { "p_day": number }; Returns: string

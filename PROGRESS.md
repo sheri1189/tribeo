@@ -12,7 +12,7 @@
 | 2 Auth, verification, onboarding, profile | done |
 | 3 Matching & Circle formation | done |
 | 4 Daily ritual & reveal engine | done |
-| 5 Thread, appreciation, notifications | not started |
+| 5 Thread, appreciation, notifications | done |
 | 6 Safety & moderation | not started |
 | 7 Health, video, Season & meetups | not started |
 | 8 Payments & monetization | not started |
@@ -83,10 +83,12 @@
 - [x] `npm run test:days` — 243 checks over a 10-day, 6-user simulation (locking/unlocking each day, kinds by day, host rotation, late/closed, photo reveal)
 
 ## Phase 5 — Thread, appreciation, notifications
-- [ ] Thread (realtime, FlashList, optimistic send, replies, system messages)
-- [ ] Appreciation notes + inbox
-- [ ] Push pipeline (tokens, `notifications`, dispatcher, quiet hours, batching)
-- [ ] Per-category toggles
+- [x] Circle Thread (FlashList, realtime, optimistic send + retry, reply-to, delete own within 5 min, system messages, voice notes from Day 4)
+- [x] Appreciation notes (1 per answer, ≤140, 1 per person per day) from Today; "Notes for you" inbox
+- [x] Notification pipeline in SQL (`schedule_prompt_notifications`, `dispatch_notifications` via pg_net → Expo push; preferences, quiet hours, batching; cron `cs-dispatch` every minute), in-app inbox, contextual permission primer, token registration, tap routing
+- [x] Per-category toggles (Settings → Notifications)
+- [x] `npm run test:thread` — 20 live checks (realtime between two clients, appreciation rules, scheduling, quiet hours)
+- Not verifiable here: real push delivery needs an EAS `projectId` and a physical device (Founder TODO).
 
 ## Phase 6 — Safety & moderation
 - [ ] Report / Block / Leave / Pause flows
@@ -138,6 +140,8 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 8. **Rotate nothing now, but note:** the `.env.secrets` file is open in your editor; it is git-ignored and was never printed or committed.
 
 9. **Before launch:** set `app_config.dev_mode` to `false` (disables `dev_promote_self()`), and `dev_auto_approve_verification` to `false`. Schedule `select public.run_maintenance();` externally if `pg_cron` is not enabled.
+
+10. **Push delivery:** run `npx eas init` (creates `extra.eas.projectId` in `app.json`) and test on a physical device; add FCM credentials for Android (`npx eas credentials`).
 
 (Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
 

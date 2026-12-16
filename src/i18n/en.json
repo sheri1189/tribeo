@@ -534,5 +534,52 @@
       "saved": "Question updated.",
       "invalid": "Use 8–200 characters."
     }
+  },
+  "thread": {
+    "chat": "Chat",
+    "notes": "Notes for you",
+    "emptyTitle": "Say hello",
+    "emptyBody": "This is your Circle's space. Start with something small.",
+    "deleted": "Message deleted",
+    "voiceNote": "Voice note",
+    "longPressHint": "Long press for options",
+    "failed": "Not sent. Tap to retry.",
+    "underReview": "Under review",
+    "replyingTo": "Replying to {{name}}",
+    "cancelReply": "Cancel reply",
+    "recordVoice": "Record a voice note",
+    "actions": "Message",
+    "reply": "Reply",
+    "deleteExpired": "Messages can only be deleted for 5 minutes."
+  },
+  "appreciation": {
+    "title": "Appreciate {{name}}",
+    "label": "Your note",
+    "send": "Send note",
+    "sent": "Your note is on its way to {{name}}.",
+    "emptyTitle": "No notes yet",
+    "emptyBody": "When someone appreciates one of your answers, it shows up here. Only you can see it.",
+    "new": "New",
+    "err": {
+      "already_sent": "You've already sent a note for this answer.",
+      "daily_limit": "You can send one note to each person per day.",
+      "contact_info_blocked": "Please keep phone numbers, handles and links out for now.",
+      "content_not_allowed": "Let's keep notes kind. Please reword that.",
+      "invalid_note": "Notes are 1–140 characters.",
+      "not_allowed": "You can't send a note on this answer.",
+      "cannot_appreciate_self": "You can't appreciate your own answer."
+    }
+  },
+  "safety": {
+    "report": "Report"
+  },
+  "push": {
+    "title": "Stay in the loop",
+    "heading": "Never miss your Circle",
+    "body": "We'll tell you when today's question drops, when someone answers, and when your Circle needs you. Quiet hours are always respected.",
+    "allow": "Turn on notifications",
+    "inbox": "Notifications",
+    "emptyTitle": "You're all caught up",
+    "emptyBody": "Updates from your Circle show up here."
   }
 }

@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { Icon, type IconName } from '@/components/ui/Icon';
 import { colors } from '@/theme/colors';
 import { fontFamily } from '@/theme/typography';
+import { PushPrimer } from '@/features/notifications/PushPrimer';
 import { t } from '@/i18n';
 
 const tabIcon = (name: IconName) =>
@@ -12,6 +13,8 @@ const tabIcon = (name: IconName) =>
 
 export default function MainLayout() {
   return (
+    <>
+    <PushPrimer />
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -28,5 +31,6 @@ export default function MainLayout() {
       <Tabs.Screen name="season" options={{ title: t('tabs.season'), tabBarIcon: tabIcon('tabJourney') }} />
       <Tabs.Screen name="me" options={{ title: t('tabs.me'), tabBarIcon: tabIcon('tabMe') }} />
     </Tabs>
+    </>
   );
 }

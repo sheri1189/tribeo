@@ -17,14 +17,16 @@ import { useAuth } from '@/features/auth/useAuth';
 import { useMediaUrl, usePromptDays, useResponses, useSubmitResponse, useToday, type ResponseRow } from './api';
 import { Composer } from './Composer';
 import { HostCard } from './HostCard';
+import { AppreciateSheet } from '@/features/appreciation/AppreciateSheet';
+import { useSentNotes } from '@/features/appreciation/api';
 import { clearDraft } from './draft';
 import { submitErrorMessage } from './errors';
 import { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 
-function RevealedAnswer({ r, name, avatarKey, index, isYou, reveal, delay }: { r: ResponseRow; name: string; avatarKey: string | null; index: number; isYou: boolean; reveal: boolean; delay: number }) {
+function RevealedAnswer({ r, name, avatarKey, index, isYou, reveal, delay, appreciated, onAppreciate }: { r: ResponseRow; name: string; avatarKey: string | null; index: number; isYou: boolean; reveal: boolean; delay: number; appreciated: boolean; onAppreciate?: () => void }) {
   const media = useMediaUrl(r);
-  return <AnswerCard name={name} avatarKey={avatarKey} index={index} kind={r.kind} body={r.body} mediaUrl={media.data} durationSec={r.duration_sec} isLate={r.is_late} isYou={isYou} reveal={reveal} revealDelayMs={delay} testID={`answer-${r.user_id}`} />;
+  return <AnswerCard name={name} avatarKey={avatarKey} index={index} kind={r.kind} body={r.body} mediaUrl={media.data} durationSec={r.duration_sec} isLate={r.is_late} isYou={isYou} reveal={reveal} revealDelayMs={delay} appreciated={appreciated} onAppreciate={isYou ? undefined : onAppreciate} testID={`answer-${r.user_id}`} />;
 }
 
 /** Today: prompt → composer (locked cards for others) → after submitting, everyone's answers reveal. */
@@ -42,6 +44,8 @@ export function TodayScreen() {
   const responses = useResponses(prompt?.id, answeredMe);
   const submit = useSubmitResponse(circleId ?? '', prompt?.id ?? '');
   const [fresh, setFresh] = useState<string | null>(null);
+  const sent = useSentNotes();
+  const [noteFor, setNoteFor] = useState<{ responseId: string; name: string } | null>(null);
   const [errState, setError] = useState<{ id?: string; msg?: string }>({});
   const error = errState.id === prompt?.id ? errState.msg : undefined;
 
@@ -102,7 +106,7 @@ export function TodayScreen() {
                   {ordered.map((m, i) => {
                     const r = byUser.get(m.user_id);
                     return r ? (
-                      <RevealedAnswer key={m.user_id} r={r} name={m.first_name} avatarKey={m.avatar_key} index={i} isYou={m.user_id === uid} reveal={fresh === prompt.id} delay={m.is_me ? 0 : 250 + i * 350} />
+                      <RevealedAnswer key={m.user_id} r={r} name={m.first_name} avatarKey={m.avatar_key} index={i} isYou={m.user_id === uid} reveal={fresh === prompt.id} delay={m.is_me ? 0 : 250 + i * 350} appreciated={sent.data?.has(r.id) ?? false} onAppreciate={() => setNoteFor({ responseId: r.id, name: m.first_name })} />
                     ) : (
                       <LockedAnswerCard key={m.user_id} name={m.first_name} avatarKey={m.avatar_key} index={i} answered={answeredSet.has(m.user_id)} />
                     );
@@ -113,6 +117,7 @@ export function TodayScreen() {
           </View>
         )}
       </StateView>
+      <AppreciateSheet visible={!!noteFor} onClose={() => setNoteFor(null)} responseId={noteFor?.responseId ?? null} name={noteFor?.name ?? ''} />
     </ScreenContainer>
   );
 }

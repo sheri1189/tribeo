@@ -108,6 +108,7 @@ export default function Me() {
 
       <SectionHeader title={t('profile.account')} />
       <Card>
+        <ListItem icon="bellRing" title={t('push.inbox')} chevron onPress={() => router.push('/notifications')} testID="li-inbox" />
         <ListItem icon="bell" title={t('profile.notifications')} chevron onPress={() => router.push('/settings/notifications')} testID="li-notifications" />
         <ListItem icon="password" title={t('profile.security')} chevron onPress={() => router.push('/settings/security')} testID="li-security" />
         <ListItem icon="download" title={t('profile.exportData')} onPress={() => void exportData()} testID="li-export" />

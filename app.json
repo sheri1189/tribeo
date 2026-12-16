@@ -53,7 +53,13 @@
       "@react-native-community/datetimepicker",
       "expo-web-browser",
       "expo-font",
-      "expo-sharing"
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "color": "#FF3E9D"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

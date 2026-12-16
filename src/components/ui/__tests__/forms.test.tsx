@@ -79,9 +79,9 @@ describe('FormField + zod', () => {
     await waitFor(() => expect(onValid).toHaveBeenCalled());
   });
   it('renders label above, placeholder separate from label', async () => {
-    await render(<TextField label="First name" placeholder="e.g. Ayesha" value="" onChangeValue={() => undefined} testID="fn" />);
+    await render(<TextField label="First name" placeholder="e.g. Emily" value="" onChangeValue={() => undefined} testID="fn" />);
     expect(screen.getByText('First name')).toBeTruthy();
-    expect(screen.getByTestId('fn').props.placeholder).toBe('e.g. Ayesha');
+    expect(screen.getByTestId('fn').props.placeholder).toBe('e.g. Emily');
   });
 });
 

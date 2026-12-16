@@ -19,7 +19,7 @@ const opts = { auth: { persistSession: false, autoRefreshToken: false } };
   const cl: SupabaseClient[] = [];
   const circles: string[] = [];
   try {
-    const city = (await pg.query(`select id from cities where name='Lahore'`)).rows[0].id;
+    const city = (await pg.query(`select id from cities where name='New York'`)).rows[0].id;
     for (let i = 0; i < 8; i++) {
       const email = `demo_cf${i}_${tag}@circlesync.test`;
       const { data, error } = await admin.auth.admin.createUser({ email, password: 'Flow-Test-1!', email_confirm: true, user_metadata: { first_name: `CF${i}`, is_demo: true } });

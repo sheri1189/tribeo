@@ -3,7 +3,7 @@ import { formGroups } from '../src/features/matching';
 import type { Candidate } from '../src/features/matching';
 import { mockEmbed } from '../src/lib/embedding';
 
-const interests = ['coffee', 'books', 'cricket', 'travel', 'music', 'cooking', 'photography', 'hiking', 'movies', 'art', 'tech', 'fitness'];
+const interests = ['coffee', 'books', 'basketball', 'travel', 'music', 'cooking', 'photography', 'hiking', 'movies', 'art', 'tech', 'fitness'];
 let s = 7;
 const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
 const person = (i: number): Candidate => {

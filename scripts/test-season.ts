@@ -20,7 +20,7 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
   let circle = '';
   const tag = Date.now().toString(36);
   try {
-    const city = (await pg.query(`select id from cities where name='Lahore' limit 1`)).rows[0].id;
+    const city = (await pg.query(`select id from cities where name='New York' limit 1`)).rows[0].id;
     for (let i = 0; i < 5; i++) {
       const email = `demo_se${i}_${tag}@circlesync.test`;
       const { data, error } = await admin.auth.admin.createUser({ email, password: 'Flow-Test-1!', email_confirm: true, user_metadata: { first_name: `SE${i}`, is_demo: true } });
@@ -71,7 +71,7 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
     check('clients cannot grant themselves a pass', !!(await cl[0].rpc('apply_entitlement', { p_user: ids[0], p_product: 'season_pass', p_season: sid, p_provider: 'x', p_ref: 'x', p_active: true })).error);
     check('SOS works without a pass', !(await cl[0].rpc('sos', { p_meetup: wk1 })).error);
     await pg.query('delete from reports where reporter = any($1)', [ids]);
-    check('pricing is localised', ((await cl[0].rpc('pricing_for_me')).data as { currency: string }[]).every((p) => p.currency === 'PKR'));
+    check('pricing is localised', ((await cl[0].rpc('pricing_for_me')).data as { currency: string }[]).every((p) => p.currency === 'USD'));
     for (let i = 0; i < 4; i++) await cl[i].rpc('mock_purchase', { p_product: 'season_pass', p_season: sid });
     check('pass unlocks the meetup', !(await cl[0].rpc('get_meetup', { p_id: wk1 })).error);
     check('entitlements report the pass', ((await cl[0].rpc('my_entitlements', { p_circle: circle })).data as { season_pass: boolean }).season_pass);
@@ -147,7 +147,7 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
     } finally {
       await pg.query('update cafes set lat=$2, lng=$3 where id=$1', [f.id, f.lat, f.lng]);
     }
-    await cl[0].from('trusted_contacts').insert({ user_id: ids[0], name: 'Mom', phone: '+923001234567' });
+    await cl[0].from('trusted_contacts').insert({ user_id: ids[0], name: 'Mom', phone: '+12015550127' });
     const sos = await cl[0].rpc('sos', { p_meetup: last });
     check('SOS returns trusted contacts', !sos.error && (sos.data as unknown[]).length === 1, sos.error?.message);
     check('SOS reaches the staff queue', (await pg.query(`select 1 from reports where reporter=$1 and details='sos'`, [ids[0]])).rowCount === 1);

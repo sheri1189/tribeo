@@ -4,9 +4,9 @@ import { formGroups, whyFit } from '../src/features/matching';
 import type { Candidate } from '../src/features/matching';
 import { mockEmbed } from '../src/lib/embedding';
 
-const names = ['Ayesha', 'Hamza', 'Sana', 'Bilal', 'Mariam', 'Usman', 'Hira', 'Zain', 'Noor', 'Ali', 'Fatima', 'Omar', 'Zara', 'Danish', 'Iqra', 'Faisal', 'Amna', 'Hassan', 'Maha', 'Saad',
-  'Laiba', 'Taha', 'Rabia', 'Kamran', 'Anum', 'Junaid', 'Sidra', 'Arslan', 'Komal', 'Waleed', 'Mehak', 'Talha', 'Esha', 'Rayyan', 'Alina', 'Haris', 'Dua', 'Shayan', 'Minahil', 'Adeel'];
-const interests = ['coffee', 'books', 'cricket', 'travel', 'music', 'cooking', 'photography', 'hiking', 'movies', 'art', 'tech', 'fitness'];
+const names = ['Emily', 'Michael', 'Jessica', 'David', 'Ashley', 'Christopher', 'Sarah', 'Matthew', 'Lauren', 'Joshua', 'Megan', 'Andrew', 'Olivia', 'Daniel', 'Hannah', 'James', 'Rachel', 'Ryan', 'Samantha', 'Tyler',
+  'Abigail', 'Nicholas', 'Madison', 'Brandon', 'Chloe', 'Jacob', 'Natalie', 'Ethan', 'Grace', 'Nathan', 'Victoria', 'Dylan', 'Sophia', 'Caleb', 'Kayla', 'Logan', 'Brooke', 'Mason', 'Allison', 'Connor'];
+const interests = ['coffee', 'books', 'basketball', 'travel', 'music', 'cooking', 'photography', 'hiking', 'movies', 'art', 'tech', 'fitness'];
 const goals = ['friends', 'accountability', 'hobby', 'city', 'network'];
 let s = 42;
 const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);

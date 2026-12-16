@@ -8,14 +8,14 @@ config({ path: path.resolve(__dirname, '../.env.local'), quiet: true });
 config({ path: path.resolve(__dirname, '../.env.secrets'), quiet: true });
 
 export const DEMO_PASSWORD = 'Demo-Pass-123!';
-const firstNames = ['Ayesha', 'Hamza', 'Sana', 'Bilal', 'Mariam', 'Usman', 'Hira', 'Zain', 'Noor', 'Ali', 'Fatima', 'Omar', 'Zara', 'Danish', 'Iqra', 'Faisal', 'Amna', 'Hassan', 'Maha', 'Saad',
-  'Laiba', 'Taha', 'Rabia', 'Kamran', 'Anum', 'Junaid', 'Sidra', 'Arslan', 'Komal', 'Waleed', 'Mehak', 'Talha', 'Esha', 'Rayyan', 'Alina', 'Haris', 'Dua', 'Shayan', 'Minahil', 'Adeel'];
-const woman = new Set(['Ayesha', 'Sana', 'Mariam', 'Hira', 'Noor', 'Fatima', 'Zara', 'Iqra', 'Amna', 'Maha', 'Laiba', 'Rabia', 'Anum', 'Sidra', 'Komal', 'Mehak', 'Esha', 'Alina', 'Dua', 'Minahil']);
-const interests = ['coffee', 'books', 'cricket', 'travel', 'music', 'cooking', 'photography', 'hiking', 'movies', 'art', 'tech', 'fitness'];
+const firstNames = ['Emily', 'Michael', 'Jessica', 'David', 'Ashley', 'Christopher', 'Sarah', 'Matthew', 'Lauren', 'Joshua', 'Megan', 'Andrew', 'Olivia', 'Daniel', 'Hannah', 'James', 'Rachel', 'Ryan', 'Samantha', 'Tyler',
+  'Abigail', 'Nicholas', 'Madison', 'Brandon', 'Chloe', 'Jacob', 'Natalie', 'Ethan', 'Grace', 'Nathan', 'Victoria', 'Dylan', 'Sophia', 'Caleb', 'Kayla', 'Logan', 'Brooke', 'Mason', 'Allison', 'Connor'];
+const woman = new Set(['Emily', 'Jessica', 'Ashley', 'Sarah', 'Lauren', 'Megan', 'Olivia', 'Hannah', 'Rachel', 'Samantha', 'Abigail', 'Madison', 'Chloe', 'Natalie', 'Grace', 'Victoria', 'Sophia', 'Kayla', 'Brooke', 'Allison']);
+const interests = ['coffee', 'books', 'basketball', 'travel', 'music', 'cooking', 'photography', 'hiking', 'movies', 'art', 'tech', 'fitness'];
 const answers = [
-  'Honestly a quiet chai on the roof while the city winds down.', 'My nani\'s daal chawal — nothing else comes close.', 'Rainy afternoons with a book and zero plans.',
+  'Honestly, a quiet coffee on the porch while the city winds down.', 'My grandma\'s mac and cheese. Nothing else comes close.', 'Rainy afternoons with a book and zero plans.',
   'I finally called an old friend after two years and it felt like no time had passed.', 'A long drive with the windows down and old songs playing.', 'Learning to say no without apologising was my big win this year.',
-  'Dawn at the mountains, nobody around, just silence and tea.', 'I laughed until I cried at my own joke last night.', 'Slow mornings, good coffee, then a walk with no destination.',
+  'Sunrise in the Rockies, nobody around, just silence and coffee.', 'I laughed until I cried at my own joke last night.', 'Slow mornings, good coffee, then a walk with no destination.',
 ];
 
 async function main() {
@@ -23,14 +23,14 @@ async function main() {
   const { client: pg } = await connect();
   const existing = await pg.query(`select count(*)::int n from profiles where is_demo`);
   if (existing.rows[0].n > 0) { console.log('demo data already present — run `npm run demo:remove` first'); await pg.end(); return; }
-  const cities = (await pg.query(`select id, name from cities where name in ('Lahore','Karachi','Islamabad') order by name`)).rows;
+  const cities = (await pg.query(`select id, name from cities where name in ('New York','Los Angeles','Chicago') and country = 'US' order by name`)).rows;
   const ids: string[] = [];
   for (let i = 0; i < firstNames.length; i++) {
     const { data, error } = await admin.auth.admin.createUser({ email: `demo_${i + 1}@circlesync.test`, password: DEMO_PASSWORD, email_confirm: true, user_metadata: { first_name: firstNames[i], is_demo: true } });
     if (error) throw error;
     ids.push(data.user.id);
     const w = woman.has(firstNames[i]);
-    await pg.query(`update profiles set first_name=$2, gender=$3, date_of_birth=$4, city_id=$5, avatar_key=$6, interests=$7, verified=true, verified_at=now(), onboarding_done=true, onboarding_step=99, consented_at=now(), terms_version='1.0', timezone='Asia/Karachi', is_demo=true where id=$1`,
+    await pg.query(`update profiles set first_name=$2, gender=$3, date_of_birth=$4, city_id=$5, avatar_key=$6, interests=$7, verified=true, verified_at=now(), onboarding_done=true, onboarding_step=99, consented_at=now(), terms_version='1.0', timezone=(select timezone from cities where id=$5), is_demo=true where id=$1`,
       [data.user.id, firstNames[i], w ? 'woman' : 'man', `${1990 + (i % 12)}-0${1 + (i % 9)}-1${i % 9}`, cities[i % 3].id, `avatar_${(i % 12) + 1}`, [interests[i % 12], interests[(i + 3) % 12], interests[(i + 7) % 12]]]);
   }
   // 6 circles of 5–6 members, ~10 days in
@@ -47,7 +47,7 @@ async function main() {
         [p.id, c, ids[m], answers[(p.day_number * 3 + k) % answers.length], new Date(new Date(p.drops_at).getTime() + (k + 1) * 3600_000)]);
     }
     for (const [k, m] of g.entries()) if (k > 0) await pg.query(`insert into appreciation_notes (response_id, from_user, to_user, note, created_at) select r.id, $2, $3, $4, effective_now() - interval '2 days' from responses r where r.circle_id=$1 and r.user_id=$3 order by r.created_at limit 1 on conflict do nothing`, [c, ids[g[k - 1]], ids[m], 'Your answer about slow mornings made my whole day gentler.']);
-    await pg.query(`insert into circle_messages (circle_id, user_id, kind, body, moderation) values ($1,$2,'text','Good morning everyone, what are we all up to today?','approved'), ($1,$3,'text','Chai first, everything else after.','approved')`, [c, ids[g[0]], ids[g[1]]]);
+    await pg.query(`insert into circle_messages (circle_id, user_id, kind, body, moderation) values ($1,$2,'text','Good morning everyone, what are we all up to today?','approved'), ($1,$3,'text','Coffee first, everything else after.','approved')`, [c, ids[g[0]], ids[g[1]]]);
   }
   // pool members who are not in a circle yet (for the matching sim / admin screen)
   for (const i of [33, 34, 35, 36, 37, 38, 39]) await pg.query(`insert into match_pool (user_id, city_id, priority) select $1, city_id, 0 from profiles where id=$1 on conflict do nothing`, [ids[i]]).catch(() => undefined);

@@ -26,7 +26,7 @@ export const COUNTRIES: Country[] = [
   { iso: 'CN', name: 'China', dial: '86' }, { iso: 'NZ', name: 'New Zealand', dial: '64' },
 ];
 
-export const DEFAULT_COUNTRY: CountryCode = 'PK';
+export const DEFAULT_COUNTRY: CountryCode = 'US';
 
 export function flagEmoji(iso: string): string {
   return iso

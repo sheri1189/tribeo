@@ -68,10 +68,10 @@ type Q = { id: string; target_id: string; reason: string };
 
     console.log('trusted contacts');
     const add = (name: string, phone: string) => cl[0].from('trusted_contacts').insert({ user_id: ids[0], name, phone });
-    check('contact saves', !(await add('Mom', '+923001234567')).error);
+    check('contact saves', !(await add('Mom', '+12015550127')).error);
     check('bad number rejected', !!(await add('X', '12')).error);
-    await add('Dad', '+923001234568'); await add('Sis', '+923001234569');
-    check('fourth contact rejected', !!(await add('Bro', '+923001234560')).error);
+    await add('Dad', '+12015550128'); await add('Sis', '+12015550129');
+    check('fourth contact rejected', !!(await add('Bro', '+12015550120')).error);
     check('others cannot read contacts', ((await cl[1].from('trusted_contacts').select('id')).data ?? []).length === 0);
 
     console.log('exit and sanctions');

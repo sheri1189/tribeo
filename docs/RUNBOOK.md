@@ -77,7 +77,7 @@ Without an SMS provider no code is sent. Supabase can accept fixed test numbers:
 
 - **Reports:** Admin → Reports (dismiss, remove, warn, suspend 7 days, ban).
 - **Verifications:** Admin → Verifications.
-- **Matching:** Admin → Matching, or `npm run match:run -- Lahore --dry`.
+- **Matching:** Admin → Matching, or `npm run match:run -- "New York" --dry`.
 - **Cafés:** Admin → Café check-in codes.
 
 ## Builds and updates

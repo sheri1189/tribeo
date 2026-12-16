@@ -5,7 +5,7 @@ import { formGroups } from '../src/features/matching';
 import { toCandidate, groupsPayload } from '../src/features/matching/adapter';
 
 (async () => {
-  const city = process.argv[2] ?? 'Lahore';
+  const city = process.argv[2] ?? 'New York';
   const dry = process.argv.includes('--dry');
   const seed = Number((process.argv.find((a) => a.startsWith('--seed=')) ?? '--seed=1').split('=')[1]);
   const { client } = await connect();

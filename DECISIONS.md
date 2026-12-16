@@ -69,3 +69,8 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-068 — Erasure:** the app removes a member's files before deleting the account; their chat messages stay, unnamed, so others' conversations still make sense.
 - **D-069 — Retention purge is a script:** files can only be removed through the Storage API, and no server is deployed to run it.
 - **D-070 — Updates by native fingerprint:** an over-the-air update never reaches a build with different native code.
+
+## 2026-12-16 — US launch data and no automatic focus movement (user requests)
+
+- Seed, demo data, defaults and placeholders are US: open cities New York, Los Angeles, Chicago; USD pricing only; default phone country US. Café names are placeholders to replace with real partners before launch. Where the blueprint names Pakistani launch data, this overrides it.
+- Forms never move focus on their own (overrides the Section 8.5 return-key chain and first-invalid focus): every single-line field shows `done`. The user found focus jumping while going back to edit a field. Android also no longer gets a second programmatic scroll on focus.

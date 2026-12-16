@@ -45,12 +45,12 @@ const opts = { auth: { persistSession: false, autoRefreshToken: false } };
     const spoof = await c.rpc('submit_verification', { p_selfie_path: `someone-else/self.jpg` });
     check('verification rejects foreign paths', !!spoof.error);
 
-    const city = (await pg.query(`select id from cities where name='Lahore'`)).rows[0].id;
+    const city = (await pg.query(`select id from cities where name='New York'`)).rows[0].id;
     check('draft autosave works', !(await c.rpc('save_onboarding_draft', { p_step: 2, p_data: { firstName: 'Flow' } as never })).error);
     const payload = {
       first_name: 'Flow', city_id: city, languages: ['en', 'ur'], gender: 'woman', circle_pref: 'women_only', age_pref_range: 8, avatar_key: 'a3',
       interests: ['coffee', 'books', 'travel', 'music', 'art'], goals: ['friends'], personality: { traits: { O: 0.7 } }, values: { family: 4 },
-      availability: { weekday: ['evening'] }, budget_band: 'mid', notify_time: '19:00', timezone: 'Asia/Karachi',
+      availability: { weekday: ['evening'] }, budget_band: 'mid', notify_time: '19:00', timezone: 'America/New_York',
     };
     const badType = await c.rpc('submit_onboarding', { p_payload: { ...payload, gender: 'man' } as never });
     check('women-only with a man is rejected', !!badType.error);
@@ -59,7 +59,7 @@ const opts = { auth: { persistSession: false, autoRefreshToken: false } };
     const ok = await c.rpc('submit_onboarding', { p_payload: payload as never, p_embedding: mockEmbed('coffee books travel music art') });
     check('onboarding submitted with embedding', !ok.error, ok.error?.message);
     const pool = (await c.rpc('get_pool_status')).data as { in_pool: boolean; city_name: string; position: number } | null;
-    check('user is in the pool for their city', pool?.in_pool === true && pool?.city_name === 'Lahore' && (pool?.position ?? 0) >= 1, JSON.stringify(pool));
+    check('user is in the pool for their city', pool?.in_pool === true && pool?.city_name === 'New York' && (pool?.position ?? 0) >= 1, JSON.stringify(pool));
     const p1 = await c.from('profiles').select('onboarding_done,verified,interest_embedding').eq('id', uid).single();
     check('profile marked done + embedded', p1.data?.onboarding_done === true && !!p1.data?.interest_embedding);
   } finally {

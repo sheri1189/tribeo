@@ -80,9 +80,9 @@ export const TextField = forwardRef<TextInputRef, TextFieldProps>(function TextF
             placeholderTextColor={colors.placeholder}
             editable={!disabled && !readOnly}
             multiline={multiline}
-            returnKeyType={returnKeyType}
+            returnKeyType={returnKeyType ?? (multiline ? undefined : 'done')}
             onSubmitEditing={onSubmitEditing}
-            blurOnSubmit={!multiline && returnKeyType !== 'next'}
+            blurOnSubmit={!multiline}
             selectionColor={colors.primary}
             cursorColor={colors.primary}
             keyboardAppearance={isDark ? 'dark' : 'light'}

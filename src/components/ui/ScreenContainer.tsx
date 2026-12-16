@@ -34,6 +34,8 @@ export function ScreenContainer({
   const bottom = edges?.bottom === false ? 0 : insets.bottom;
 
   const ensureVisible = useCallback((node: ViewRef | null) => {
+    // Android scrolls the focused input into view itself; scrolling again made the form jump.
+    if (Platform.OS !== 'ios') return;
     const sv = scrollRef.current;
     const inner = sv?.getInnerViewRef?.();
     if (!node || !sv || !inner) return;

@@ -45,7 +45,7 @@ export default function Basics() {
   return (
     <OnboardingLayout step={0} title={t('onb.basicsTitle')} subtitle={t('onb.basicsSub')} onNext={next} testID="screen-onb-basics">
       <StateView loading={cities.isLoading || !hydrated} error={cities.error} onRetry={() => void cities.refetch()}>
-        <FormField control={form.control} name="firstName" label={t('forms.firstName.label')} placeholder={t('forms.firstName.placeholder')} helper={t('forms.firstName.helper')} icon="name" autoCapitalize="words" returnKeyType="next" />
+        <FormField control={form.control} name="firstName" label={t('forms.firstName.label')} placeholder={t('forms.firstName.placeholder')} helper={t('forms.firstName.helper')} icon="name" autoCapitalize="words" />
         <FormField control={form.control} name="cityId" component={SelectField} options={options} label={t('forms.city.label')} placeholder={t('forms.city.placeholder')} helper={t('forms.city.helper')} sheetTitle={t('forms.city.label')} searchPlaceholder={t('forms.city.placeholder')} />
         {city && !city.is_open ? <Banner tone="info" message={t('onb.closedCity', { city: city.name })} /> : null}
         <Controller control={form.control} name="languages" render={({ field, fieldState }) => (

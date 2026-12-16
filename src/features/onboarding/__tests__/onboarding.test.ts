@@ -15,8 +15,8 @@ describe('computeTraits', () => {
 
 describe('buildPayload', () => {
   it('groups availability and computes traits', () => {
-    const p = buildPayload({ firstName: ' Ayesha ', cityId: 'c', slots: ['weekday:evening', 'weekend:morning', 'weekend:evening'], personality: { p1: 5, p2: 1 } }, 'Asia/Karachi');
-    expect(p.first_name).toBe('Ayesha');
+    const p = buildPayload({ firstName: ' Emily ', cityId: 'c', slots: ['weekday:evening', 'weekend:morning', 'weekend:evening'], personality: { p1: 5, p2: 1 } }, 'America/New_York');
+    expect(p.first_name).toBe('Emily');
     expect(p.availability).toEqual({ weekday: ['evening'], weekend: ['morning', 'evening'] });
     expect(p.personality.traits.O).toBe(1);
     expect(p.circle_pref).toBe('mixed');
@@ -30,7 +30,7 @@ describe('schemas', () => {
     expect(interestsSchema.safeParse({ interests: Array.from({ length: 13 }, (_, i) => `i${i}`) }).success).toBe(false);
   });
   it('validates basics', () => {
-    const ok = { firstName: 'Ayesha', cityId: 'x', languages: ['en'], gender: 'woman', avatarKey: 'a1', pronouns: '' };
+    const ok = { firstName: 'Emily', cityId: 'x', languages: ['en'], gender: 'woman', avatarKey: 'a1', pronouns: '' };
     expect(basicsSchema.safeParse(ok).success).toBe(true);
     expect(basicsSchema.safeParse({ ...ok, firstName: 'A' }).success).toBe(false);
     expect(basicsSchema.safeParse({ ...ok, firstName: 'Ay3sha' }).success).toBe(false);
@@ -42,7 +42,7 @@ describe('mockEmbed', () => {
     const a = mockEmbed('hiking coffee books');
     const b = mockEmbed('hiking coffee books');
     const c = mockEmbed('hiking coffee photography');
-    const d = mockEmbed('gaming cricket football');
+    const d = mockEmbed('gaming baseball football');
     const dot = (x: number[], y: number[]) => x.reduce((s, v, i) => s + v * y[i], 0);
     expect(a).toHaveLength(EMBEDDING_DIM);
     expect(a).toEqual(b);

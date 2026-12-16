@@ -27,7 +27,7 @@ describe('hard filters', () => {
 
 describe('pairScore', () => {
   it('is in [0,1] and higher for aligned people', () => {
-    const a = make(), twin = make(), far = make({ interests: ['gaming', 'cricket'], goals: ['network'], values: { family: 1, ambition: 5, faith: 1, adventure: 5, social: 1 }, slots: ['weekday:morning'] });
+    const a = make(), twin = make(), far = make({ interests: ['gaming', 'basketball'], goals: ['network'], values: { family: 1, ambition: 5, faith: 1, adventure: 5, social: 1 }, slots: ['weekday:morning'] });
     const s1 = pairScore(a, twin), s2 = pairScore(a, far);
     expect(s1).toBeGreaterThan(s2);
     expect(s1).toBeLessThanOrEqual(1);

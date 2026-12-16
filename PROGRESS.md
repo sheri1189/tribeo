@@ -179,3 +179,7 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 - 2026-12-16: removed four leftover test accounts created by the test scripts; `0020` re-created ten foreign keys (no rows changed).
 
 _No destructive operations have been run on schema/data except `demo:remove` (deletes only `is_demo` rows; ran once to verify, then re-seeded). Any `drop`, `truncate`, storage-bucket deletion, or `demo:remove` execution is recorded here before it runs._
+
+## Destructive operations on the cloud DB
+
+- 2026-12-16 (switch to US data, user request): removing all demo users/circles (`npm run demo:remove`), then deleting the non-US cities (Lahore, Karachi, Islamabad, London, Dubai, Toronto), their cafés and matching-run rows, the PKR pricing rows and the `cricket` interest. Checked first: no non-demo profile or circle referenced any of them.

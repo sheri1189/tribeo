@@ -31,9 +31,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-const MEMBERS = ['Ayesha', 'Hamza', 'Sana', 'Daniel', 'Maya', 'Omar'].map((name, i) => ({ id: `m${i}`, name, avatarKey: `a${i * 2 + 1}`, answered: i % 2 === 0, isYou: i === 0 }));
+const MEMBERS = ['Emily', 'Michael', 'Sarah', 'Daniel', 'Maya', 'Ryan'].map((name, i) => ({ id: `m${i}`, name, avatarKey: `a${i * 2 + 1}`, answered: i % 2 === 0, isYou: i === 0 }));
 const INTERESTS = ['Hiking', 'Specialty coffee', 'Photography', 'Board games', 'Poetry', 'Cricket', 'Baking', 'Film'].map((l) => ({ value: l.toLowerCase(), label: l }));
-const CITIES = ['Lahore', 'Karachi', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Peshawar'].map((c) => ({ value: c.toLowerCase(), label: c }));
+const CITIES = ['New York', 'Los Angeles', 'Chicago', 'Austin', 'Seattle', 'Boston'].map((c) => ({ value: c.toLowerCase(), label: c }));
 
 export default function UiKit() {
   const lang = useLanguage();
@@ -94,11 +94,11 @@ export default function UiKit() {
         <FormField control={form.control} name="password" component={PasswordInput} mode="new" {...chain.props('password')} />
         <PasswordStrength password={pw} />
         <Button title="Validate demo form" variant="secondary" onPress={form.handleSubmit(() => toast.success('Form is valid'), chain.onInvalid)} />
-        <TextField label="Filled" icon="name" value="Ayesha" onChangeValue={() => undefined} />
+        <TextField label="Filled" icon="name" value="Emily" onChangeValue={() => undefined} />
         <TextField label="Error" icon="email" value="not-an-email" onChangeValue={() => undefined} error={t('forms.email.invalid')} />
         <TextField label="Success" icon="email" value="name@example.com" onChangeValue={() => undefined} success />
         <TextField label="Disabled" icon="name" value="Locked" onChangeValue={() => undefined} disabled />
-        <TextField label="Read-only" icon="city" value="Lahore" onChangeValue={() => undefined} readOnly />
+        <TextField label="Read-only" icon="city" value="New York" onChangeValue={() => undefined} readOnly />
         <TextField label="Loading" icon="search" value="Checking…" onChangeValue={() => undefined} loading />
         <PasswordInput label={t('forms.confirmPassword.label')} placeholder={t('forms.confirmPassword.placeholder')} value="" onChangeValue={() => undefined} mode="new" error={t('forms.confirmPassword.mismatch')} />
         <SearchField placeholder={t('forms.interestSearch.placeholder')} onSearch={() => undefined} />
@@ -142,16 +142,16 @@ export default function UiKit() {
             <Text variant="caption" color="textMuted">of 30</Text>
           </CircleRing>
         </View>
-        <MemberSeat name="Hamza" avatarKey="a3" index={1} sharedInterests={['Hiking', 'Coffee', 'Film']} whyFit="You both light up about early-morning trails." />
+        <MemberSeat name="Michael" avatarKey="a3" index={1} sharedInterests={['Hiking', 'Coffee', 'Film']} whyFit="You both light up about early-morning trails." />
         <MemberSeat name="Waiting…" index={2} revealed={false} />
       </Section>
 
       <Section title="Prompt & answers">
         <PromptCard text="What's a tiny thing that made you smile this week?" day={7} hostName="Maya" theme="Light & Lovely" cta="Answer to unlock" onPress={() => toast.info('Open composer')} />
-        <LockedAnswerCard name="Hamza" avatarKey="a3" index={1} answered />
-        <LockedAnswerCard name="Sana" avatarKey="a5" index={2} answered={false} />
+        <LockedAnswerCard name="Michael" avatarKey="a3" index={1} answered />
+        <LockedAnswerCard name="Sarah" avatarKey="a5" index={2} answered={false} />
         <AnswerCard name="Maya" avatarKey="a9" index={4} kind="text" body="The smell of rain on the way to work." reveal onAppreciate={() => toast.success('Note sent')} />
-        <AnswerCard name="Omar" avatarKey="a11" index={5} kind="text" body="Found my old cricket bat in the attic." isLate />
+        <AnswerCard name="Ryan" avatarKey="a11" index={5} kind="text" body="Found my old baseball glove in the attic." isLate />
       </Section>
 
       <Section title="Media">

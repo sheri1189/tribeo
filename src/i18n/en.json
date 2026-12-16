@@ -65,7 +65,7 @@
   "forms": {
     "firstName": {
       "label": "First name",
-      "placeholder": "e.g. Ayesha",
+      "placeholder": "e.g. Emily",
       "helper": "This is what your Circle will call you."
     },
     "email": {
@@ -76,7 +76,7 @@
     },
     "phone": {
       "label": "Mobile number",
-      "placeholder": "300 1234567",
+      "placeholder": "201 555 0123",
       "helper": "We'll send a 6-digit code. Standard rates may apply.",
       "invalid": "Enter a valid mobile number for the selected country."
     },
@@ -141,7 +141,7 @@
     },
     "contactPhone": {
       "label": "Phone",
-      "placeholder": "300 1234567",
+      "placeholder": "201 555 0123",
       "helper": "We'll only alert them if you press SOS."
     },
     "selfie": {
@@ -800,7 +800,7 @@
     "best": "Answers you loved",
     "jokes": "Inside jokes and photos",
     "addJoke": "Add an inside joke",
-    "jokePlaceholder": "e.g. The great chai incident",
+    "jokePlaceholder": "e.g. The great coffee incident",
     "save": "Add to the book",
     "photoConsent": "Adding a photo shares it with your Circle. Only add photos everyone in them is happy with.",
     "photoBy": "Photo by {{name}}",

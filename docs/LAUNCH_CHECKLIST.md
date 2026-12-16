@@ -20,7 +20,7 @@
 ## Product readiness
 
 - [ ] Manual device pass in `docs/QA.md` (not yet run)
-- [ ] Urdu reviewed by a native speaker
+- [ ] Spanish, French, German and Arabic reviewed by native speakers
 - [ ] Cafés confirmed, with coordinates and printed QR codes
 - [ ] Real payments integrated, or the paid Season hidden
 - [ ] Live video integrated, or wording changed: the group room is a practice room today

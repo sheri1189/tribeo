@@ -18,7 +18,7 @@ Against the cloud project (creates and removes its own `demo_` users): `npm run 
 - [ ] Season vote, paywall (sandbox), meetup vote, check-in, reflection
 - [ ] Memory Book: consent on/off, joke, photo, delete, share PDF
 - [ ] Permanent vote and Ritual Pack after a finished Season
-- [ ] Urdu: restart the app after switching; check mirrored layout, fonts and clipped text
+- [ ] Each language: switch and check clipped text; in Arabic also check the mirrored layout and fonts
 - [ ] Airplane mode on every tab: offline state or cached content with banner
 - [ ] Screen reader (TalkBack and VoiceOver) pass; largest system font
 - [ ] Contrast check of muted text on cards

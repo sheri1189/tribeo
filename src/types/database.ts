@@ -227,14 +227,14 @@ isOneToOne: false
                   ]
                 },"circles": {
                   Row: {
-                    "backfill_until": string | null,"city_id": string | null,"created_at": string | null,"graduated_at": string | null,"id": string,"invite_deadline": string | null,"is_demo": boolean | null,"name": string | null,"permanent_votes": Json | null,"season_starts_on": string | null,"started_at": string | null,"status": Database["public"]['Enums']["circle_status"] | null,"type": Database["public"]['Enums']["circle_type"] | null,"vibe": Json | null,"video_unlocks_at": string | null
+                    "backfill_until": string | null,"city_id": string | null,"closed_at": string | null,"created_at": string | null,"graduated_at": string | null,"id": string,"invite_deadline": string | null,"is_demo": boolean | null,"name": string | null,"permanent_votes": Json | null,"season_starts_on": string | null,"started_at": string | null,"status": Database["public"]['Enums']["circle_status"] | null,"type": Database["public"]['Enums']["circle_type"] | null,"vibe": Json | null,"video_unlocks_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "backfill_until"?: string | null,"city_id"?: string | null,"created_at"?: string | null,"graduated_at"?: string | null,"id"?: string,"invite_deadline"?: string | null,"is_demo"?: boolean | null,"name"?: string | null,"permanent_votes"?: Json | null,"season_starts_on"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["circle_status"] | null,"type"?: Database["public"]['Enums']["circle_type"] | null,"vibe"?: Json | null,"video_unlocks_at"?: string | null
+                    "backfill_until"?: string | null,"city_id"?: string | null,"closed_at"?: string | null,"created_at"?: string | null,"graduated_at"?: string | null,"id"?: string,"invite_deadline"?: string | null,"is_demo"?: boolean | null,"name"?: string | null,"permanent_votes"?: Json | null,"season_starts_on"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["circle_status"] | null,"type"?: Database["public"]['Enums']["circle_type"] | null,"vibe"?: Json | null,"video_unlocks_at"?: string | null
                   }
                   Update: {
-                    "backfill_until"?: string | null,"city_id"?: string | null,"created_at"?: string | null,"graduated_at"?: string | null,"id"?: string,"invite_deadline"?: string | null,"is_demo"?: boolean | null,"name"?: string | null,"permanent_votes"?: Json | null,"season_starts_on"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["circle_status"] | null,"type"?: Database["public"]['Enums']["circle_type"] | null,"vibe"?: Json | null,"video_unlocks_at"?: string | null
+                    "backfill_until"?: string | null,"city_id"?: string | null,"closed_at"?: string | null,"created_at"?: string | null,"graduated_at"?: string | null,"id"?: string,"invite_deadline"?: string | null,"is_demo"?: boolean | null,"name"?: string | null,"permanent_votes"?: Json | null,"season_starts_on"?: string | null,"started_at"?: string | null,"status"?: Database["public"]['Enums']["circle_status"] | null,"type"?: Database["public"]['Enums']["circle_type"] | null,"vibe"?: Json | null,"video_unlocks_at"?: string | null
                   }
                   Relationships: [
                     {
@@ -1033,6 +1033,11 @@ isOneToOne: false
                            },
 "erasing_now":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"expired_media":
+{ Args: { "p_days"?: number }; Returns: {
+              "bucket": string,"path": string
+            }[]
                            },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json

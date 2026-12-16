@@ -65,6 +65,17 @@ async function main() {
     for (const [bucket, path] of files) await me.storage.from(bucket).remove([path]);
     const left = (await pg.query(`select count(*)::int n from storage.objects where name like '%' || $1 || '%'`, [uid])).rows[0].n;
     check('owner can remove every file', left === 0, `${left} left`);
+    // Retention: a long-closed Circle's media is listed for purging, a fresh one is not.
+    const old = `${circle}/${uid}/old.jpg`;
+    await me.storage.from('responses').upload(old, jpg, { contentType: 'image/jpeg' });
+    const listed = async () => (await pg.query('select 1 from expired_media() where path=$1', [old])).rowCount;
+    await pg.query(`update circles set status='closed' where id=$1`, [circle]);
+    check('recently closed media is kept', (await listed()) === 0);
+    await pg.query(`update circles set closed_at=now() - interval '91 days' where id=$1`, [circle]);
+    check('media past retention is listed', (await listed()) === 1);
+    check('members cannot call expired_media', !!(await me.rpc('expired_media')).error);
+    await me.storage.from('responses').remove([old]);
+
     // Rows in the tables that once blocked deletion.
     reportId = (await pg.query(`insert into reports (reporter, target_user, target_type, reason) values ($1,$1,'member','other') returning id`, [uid])).rows[0].id;
     await pg.query(`insert into appreciation_notes (from_user, to_user, note) values ($1,$1,'x')`, [uid]);

@@ -17,7 +17,7 @@
 | 7 Health, video, Season & meetups | done (live calls mocked) |
 | 8 Payments & monetization | done (sandbox only) |
 | 9 Memory Book, permanent circle, analytics, polish | done (device QA not run) |
-| 10 Beta release | not started |
+| 10 Beta release | prepared; store builds need founder accounts |
 
 ## Environment facts (verified)
 
@@ -127,9 +127,12 @@
 - [x] `npm run test:season` — 41 live checks; `npm run db:drift` compares live SQL functions with the migrations
 
 ## Phase 10 — Beta release
-- [ ] EAS profiles, OTA channel, store metadata
-- [ ] Security checklist, k6 load script, backup/restore doc
-- [ ] `docs/RUNBOOK.md`, `docs/LAUNCH_CHECKLIST.md`, `docs/API.md`
+- [x] EAS profiles (`eas.json`), update channels, store listing draft, privacy / data-safety answers, UGC notes, legal drafts
+- [x] Security review (`docs/SECURITY.md`): four problems found and fixed (function grants, delete rules, file erasure, identity columns), rate limits, 90-day media purge
+- [x] k6 script and matching benchmark (`load/`), backup/restore doc
+- [x] `docs/RUNBOOK.md`, `docs/LAUNCH_CHECKLIST.md`, `docs/API.md`
+- [ ] TestFlight / Play builds: **not made** (needs Apple, Google and Expo accounts)
+- [ ] k6 load test and restore rehearsal: **not run**
 
 ---
 
@@ -140,7 +143,7 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 1. **Log the Supabase CLI in (optional but recommended).** In your own terminal: `npx supabase login`. Then `npx supabase link --project-ref <SUPABASE_PROJECT_REF>` and from then on `npx supabase db push` / `npx supabase functions deploy <name>` work. Until then: `npm run db:apply` applies migrations over the direct DB connection, and **Edge Functions cannot be deployed** (they are written and unit-tested, but deploying needs the CLI token — or paste them in Dashboard → Edge Functions).
 2. **Authentication → Providers → Email**: enable **Email**; for development turn **off** "Confirm email" so sign-up logs in immediately.
 3. **Authentication → URL Configuration**: Site URL `circlesync://`; add redirect URLs `circlesync://reset-password`, `circlesync://auth/callback`, and the Expo dev URL printed by `npx expo start` (e.g. `exp://192.168.x.x:8081/--/reset-password`).
-4. **Phone OTP**: Authentication → Providers → Phone needs an SMS provider (Twilio / MessageBird / Vonage). Until then email + password works fully; the phone flow shows the OTP UI and uses the dev code path documented in `docs/RUNBOOK.md`.
+4. **Phone OTP**: Authentication → Providers → Phone needs an SMS provider (Twilio / MessageBird / Vonage). Until then email + password works fully; for development add test numbers and codes in that screen (`docs/RUNBOOK.md`).
 5. **Apple / Google sign-in**: configure providers in Supabase (Apple Services ID + key; Google OAuth client IDs) and set `EXPO_PUBLIC_GOOGLE_*` / Apple capability in `app.json`. The buttons are wired and show a clear "not configured" toast until then.
 6. **Extensions** (Dashboard → Database → Extensions): ensure `vector`, `pg_cron`, `pg_net` are enabled. Migrations attempt this and degrade gracefully (see DECISIONS).
 7. **Secrets for Edge Functions**: put values in `.env.secrets` (never paste in chat) then run `bash scripts/set-secrets.sh`. Names: `ANTHROPIC_API_KEY`, `EMBEDDING_API_KEY`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `REVENUECAT_WEBHOOK_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `EXPO_ACCESS_TOKEN`. Client-safe keys go in `.env.local`: `EXPO_PUBLIC_LIVEKIT_URL`, `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_SENTRY_DSN`, `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`.
@@ -162,8 +165,17 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 
 17. **Urdu review:** have a native speaker read `src/i18n/ur.json` (written by the AI).
 
-(Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
+18. **Beta builds:** create Apple Developer, Google Play and Expo accounts, then follow "Builds and updates" in `docs/RUNBOOK.md`.
+
+19. **Legal and stores:** have `docs/legal/*` reviewed, publish them, set a support email, and add a web account-deletion page.
+
+20. **Retention:** run `npm run media:purge -- --apply` on a weekly schedule.
+
+21. **Before production:** prefer a fresh Supabase project built from the migrations; see the open risks in `docs/SECURITY.md`.
+
 
 ## Destructive-operation log (live cloud database)
+
+- 2026-12-16: removed four leftover test accounts created by the test scripts; `0020` re-created ten foreign keys (no rows changed).
 
 _No destructive operations have been run on schema/data except `demo:remove` (deletes only `is_demo` rows; ran once to verify, then re-seeded). Any `drop`, `truncate`, storage-bucket deletion, or `demo:remove` execution is recorded here before it runs._

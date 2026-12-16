@@ -21,10 +21,6 @@
     },
     "android": {
       "package": "app.circlesync.mobile",
-      "navigationBar": {
-        "backgroundColor": "#0B0309",
-        "barStyle": "light-content"
-      },
       "adaptiveIcon": {
         "backgroundColor": "#0B0309",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -60,10 +56,14 @@
           "color": "#FF3E9D"
         }
       ],
-      "@sentry/react-native"
+      "@sentry/react-native",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
     }
   }
 }

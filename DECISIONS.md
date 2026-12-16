@@ -65,3 +65,7 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-064 — Memory consent defaults to off:** a member's answers appear in the book only after they switch it on.
 - **D-065 — PDF leaves photos out:** so no private signed link ends up in a shared file.
 - **D-066 — No Lottie:** existing Reanimated animations cover the motion; no extra assets or dependency.
+- **D-067 — Functions are closed by default:** callable only when granted by name; `audit:security` enforces the allowlist.
+- **D-068 — Erasure:** the app removes a member's files before deleting the account; their chat messages stay, unnamed, so others' conversations still make sense.
+- **D-069 — Retention purge is a script:** files can only be removed through the Storage API, and no server is deployed to run it.
+- **D-070 — Updates by native fingerprint:** an over-the-air update never reaches a build with different native code.

@@ -3,7 +3,7 @@
 ## Automated
 `npm run typecheck && npm run lint && npm test && npm run check:secrets`
 
-Against the cloud project (creates and removes its own `demo_` users): `npm run test:rls`, `test:flow`, `test:circle`, `test:days`, `test:thread`, `test:safety`, `test:season`, and `npm run db:drift`.
+Against the cloud project (creates and removes its own `demo_` users): `npm run test:rls`, `test:flow`, `test:circle`, `test:days`, `test:thread`, `test:safety`, `test:season`, `test:privacy`, plus `npm run db:drift` and `npm run audit:security`.
 
 ## Manual, on a real device
 **None of these have been run: no device or emulator was available while building.**

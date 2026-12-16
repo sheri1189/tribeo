@@ -110,6 +110,25 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
     check('each meetup completes', ok.done);
     check('season completes after week 8', (await season()).status === 'completed', (await season()).status);
 
+    console.log('memory book and graduation');
+    await pg.query('select generate_due_prompts($1)', [circle]);
+    const pr = (await pg.query('select id from daily_prompts where circle_id=$1 order by day_number desc limit 1', [circle])).rows[0].id;
+    const ans = await cl[0].rpc('submit_response', { p_prompt: pr, p_kind: 'text', p_body: 'Sunday breakfast with the windows open.' });
+    await cl[1].rpc('submit_response', { p_prompt: pr, p_kind: 'text', p_body: 'The first cool evening of the year.' });
+    await cl[1].rpc('send_appreciation', { p_response: (ans.data as { id: string }).id, p_note: 'Love this.' });
+    type Book = { answers: unknown[]; items: unknown[]; meetups: unknown[] };
+    const book = async (i: number) => (await cl[i].rpc('get_memory_book', { p_circle: circle })).data as Book;
+    check('answers stay out without consent', (await book(1)).answers.length === 0, ans.error?.message);
+    await cl[0].rpc('set_memory_consent', { p_circle: circle, p_include: true });
+    check('appreciated answer appears after consent', (await book(1)).answers.length === 1);
+    check('inside joke saves', !(await cl[2].rpc('add_memory_item', { p_circle: circle, p_kind: 'joke', p_body: 'The great chai incident' })).error);
+    check('book lists all 8 meetups', (await book(0)).meetups.length === 8);
+    check('outsider cannot read the book', !!(await cl[4].rpc('get_memory_book', { p_circle: circle })).error);
+    for (let i = 0; i < 4; i++) await cl[i].rpc('vote_permanent', { p_circle: circle, p_yes: true });
+    const grad = (await cl[0].rpc('get_graduation', { p_circle: circle })).data as { permanent: boolean; ritual: string[] };
+    check('four yes votes make the circle permanent', grad.permanent);
+    check('first ritual pack has 3 ideas', grad.ritual?.length === 3);
+
     console.log('circle plus');
     check('extra season needs Plus', !!(await cl[0].rpc('start_extra_season', { p_circle: circle })).error);
     await cl[0].rpc('mock_purchase', { p_product: 'plus_monthly' });

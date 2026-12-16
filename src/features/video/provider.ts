@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { track } from '@/lib/analytics';
 
 export type CallMode = 'audio' | 'video';
 export type CallAccess = { audio: boolean; video: boolean; unlocks_at: string | null; day: number; room: string };
@@ -14,5 +15,6 @@ export async function joinCall(circleId: string, mode: CallMode): Promise<CallSe
   const { data, error } = await supabase.rpc('video_access', { p_circle: circleId });
   if (error) throw new Error(error.message);
   if (!(data as unknown as CallAccess)[mode]) throw new Error('locked');
+  track('video_joined', { mode });
   return { kind: 'mock' };
 }

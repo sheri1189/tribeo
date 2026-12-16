@@ -14,6 +14,7 @@ import { useMyCircles } from '@/features/pool/usePool';
 import { useEntitlements, usePricing, usePurchase } from './api';
 import { formatPrice, type Product } from './provider';
 import { t } from '@/i18n';
+import { useTrackOnce } from '@/lib/analytics';
 import { spacing } from '@/theme/spacing';
 
 const PERKS: Record<Product, string[]> = { season_pass: ['concierge', 'host', 'cafes', 'safety'], plus_monthly: ['priority', 'seasons'] };
@@ -25,6 +26,7 @@ export function Paywall() {
   const ent = useEntitlements(circle?.id);
   const prices = usePricing();
   const purchase = usePurchase();
+  useTrackOnce('season_paywall_viewed', true);
 
   const owned = (p: Product) => (p === 'season_pass' ? !!ent.data?.season_pass : !!ent.data?.plus);
   const buy = (product: Product) =>

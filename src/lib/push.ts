@@ -48,6 +48,8 @@ export function routeForNotification(data: Record<string, unknown> | undefined):
   if (type === 'prompt' || type === 'answered') return '/(main)/today';
   if (type === 'appreciation') return '/(main)/thread';
   if (type === 'circle_invite' || type === 'circle_ready' || type === 'circle_dissolved' || type === 'day25' || type === 'video_unlocked') return '/(main)';
-  if (type === 'meetup') return '/(main)/season';
+  if (type === 'season' || type.startsWith('meetup')) return '/(main)/season';
+  if (type === 'graduation' || type === 'ritual') return '/memory';
+  if (type === 'nudge') return '/(main)/today';
   return '/notifications';
 }

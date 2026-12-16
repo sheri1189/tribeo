@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   bubbleMine: { backgroundColor: colors.buttonFrom },
   bubbleOther: { backgroundColor: colors.surfaceHigh },
   pending: { opacity: 0.6 },
-  quote: { borderLeftWidth: 2, borderLeftColor: colors.primary, paddingLeft: spacing.sm },
+  quote: { borderStartWidth: 2, borderStartColor: colors.primary, paddingStart: spacing.sm },
   replyBar: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
   composer: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, paddingHorizontal: spacing.md, paddingTop: spacing.sm, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surface },
 });

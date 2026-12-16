@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button';
 import { enablePush, pushStatus, registerToken, routeForNotification } from '@/lib/push';
 import { useAuth } from '@/features/auth/useAuth';
 import { t } from '@/i18n';
+import { track } from '@/lib/analytics';
 import { spacing } from '@/theme/spacing';
 
 const SEEN = 'push-primer-seen';
@@ -36,7 +37,9 @@ export function PushPrimer() {
 
   useEffect(() => {
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
-      router.navigate(routeForNotification(r.notification.request.content.data as Record<string, unknown>) as never);
+      const data = r.notification.request.content.data as Record<string, unknown>;
+      if (data?.type === 'nudge') track('nudge_received');
+      router.navigate(routeForNotification(data) as never);
     });
     return () => sub.remove();
   }, [router]);

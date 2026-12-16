@@ -16,6 +16,7 @@ import { useInterestsCatalog } from '@/features/onboarding/queries';
 import { useNow } from '@/lib/useTime';
 import { formatCountdown, msUntil } from '@/lib/time';
 import { t } from '@/i18n';
+import { useTrackOnce } from '@/lib/analytics';
 import { spacing } from '@/theme/spacing';
 
 /** "Meet your Circle": animated seats, tap a seat for first name + what you share, then accept/decline within the deadline. */
@@ -28,6 +29,7 @@ export function CircleReveal({ circleId }: { circleId: string }) {
   const home = q.data;
   const label = (slug: string) => catalog.data?.find((i) => i.slug === slug)?.label ?? slug;
   const invited = home?.my_status === 'invited';
+  useTrackOnce('circle_invite_viewed', invited, circleId);
   const left = msUntil(home?.circle.invite_deadline, now);
   const expired = !!home?.circle.invite_deadline && left <= 0;
 

@@ -15,8 +15,8 @@
 | 5 Thread, appreciation, notifications | done |
 | 6 Safety & moderation | done |
 | 7 Health, video, Season & meetups | done (live calls mocked) |
-| 8 Payments & monetization | not started |
-| 9 Memory Book, permanent circle, analytics, polish | not started |
+| 8 Payments & monetization | done (sandbox only) |
+| 9 Memory Book, permanent circle, analytics, polish | done (device QA not run) |
 | 10 Beta release | not started |
 
 ## Environment facts (verified)
@@ -117,11 +117,14 @@
 - [ ] Real store / card purchases: **not integrated** (no SDK or accounts). Sandbox only.
 
 ## Phase 9 — Memory Book, permanent circle, analytics, polish
-- [ ] Memory Book + export
-- [ ] Graduation + permanent vote + Ritual Pack
-- [ ] Analytics (PostHog interface) + Sentry interface, `docs/analytics.md`
-- [ ] Perf / a11y / offline pass, `docs/QA.md`
-- [ ] en + ur complete
+- [x] Memory Book (consent off by default, appreciated answers, inside jokes, meetup photos, meetups, share as PDF)
+- [x] Graduation + permanent vote (4 yes) + monthly Ritual Pack
+- [x] PostHog + Sentry wiring (off without keys), `docs/analytics.md`
+- [x] Brand icon and splash (`scripts/make-icons.mjs`); en + ur complete (parity test); Android bundle exports
+- [x] Static checks: pressables labelled, offline states via StateView, RTL-safe borders
+- [ ] On-device performance, screen-reader, RTL and visual pass: **not run** (`docs/QA.md`)
+- [x] Thread refetches when the realtime listener is ready (fix for the intermittent `test:thread` failure; 8/8 runs passed afterwards)
+- [x] `npm run test:season` — 41 live checks; `npm run db:drift` compares live SQL functions with the migrations
 
 ## Phase 10 — Beta release
 - [ ] EAS profiles, OTA channel, store metadata
@@ -154,6 +157,10 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 14. **Cafés:** verify the seeded cafés exist and agree to take part, add their `lat`/`lng` (turns on the geofence), and print each QR from Admin → Café check-in codes.
 
 15. **Real payments:** create RevenueCat + Stripe (or local gateway) accounts, implement them behind `src/features/payments/provider.ts`, add the webhook secrets, deploy `revenuecat-webhook` and `stripe-webhook`, then set `app_config.payments_mock` to `false`. Verify current Apple/Google policy for paying a Season Pass outside IAP.
+
+16. **Analytics / crash reports:** add `EXPO_PUBLIC_POSTHOG_KEY` and `EXPO_PUBLIC_SENTRY_DSN` to `.env.local`; create the funnels in `docs/analytics.md`.
+
+17. **Urdu review:** have a native speaker read `src/i18n/ur.json` (written by the AI).
 
 (Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
 

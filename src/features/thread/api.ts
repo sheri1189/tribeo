@@ -44,6 +44,10 @@ export function useMessages(circleId: string | undefined) {
           return [...list.filter((m) => !(m.pending && m.user_id === row.user_id && m.body === row.body)), row];
         });
       })
+      // The database listener becomes ready a moment after the channel joins: refetch to pick up anything sent in between.
+      .on('system', {}, (s: { status?: string }) => {
+        if (s.status === 'ok') void qc.invalidateQueries({ queryKey: key(circleId) });
+      })
       .subscribe();
     return () => {
       void supabase.removeChannel(ch);

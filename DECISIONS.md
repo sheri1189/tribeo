@@ -61,3 +61,7 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-060 — Season scheduling is SQL:** `season_tick` (cron + on app open) replaces a `season-concierge` function; Season starts the Monday after the fourth yes vote.
 - **D-061 — Sandbox payments:** `mock_purchase` works only while `app_config.payments_mock` is true; real entitlements come only from webhooks.
 - **D-062 — What the pass gates:** meetup voting, details, check-in and deck. SOS, trusted contacts and reporting are always free.
+- **D-063 — Analytics by request mapping:** one `fetch` wrapper turns successful server calls into events, so screens stay free of tracking code and no content is forwarded.
+- **D-064 — Memory consent defaults to off:** a member's answers appear in the book only after they switch it on.
+- **D-065 — PDF leaves photos out:** so no private signed link ends up in a shared file.
+- **D-066 — No Lottie:** existing Reanimated animations cover the motion; no extra assets or dependency.

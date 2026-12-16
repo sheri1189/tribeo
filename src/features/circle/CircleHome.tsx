@@ -19,6 +19,7 @@ import { canUseGroupVideo, revealStage } from './reveal';
 import { MembershipCard } from './MembershipCard';
 import { SeatActions } from './SeatActions';
 import { t } from '@/i18n';
+import { useTrackOnce } from '@/lib/analytics';
 import { spacing } from '@/theme/spacing';
 
 /** Circle Home: six seats (filled segment = answered today), Day-N arc to the Day-30 video unlock, today's prompt entry. */
@@ -35,6 +36,7 @@ export function CircleHome({ circleId }: { circleId: string }) {
   const unlocked = canUseGroupVideo(home?.circle.video_unlocks_at, now);
   const members = home?.members.filter((m) => m.status === 'active' || m.status === 'paused') ?? [];
   const answered = members.filter((m) => m.answered_today).length;
+  useTrackOnce('video_unlocked', unlocked, circleId);
 
   return (
     <ScreenContainer refreshing={q.isRefetching} onRefresh={() => void q.refetch()} testID="screen-circle-home">

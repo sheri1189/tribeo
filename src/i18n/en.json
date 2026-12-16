@@ -788,5 +788,26 @@
     "lockedBody": "Get a Season Pass to choose times, check in and unlock table activities.",
     "seePass": "See Season Pass",
     "extraSeason": "Start another Season"
+  },
+  "memory": {
+    "title": "Memory Book",
+    "consent": "Include my appreciated answers",
+    "consentSub": "Only your Circle sees the book. Turn this off any time.",
+    "empty": "Your book fills up as you appreciate answers and meet.",
+    "best": "Answers you loved",
+    "jokes": "Inside jokes and photos",
+    "addJoke": "Add an inside joke",
+    "jokePlaceholder": "e.g. The great chai incident",
+    "save": "Add to the book",
+    "photoConsent": "Adding a photo shares it with your Circle. Only add photos everyone in them is happy with.",
+    "photoBy": "Photo by {{name}}",
+    "meetups": "Meetups",
+    "export": "Share as PDF",
+    "graduated": "Permanent Circle",
+    "ritual": "This month's Ritual Pack",
+    "voteTitle": "Stay a Circle?",
+    "voteBody": "You finished your Season. Vote to keep going as a permanent Circle.",
+    "voteYes": "Keep our Circle",
+    "voteNo": "Not now"
   }
 }

@@ -13,6 +13,7 @@ import { toast } from '@/components/ui/Toast';
 import { StateView } from '@/components/StateView';
 import { useMyCircles } from '@/features/pool/usePool';
 import { useSeason, useSeasonActions } from './api';
+import { GraduationCard } from '@/features/memory/GraduationCard';
 import { useEntitlements } from '@/features/payments/api';
 import { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
@@ -82,7 +83,9 @@ export function SeasonScreen() {
               ))}
             </View>
           ) : null}
+          {circle ? <GraduationCard circleId={circle.id} /> : null}
           <Card>
+            <ListItem icon="memoryBook" title={t('memory.title')} chevron onPress={() => router.push('/memory')} testID="li-memory" />
             <ListItem icon="cafe" title={t('season.cafes')} chevron onPress={() => router.push('/cafes')} testID="li-cafes" />
           </Card>
         </StateView>

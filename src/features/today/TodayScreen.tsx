@@ -23,6 +23,7 @@ import { reportTarget } from '@/features/safety/report';
 import { clearDraft } from './draft';
 import { submitErrorMessage } from './errors';
 import { t } from '@/i18n';
+import { useTrackOnce } from '@/lib/analytics';
 import { spacing } from '@/theme/spacing';
 
 function RevealedAnswer({ r, name, avatarKey, index, isYou, reveal, delay, appreciated, onAppreciate }: { r: ResponseRow; name: string; avatarKey: string | null; index: number; isYou: boolean; reveal: boolean; delay: number; appreciated: boolean; onAppreciate?: () => void }) {
@@ -45,6 +46,8 @@ export function TodayScreen() {
   const responses = useResponses(prompt?.id, answeredMe);
   const submit = useSubmitResponse(circleId ?? '', prompt?.id ?? '');
   const [fresh, setFresh] = useState<string | null>(null);
+  useTrackOnce('prompt_viewed', !!prompt, prompt?.id);
+  useTrackOnce('reveal_viewed', answeredMe && !!responses.data, prompt?.id);
   const sent = useSentNotes();
   const [noteFor, setNoteFor] = useState<{ responseId: string; name: string } | null>(null);
   const [errState, setError] = useState<{ id?: string; msg?: string }>({});

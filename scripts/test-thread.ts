@@ -37,9 +37,11 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
     await cl[1].realtime.setAuth(session.access_token);
     let subscribed = false;
     const ch = cl[1].channel(`thread:${circle}`).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'circle_messages', filter: `circle_id=eq.${circle}` }, (p) => got.push((p.new as { body: string }).body))
-      .subscribe((s) => { if (s === 'SUBSCRIBED') subscribed = true; });
+      // SUBSCRIBED only means the channel joined; the database listener reports ready with a later system message.
+      .on('system', {}, (s: { status?: string }) => { if (s.status === 'ok') subscribed = true; })
+      .subscribe();
     for (let i = 0; i < 40 && !subscribed; i++) await wait(250);
-    await wait(2000);
+    check('realtime listener is ready', subscribed);
     const m = await cl[0].rpc('post_message', { p_circle: circle, p_body: 'Good morning, Circle!', p_kind: 'text' });
     check('member can post', !m.error, m.error?.message);
     for (let i = 0; i < 40 && got.length === 0; i++) await wait(250);

@@ -479,16 +479,48 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"memory_items": {
+                },"memory_consents": {
                   Row: {
-                    "caption": string | null,"circle_id": string | null,"created_at": string | null,"id": string,"kind": string | null,"ref_id": string | null
+                    "circle_id": string,"include_answers": boolean,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "caption"?: string | null,"circle_id"?: string | null,"created_at"?: string | null,"id"?: string,"kind"?: string | null,"ref_id"?: string | null
+                    "circle_id": string,"include_answers"?: boolean,"user_id": string
                   }
                   Update: {
-                    "caption"?: string | null,"circle_id"?: string | null,"created_at"?: string | null,"id"?: string,"kind"?: string | null,"ref_id"?: string | null
+                    "circle_id"?: string,"include_answers"?: boolean,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "memory_consents_circle_id_fkey"
+      columns: ["circle_id"]
+isOneToOne: false
+      referencedRelation: "circles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "memory_consents_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "circle_member_public"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "memory_consents_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"memory_items": {
+                  Row: {
+                    "caption": string | null,"circle_id": string | null,"created_at": string | null,"id": string,"kind": string | null,"media_path": string | null,"ref_id": string | null,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "caption"?: string | null,"circle_id"?: string | null,"created_at"?: string | null,"id"?: string,"kind"?: string | null,"media_path"?: string | null,"ref_id"?: string | null,"user_id"?: string | null
+                  }
+                  Update: {
+                    "caption"?: string | null,"circle_id"?: string | null,"created_at"?: string | null,"id"?: string,"kind"?: string | null,"media_path"?: string | null,"ref_id"?: string | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -496,6 +528,18 @@ isOneToOne: false
       columns: ["circle_id"]
 isOneToOne: false
       referencedRelation: "circles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "memory_items_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "circle_member_public"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "memory_items_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
       referencedColumns: ["id"]
     }
                   ]
@@ -660,6 +704,26 @@ isOneToOne: false
       columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"ritual_packs": {
+                  Row: {
+                    "circle_id": string,"ideas": NonNullable<Json>,"month": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "circle_id": string,"ideas": NonNullable<Json>,"month": string
+                  }
+                  Update: {
+                    "circle_id"?: string,"ideas"?: NonNullable<Json>,"month"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "ritual_packs_circle_id_fkey"
+      columns: ["circle_id"]
+isOneToOne: false
+      referencedRelation: "circles"
       referencedColumns: ["id"]
     }
                   ]
@@ -836,6 +900,9 @@ isOneToOne: false
             "activate_circle":
 { Args: { "p_circle": string }; Returns: undefined
                            },
+"add_memory_item":
+{ Args: { "p_body"?: string,"p_circle": string,"p_kind": string,"p_media_path"?: string }; Returns: string
+                           },
 "admin_apply_matching":
 { Args: { "p_city": string,"p_groups": Json,"p_run"?: string }; Returns: number
                            },
@@ -893,6 +960,9 @@ isOneToOne: false
 "build_activity_deck":
 { Args: { "p_meetup": string }; Returns: Json
                            },
+"build_ritual_pack":
+{ Args: { "p_circle": string }; Returns: undefined
+                           },
 "check_in":
 { Args: { "p_code": string,"p_id": string,"p_lat"?: number,"p_lng"?: number }; Returns: undefined
                            },
@@ -941,8 +1011,14 @@ isOneToOne: false
 "get_circle_home":
 { Args: { "p_circle": string }; Returns: Json
                            },
+"get_graduation":
+{ Args: { "p_circle": string }; Returns: Json
+                           },
 "get_meetup":
 { Args: { "p_id": string }; Returns: Json
+                           },
+"get_memory_book":
+{ Args: { "p_circle": string }; Returns: Json
                            },
 "get_my_appreciation_notes":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1043,6 +1119,9 @@ isOneToOne: false
 "moderation_screen":
 { Args: { "p_day": number,"p_text": string }; Returns: Record<string, unknown>
                            },
+"monthly_ritual_packs":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "my_entitlements":
 { Args: { "p_circle"?: string }; Returns: Json
                            },
@@ -1096,6 +1175,9 @@ isOneToOne: false
 "register_device_token":
 { Args: { "p_platform": string,"p_token": string }; Returns: undefined
                            },
+"remove_memory_item":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "report_content":
 { Args: { "p_details"?: string,"p_reason": string,"p_target_id": string,"p_target_type": string,"p_target_user": string }; Returns: string
                            },
@@ -1135,6 +1217,9 @@ isOneToOne: false
 "set_date_of_birth":
 { Args: { "p_dob": string }; Returns: undefined
                            },
+"set_memory_consent":
+{ Args: { "p_circle": string,"p_include": boolean }; Returns: undefined
+                           },
 "sos":
 { Args: { "p_meetup"?: string }; Returns: Json
                            },
@@ -1173,6 +1258,9 @@ isOneToOne: false
                            },
 "vote_meetup":
 { Args: { "p_id": string,"p_option": string }; Returns: undefined
+                           },
+"vote_permanent":
+{ Args: { "p_circle": string,"p_yes": boolean }; Returns: undefined
                            },
 "vote_season":
 { Args: { "p_circle": string,"p_yes": boolean }; Returns: Json

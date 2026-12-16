@@ -848,6 +848,9 @@ isOneToOne: false
 "admin_get_match_pool":
 { Args: { "p_city": string }; Returns: Json
                            },
+"admin_list_reports":
+{ Args: { "p_status"?: string }; Returns: Json
+                           },
 "admin_list_verifications":
 { Args: { "p_status"?: string }; Returns: Json
                            },
@@ -856,6 +859,9 @@ isOneToOne: false
                            },
 "admin_reset_time":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_resolve_report":
+{ Args: { "p_action": string,"p_id": string }; Returns: undefined
                            },
 "admin_review_verification":
 { Args: { "p_approve": boolean,"p_id": string,"p_note"?: string }; Returns: undefined
@@ -866,8 +872,14 @@ isOneToOne: false
 "admin_set_time_multiplier":
 { Args: { "p_jump_days"?: number,"p_multiplier": number }; Returns: Json
                            },
+"admin_set_user_status":
+{ Args: { "p_action": string,"p_user": string }; Returns: undefined
+                           },
 "allowed_kinds_for_day":
 { Args: { "p_day": number,"p_kinds": (Database["public"]['Enums']["response_kind"])[] }; Returns: (Database["public"]['Enums']["response_kind"])[]
+                           },
+"apply_user_sanction":
+{ Args: { "p_action": string,"p_user": string }; Returns: undefined
                            },
 "block_user":
 { Args: { "p_user": string }; Returns: undefined
@@ -914,11 +926,17 @@ isOneToOne: false
 "get_my_appreciation_notes":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"get_my_blocks":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "get_my_circles":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "get_my_host_duty":
 { Args: { "p_circle": string }; Returns: Json
+                           },
+"get_my_reports":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "get_pool_status":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -967,6 +985,9 @@ isOneToOne: false
                            },
 "leave_circle":
 { Args: { "p_circle": string }; Returns: undefined
+                           },
+"lift_suspensions":
+{ Args: Record<PropertyKey, never>; Returns: number
                            },
 "mark_notes_read":
 { Args: Record<PropertyKey, never>; Returns: undefined

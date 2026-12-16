@@ -19,6 +19,7 @@ import { Composer } from './Composer';
 import { HostCard } from './HostCard';
 import { AppreciateSheet } from '@/features/appreciation/AppreciateSheet';
 import { useSentNotes } from '@/features/appreciation/api';
+import { reportTarget } from '@/features/safety/report';
 import { clearDraft } from './draft';
 import { submitErrorMessage } from './errors';
 import { t } from '@/i18n';
@@ -26,7 +27,7 @@ import { spacing } from '@/theme/spacing';
 
 function RevealedAnswer({ r, name, avatarKey, index, isYou, reveal, delay, appreciated, onAppreciate }: { r: ResponseRow; name: string; avatarKey: string | null; index: number; isYou: boolean; reveal: boolean; delay: number; appreciated: boolean; onAppreciate?: () => void }) {
   const media = useMediaUrl(r);
-  return <AnswerCard name={name} avatarKey={avatarKey} index={index} kind={r.kind} body={r.body} mediaUrl={media.data} durationSec={r.duration_sec} isLate={r.is_late} isYou={isYou} reveal={reveal} revealDelayMs={delay} appreciated={appreciated} onAppreciate={isYou ? undefined : onAppreciate} testID={`answer-${r.user_id}`} />;
+  return <AnswerCard name={name} avatarKey={avatarKey} index={index} kind={r.kind} body={r.body} mediaUrl={media.data} durationSec={r.duration_sec} isLate={r.is_late} isYou={isYou} reveal={reveal} revealDelayMs={delay} appreciated={appreciated} onAppreciate={isYou ? undefined : onAppreciate} onReport={isYou ? undefined : () => reportTarget({ type: 'response', id: r.id, userId: r.user_id })} testID={`answer-${r.user_id}`} />;
 }
 
 /** Today: prompt → composer (locked cards for others) → after submitting, everyone's answers reveal. */
@@ -91,7 +92,7 @@ export function TodayScreen() {
 
             {!answeredMe && open ? (
               <>
-                <Composer promptId={prompt.id} kinds={prompt.allowed_kinds} submitting={submit.isPending} error={error} onSubmit={onSubmit} late={prompt.status === 'late'} />
+                <Composer promptId={prompt.id} day={today.data?.day ?? 0} kinds={prompt.allowed_kinds} submitting={submit.isPending} error={error} onSubmit={onSubmit} late={prompt.status === 'late'} />
                 <Text variant="label" color="textSecondary">{t('today.othersLocked')}</Text>
                 {ordered.filter((m) => !m.is_me).map((m, i) => (
                   <LockedAnswerCard key={m.user_id} name={m.first_name} avatarKey={m.avatar_key} index={i + 1} answered={answeredSet.has(m.user_id)} />

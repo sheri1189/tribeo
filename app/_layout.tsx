@@ -8,6 +8,7 @@ import { colors } from '@/theme/colors';
 import { AppProviders } from '@/components/AppProviders';
 import { AuthGate } from '@/features/auth/AuthGate';
 import { useAuth } from '@/features/auth/useAuth';
+import { ReportSheet } from '@/features/safety/ReportSheet';
 import '@/i18n';
 
 void SplashScreen.preventAutoHideAsync();
@@ -27,6 +28,7 @@ export default function RootLayout() {
     <AppProviders>
       <AuthGate>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'fade_from_bottom', animationDuration: 250 }} />
+      <ReportSheet />
       </AuthGate>
     </AppProviders>
   );

@@ -56,3 +56,20 @@ describe('parseAuthUrl', () => {
   });
   it('handles empty input', () => expect(parseAuthUrl(null)).toEqual({}));
 });
+
+describe('restricted accounts', () => {
+  const profile = { date_of_birth: '2000-01-01', consented_at: '2026-01-01', onboarding_done: true, onboarding_step: 6, status: 'banned' };
+
+  it('holds banned and suspended users on the restricted screen', () => {
+    for (const status of ['banned', 'suspended']) {
+      const target = nextRoute({ signedIn: true, profile: { ...profile, status }, verification: 'approved' });
+      expect(target).toBe('/restricted');
+      expect(guardRedirect(target, ['(main)', 'today'], false, true)).toBe('/restricted');
+      expect(guardRedirect(target, ['restricted'], false, true)).toBeNull();
+    }
+  });
+
+  it('releases the screen once the account is active again', () => {
+    expect(guardRedirect('/(main)', ['restricted'], false, true)).toBe('/(main)');
+  });
+});

@@ -25,6 +25,7 @@ export function nextRoute(s: RoutingInput): string {
   if (!s.signedIn) return '/(auth)/welcome';
   const p = s.profile;
   if (!p || s.verification === null) return '/loading';
+  if (p.status === 'banned' || p.status === 'suspended') return '/restricted';
   if (!p.date_of_birth) return '/(auth)/age-gate';
   if (!p.consented_at) return '/(auth)/terms';
   if (s.verification !== 'approved') return '/(auth)/verify-selfie';
@@ -47,7 +48,8 @@ export function guardRedirect(target: string, segments: readonly string[], recov
     if (group === 'dev') return null;
     return group === '(auth)' && SIGNED_OUT_SCREENS.includes(screen ?? '') ? null : target;
   }
-  if (target === '/(main)') return group === '(auth)' || group === '(onboarding)' || group === undefined || segments.length === 0 ? target : null;
+  if (target === '/restricted') return group === 'restricted' ? null : target;
+  if (target === '/(main)') return group === 'restricted' || group === '(auth)' || group === '(onboarding)' || group === undefined || segments.length === 0 ? target : null;
   if (target.startsWith('/(onboarding)')) return group === '(onboarding)' ? null : target;
   // /(auth)/<screen>
   return `/${group}/${screen}` === target ? null : target;

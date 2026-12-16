@@ -1,3 +1,5 @@
+import { toast } from '@/components/ui/Toast';
+import { t } from '@/i18n';
 import { useCallback, useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
@@ -63,6 +65,7 @@ export function useSendMessage(circleId: string) {
         p_circle: circleId, p_body: (input.kind === 'text' ? input.body : undefined) as string, p_kind: input.kind, p_media_path: path as string, p_reply_to: (input.replyTo ?? undefined) as string,
       });
       if (error) throw error;
+      if ((data as { crisis?: boolean }).crisis) toast.info(t('today.crisis'));
       return data as unknown as Message;
     },
     onMutate: async (input) => {

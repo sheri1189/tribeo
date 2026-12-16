@@ -13,7 +13,7 @@
 | 3 Matching & Circle formation | done |
 | 4 Daily ritual & reveal engine | done |
 | 5 Thread, appreciation, notifications | done |
-| 6 Safety & moderation | not started |
+| 6 Safety & moderation | done |
 | 7 Health, video, Season & meetups | not started |
 | 8 Payments & monetization | not started |
 | 9 Memory Book, permanent circle, analytics, polish | not started |
@@ -91,11 +91,14 @@
 - Not verifiable here: real push delivery needs an EAS `projectId` and a physical device (Founder TODO).
 
 ## Phase 6 — Safety & moderation
-- [ ] Report / Block / Leave / Pause flows
-- [ ] `moderate-content` (rules + LLM triage fallback)
-- [ ] Contact-info blocker (client + server) until Day 10
-- [ ] Safety Center (trusted contacts, tips, emergency numbers)
-- [ ] Minimal admin (verifications, reports, matching, time machine, ban)
+- [x] Report sheet (messages, answers, members), block/unblock, pause, step away
+- [x] Contact-info blocker on client and server until Day 10
+- [x] Held content and reports share one admin queue (dismiss / remove / warn / suspend 7 days / ban); restricted-account screen
+- [x] Safety Center: emergency numbers, up to 3 trusted contacts, tips, block list, report history
+- [x] `moderate-content` Edge Function for photo answers (written, NOT deployed or run: needs `supabase login` + `ANTHROPIC_API_KEY`)
+- [x] `npm run test:safety` — 29 live checks
+- Voice answers/notes are not auto-screened (no transcription service); they can be reported.
+- `test:thread` realtime check failed once, then passed 3 times in a row.
 
 ## Phase 7 — Health, video, Season & meetups
 - [ ] `health-check` (nudges, ghosts, backfill, min-4)
@@ -142,6 +145,9 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 9. **Before launch:** set `app_config.dev_mode` to `false` (disables `dev_promote_self()`), and `dev_auto_approve_verification` to `false`. Schedule `select public.run_maintenance();` externally if `pg_cron` is not enabled.
 
 10. **Push delivery:** run `npx eas init` (creates `extra.eas.projectId` in `app.json`) and test on a physical device; add FCM credentials for Android (`npx eas credentials`).
+
+11. **Photo moderation:** `npx supabase login`, add `ANTHROPIC_API_KEY` to `.env.secrets`, run `scripts/set-secrets.sh`, then `npx supabase functions deploy moderate-content --no-verify-jwt` and schedule it (it requires the secret key in the `apikey` header).
+12. **Helplines:** verify the emergency numbers in `src/features/safety/emergency.ts` for your launch country and add a local crisis line.
 
 (Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
 

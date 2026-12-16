@@ -51,3 +51,6 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-050 — Matching second pass:** leftovers after the strict pass (everyone needs ≥2 bonds S≥0.6) get one more pass needing ≥1 bond, so small pools still form Circles; everything else (type, age, language, blocks, past circles, shared slots) stays hard.
 - **D-051 — Prompt bank kinds:** bank prompts declare suitable kinds (week 1: text+voice; later: mostly text+voice+photo); the day gates (voice ≥ Day 4, photo ≥ Day 10, video ≥ Day 20) are applied on top at generation and submission, so Day 1–3 are always text-only.
 - **D-052 — Prompt notification timing:** the question unlocks on the Circle's clock (`drops_at`); each member's push is sent at their preferred time if that falls within 12h after the drop, otherwise immediately. Dispatch is SQL + pg_net (no Edge Function needed).
+- **D-053 — One moderation queue:** automated holds create a `reports` row (DB trigger), so staff work from a single list.
+- **D-054 — Photo screening model:** `claude-haiku-5-5` (low-cost triage, per the blueprint), override with `MODERATION_MODEL`. Refusals and truncated answers are held for a person.
+- **D-055 — Media fast path:** photo/voice answers stay visible until screened or reported; rule-flagged text is hidden immediately.

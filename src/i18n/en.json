@@ -492,7 +492,25 @@
     "noPending": "Nothing to review",
     "approve": "Approve",
     "reject": "Reject",
-    "selfie": "Selfie"
+    "selfie": "Selfie",
+    "reports": "Reports queue",
+    "reportsSub": "Review reports and held content",
+    "timeMachine": "Time Machine",
+    "resolved": "Report resolved.",
+    "strikes": "{{n}} strikes",
+    "reportedBy": "Reported by {{name}}",
+    "system": "automated screening",
+    "auto": {
+      "auto_moderation": "Held by screening",
+      "auto_escalation": "Urgent: needs a person"
+    },
+    "action": {
+      "dismiss": "Dismiss",
+      "remove": "Remove content",
+      "warn": "Warn",
+      "suspend": "Suspend 7 days",
+      "ban": "Ban"
+    }
   },
   "today": {
     "submit": "Share my answer",
@@ -571,7 +589,60 @@
     }
   },
   "safety": {
-    "report": "Report"
+    "report": "Report",
+    "reportTitle": "Report",
+    "pickReason": "Choose a reason.",
+    "reported": "Thanks. Our team will review it.",
+    "alsoBlock": "Also block this person",
+    "sendReport": "Send report",
+    "reason": {
+      "harassment": "Harassment",
+      "inappropriate": "Inappropriate content",
+      "spam_scam": "Spam or scam",
+      "fake_profile": "Fake profile",
+      "safety": "I feel unsafe",
+      "other": "Something else"
+    },
+    "center": "Safety Center",
+    "emergencyTitle": "Emergency numbers",
+    "emergency": {
+      "emergency": "Emergency services",
+      "police": "Police",
+      "ambulance": "Ambulance / rescue",
+      "crisis": "Crisis helpline"
+    },
+    "contacts": "Trusted contacts",
+    "contactsSub": "Up to {{n}}. Tap one to remove it.",
+    "noContacts": "Add someone you trust. They are only alerted if you press SOS.",
+    "addContact": "Add contact",
+    "contactSaved": "Contact saved.",
+    "removeContact": "Remove {{name}}?",
+    "tipsTitle": "Staying safe",
+    "tips": {
+      "public": "Meet only at the suggested public venue.",
+      "tell": "Tell someone you trust where you are going.",
+      "money": "Never send money or share bank details.",
+      "leave": "You can leave any meetup or Circle, any time.",
+      "report": "Report anything that feels off."
+    },
+    "blocked": "Blocked people",
+    "noBlocked": "You have not blocked anyone.",
+    "unblock": "Unblock",
+    "history": "Your reports",
+    "noReports": "No reports yet.",
+    "status": {
+      "open": "Under review",
+      "reviewing": "Under review",
+      "actioned": "Action taken",
+      "dismissed": "Closed"
+    },
+    "block": "Block",
+    "blockConfirm": "Block {{name}}?",
+    "blockBody": "You will no longer see each other. They are not told.",
+    "blockedToast": "{{name}} is blocked.",
+    "restrictedTitle": "Account restricted",
+    "suspendedBody": "Your account is paused for 7 days after a safety review.",
+    "bannedBody": "Your account was removed for breaking our community guidelines."
   },
   "push": {
     "title": "Stay in the loop",
@@ -581,5 +652,16 @@
     "inbox": "Notifications",
     "emptyTitle": "You're all caught up",
     "emptyBody": "Updates from your Circle show up here."
+  },
+  "circle_membership": {
+    "title": "Your place in this Circle",
+    "pause": "Take a break",
+    "pauseBody": "Your seat is held. Your Circle sees that you are taking a short break.",
+    "days": "{{n}} days",
+    "resume": "I'm back",
+    "leave": "Step away",
+    "leaveConfirm": "Leave this Circle?",
+    "leaveBody": "Your Circle sees a short, kind note. You cannot rejoin.",
+    "paused": "You are on a break."
   }
 }

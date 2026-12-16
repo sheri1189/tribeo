@@ -23,6 +23,7 @@ import { signedUrl } from '@/lib/storage';
 import { useDeleteMessage, useMessages, useSendMessage, type Message } from './api';
 import { NotesInbox } from '@/features/appreciation/NotesInbox';
 import { reportTarget } from '@/features/safety/report';
+import { contactBlocked } from '@/lib/contactInfo';
 import { t } from '@/i18n';
 import { colors } from '@/theme/colors';
 import { radius, spacing } from '@/theme/spacing';
@@ -61,6 +62,7 @@ export function ThreadScreen() {
   const submit = () => {
     const body = text.trim();
     if (!body) return;
+    if (contactBlocked(body, day)) return toast.error(t('today.err.contact_info_blocked'));
     send({ kind: 'text', body, replyTo: replyTo?.id });
     setText('');
     setReplyTo(null);

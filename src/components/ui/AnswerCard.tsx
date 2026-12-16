@@ -9,6 +9,7 @@ import { haptics } from '@/lib/haptics';
 import { Avatar } from './Avatar';
 import { Badge } from './Badge';
 import { Button } from './Button';
+import { IconButton } from './IconButton';
 import { Text } from './Text';
 import { VoicePlayer } from './VoicePlayer';
 
@@ -28,11 +29,12 @@ export type AnswerCardProps = {
   revealDelayMs?: number;
   onAppreciate?: () => void;
   appreciated?: boolean;
+  onReport?: () => void;
   testID?: string;
 };
 
 export function AnswerCard({
-  name, avatarKey, index, kind, body, mediaUrl, durationSec, isLate, isYou, reveal, revealDelayMs = 0, onAppreciate, appreciated, testID,
+  name, avatarKey, index, kind, body, mediaUrl, durationSec, isLate, isYou, reveal, revealDelayMs = 0, onAppreciate, appreciated, onReport, testID,
 }: AnswerCardProps) {
   const p = useSharedValue(reveal ? 0 : 1);
   const reduce = useReducedMotion();
@@ -51,6 +53,7 @@ export function AnswerCard({
           <Text variant="bodyStrong">{isYou ? t('common.you') : name}</Text>
         </View>
         {isLate ? <Badge label={t('common.late')} tone="muted" /> : null}
+        {!isYou && onReport ? <IconButton icon="report" label={t('safety.report')} size={18} onPress={onReport} testID={`report-${index}`} /> : null}
       </View>
       {kind === 'text' && body ? <Text variant="body">{body}</Text> : null}
       {kind === 'voice' && mediaUrl ? <VoicePlayer uri={mediaUrl} durationSec={durationSec ?? undefined} /> : null}

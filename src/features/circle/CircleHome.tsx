@@ -16,6 +16,8 @@ import { useNow } from '@/lib/useTime';
 import { formatCountdown, msUntil } from '@/lib/time';
 import { VIDEO_UNLOCK_DAY } from '@/lib/constants';
 import { revealStage } from './reveal';
+import { MembershipCard } from './MembershipCard';
+import { SeatActions } from './SeatActions';
 import { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 
@@ -70,6 +72,7 @@ export function CircleHome({ circleId }: { circleId: string }) {
         </Card>
 
         <Button title={t('circle.openToday')} leadingIcon="tabToday" onPress={() => router.navigate('/(main)/today')} testID="btn-open-today" />
+        <MembershipCard circleId={circleId} paused={home?.my_status === 'paused'} />
       </StateView>
 
       <BottomSheet visible={!!seat} onClose={() => setSeat(null)} title={seat?.first_name}>
@@ -78,6 +81,7 @@ export function CircleHome({ circleId }: { circleId: string }) {
             <Text variant="bodyStrong">{seat.shared_interests.map(label).join(' · ') || seat.interests.slice(0, 5).map(label).join(' · ')}</Text>
             {seat.why_fit ? <Text variant="body" color="petal">{seat.why_fit}</Text> : null}
             <Badge label={seat.answered_today ? t('circle.answeredBadge') : t('circle.notAnswered')} tone={seat.answered_today ? 'success' : 'muted'} />
+            {seat.is_me ? null : <SeatActions userId={seat.user_id} name={seat.first_name} onDone={() => setSeat(null)} />}
           </View>
         ) : null}
       </BottomSheet>

@@ -64,6 +64,18 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
     check('café secret is not readable', !!(await cl[0].from('cafes').select('qr_secret')).error);
     check('café directory is readable', ((await cl[0].from('cafes').select('id,name').eq('city_id', city)).data ?? []).length > 0);
 
+    console.log('season pass');
+    const sid = (await pg.query('select id from seasons where circle_id=$1', [circle])).rows[0].id;
+    const wk1 = (await season()).weeks[0].id;
+    check('meetups are locked without a pass', !!(await cl[0].rpc('get_meetup', { p_id: wk1 })).error);
+    check('clients cannot grant themselves a pass', !!(await cl[0].rpc('apply_entitlement', { p_user: ids[0], p_product: 'season_pass', p_season: sid, p_provider: 'x', p_ref: 'x', p_active: true })).error);
+    check('SOS works without a pass', !(await cl[0].rpc('sos', { p_meetup: wk1 })).error);
+    await pg.query('delete from reports where reporter = any($1)', [ids]);
+    check('pricing is localised', ((await cl[0].rpc('pricing_for_me')).data as { currency: string }[]).every((p) => p.currency === 'PKR'));
+    for (let i = 0; i < 4; i++) await cl[i].rpc('mock_purchase', { p_product: 'season_pass', p_season: sid });
+    check('pass unlocks the meetup', !(await cl[0].rpc('get_meetup', { p_id: wk1 })).error);
+    check('entitlements report the pass', ((await cl[0].rpc('my_entitlements', { p_circle: circle })).data as { season_pass: boolean }).season_pass);
+
     console.log('eight weeks');
     let ok = { options: true, confirm: true, deck: true, checkin: true, reflect: true, done: true };
     for (let w = 1; w <= 8; w++) {
@@ -98,6 +110,12 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
     check('each meetup completes', ok.done);
     check('season completes after week 8', (await season()).status === 'completed', (await season()).status);
 
+    console.log('circle plus');
+    check('extra season needs Plus', !!(await cl[0].rpc('start_extra_season', { p_circle: circle })).error);
+    await cl[0].rpc('mock_purchase', { p_product: 'plus_monthly' });
+    check('Plus can suggest another season', !(await cl[0].rpc('start_extra_season', { p_circle: circle })).error);
+    await pg.query(`delete from seasons where circle_id=$1 and status='voting'`, [circle]);
+
     console.log('geofence and SOS');
     const last = (await season()).weeks.find((x) => x.week === 8)!.id;
     const f = (await pg.query('select f.id, f.qr_secret, f.lat, f.lng from meetups m join cafes f on f.id=m.cafe_id where m.id=$1', [last])).rows[0];
@@ -118,6 +136,7 @@ type Season = { status: string; eligible: boolean; yes: number; weeks: { id: str
     check('low safety rating escalates', (await pg.query(`select 1 from reports where reporter=$1 and details like 'low_safety_pulse%'`, [ids[2]])).rowCount === 1);
   } finally {
     if (ids.length) await pg.query('delete from reports where reporter = any($1) or target_user = any($1)', [ids]);
+    if (ids.length) await pg.query('delete from season_passes where user_id = any($1)', [ids]);
     if (circle) await pg.query('delete from circles where id=$1', [circle]);
     for (const id of ids) await admin.auth.admin.deleteUser(id);
     await pg.end();

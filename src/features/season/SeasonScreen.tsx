@@ -13,6 +13,7 @@ import { toast } from '@/components/ui/Toast';
 import { StateView } from '@/components/StateView';
 import { useMyCircles } from '@/features/pool/usePool';
 import { useSeason, useSeasonActions } from './api';
+import { useEntitlements } from '@/features/payments/api';
 import { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 
@@ -23,6 +24,9 @@ export function SeasonScreen() {
   const q = useSeason(circle?.id);
   const { voteSeason } = useSeasonActions();
   const s = q.data;
+  const ent = useEntitlements(circle?.id).data;
+  const locked = !!ent && ent.pass_required && !ent.season_pass;
+  const { extraSeason } = useSeasonActions();
   const next = s?.weeks.find((w) => w.status !== 'completed');
   const vote = (yes: boolean) => voteSeason.mutate({ circleId: circle!.id, yes }, { onError: () => toast.error(t('common.genericError')) });
 
@@ -51,9 +55,22 @@ export function SeasonScreen() {
           {s && (s.status === 'active' || s.status === 'completed') ? (
             <View>
               {s.status === 'completed' ? <Banner tone="success" message={t('season.completed')} /> : null}
+              {s.status === 'active' && locked ? (
+                <Card glow>
+                  <View style={{ gap: spacing.md }}>
+                    <Text variant="h3">{t('pay.lockedTitle')}</Text>
+                    <Text variant="body" color="textSecondary">{t('pay.lockedBody')}</Text>
+                    <Button title={t('pay.seePass')} leadingIcon="crown" onPress={() => router.push('/paywall')} testID="btn-paywall" />
+                  </View>
+                </Card>
+              ) : null}
+              {s.status === 'completed' ? (
+                <Button title={t('pay.extraSeason')} variant="secondary" leadingIcon="repeat" testID="btn-extra-season"
+                  onPress={() => (ent?.plus ? extraSeason.mutate(circle!.id, { onError: () => toast.error(t('common.genericError')) }) : router.push('/paywall'))} />
+              ) : null}
               {s.weeks.length === 0 ? <Banner tone="info" message={t('season.planning')} /> : null}
               {s.weeks.map((w, i) => (
-                <Pressable key={w.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/meetup/[id]', params: { id: w.id } })} testID={`week-${w.week}`}>
+                <Pressable key={w.id} accessibilityRole="button" onPress={() => router.push(locked ? '/paywall' : { pathname: '/meetup/[id]', params: { id: w.id } })} testID={`week-${w.week}`}>
                   <TimelineItem
                     title={t('season.week', { n: w.week, theme: w.theme })}
                     subtitle={w.status === 'voting' ? t('season.needsVote') : `${w.cafe_name ?? ''} · ${w.scheduled_at ? new Date(w.scheduled_at).toLocaleString() : ''}`}

@@ -42,6 +42,7 @@ export function useSeasonActions() {
   };
   return {
     voteSeason: useMutation({ mutationFn: async (i: { circleId: string; yes: boolean }) => check(await supabase.rpc('vote_season', { p_circle: i.circleId, p_yes: i.yes })), onSuccess }),
+    extraSeason: useMutation({ mutationFn: async (circleId: string) => check(await supabase.rpc('start_extra_season', { p_circle: circleId })), onSuccess }),
     voteSlot: useMutation({ mutationFn: async (i: { id: string; option: string }) => check(await supabase.rpc('vote_meetup', { p_id: i.id, p_option: i.option })), onSuccess }),
     rsvp: useMutation({ mutationFn: async (i: { id: string; response: string }) => check(await supabase.rpc('rsvp_meetup', { p_id: i.id, p_response: i.response })), onSuccess }),
     checkIn: useMutation({

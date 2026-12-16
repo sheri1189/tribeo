@@ -881,6 +881,9 @@ isOneToOne: false
 "allowed_kinds_for_day":
 { Args: { "p_day": number,"p_kinds": (Database["public"]['Enums']["response_kind"])[] }; Returns: (Database["public"]['Enums']["response_kind"])[]
                            },
+"apply_entitlement":
+{ Args: { "p_active": boolean,"p_amount"?: number,"p_currency"?: string,"p_period_end"?: string,"p_product": string,"p_provider": string,"p_ref": string,"p_season": string,"p_user": string }; Returns: undefined
+                           },
 "apply_user_sanction":
 { Args: { "p_action": string,"p_user": string }; Returns: undefined
                            },
@@ -895,6 +898,9 @@ isOneToOne: false
                            },
 "circle_day":
 { Args: { "c": string }; Returns: number
+                           },
+"config_flag":
+{ Args: { "p_key": string }; Returns: boolean
                            },
 "config_int":
 { Args: { "p_default": number,"p_key": string }; Returns: number
@@ -974,6 +980,9 @@ isOneToOne: false
 "has_answered":
 { Args: { "p": string }; Returns: boolean
                            },
+"has_season_pass":
+{ Args: { "p_season": string,"p_user": string }; Returns: boolean
+                           },
 "host_prompt_options":
 { Args: { "p_circle": string,"p_day": number }; Returns: Json
                            },
@@ -997,6 +1006,9 @@ isOneToOne: false
                            },
 "is_circle_member":
 { Args: { "c": string }; Returns: boolean
+                           },
+"is_plus":
+{ Args: { "p_user": string }; Returns: boolean
                            },
 "is_staff":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -1025,8 +1037,14 @@ isOneToOne: false
 "meters_between":
 { Args: { "lat1": number,"lat2": number,"lng1": number,"lng2": number }; Returns: number
                            },
+"mock_purchase":
+{ Args: { "p_product": string,"p_season"?: string }; Returns: undefined
+                           },
 "moderation_screen":
 { Args: { "p_day": number,"p_text": string }; Returns: Record<string, unknown>
+                           },
+"my_entitlements":
+{ Args: { "p_circle"?: string }; Returns: Json
                            },
 "my_meetup":
 { Args: { "p_id": string }; Returns: {
@@ -1059,6 +1077,9 @@ isOneToOne: false
                            },
 "post_message":
 { Args: { "p_body"?: string,"p_circle": string,"p_kind"?: string,"p_media_path"?: string,"p_reply_to"?: string }; Returns: Json
+                           },
+"pricing_for_me":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "process_circle_invites":
 { Args: Record<PropertyKey, never>; Returns: number
@@ -1116,6 +1137,9 @@ isOneToOne: false
                            },
 "sos":
 { Args: { "p_meetup"?: string }; Returns: Json
+                           },
+"start_extra_season":
+{ Args: { "p_circle": string }; Returns: undefined
                            },
 "submit_onboarding":
 { Args: { "p_embedding"?: (number)[],"p_payload": Json }; Returns: Json

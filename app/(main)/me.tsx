@@ -112,6 +112,7 @@ export default function Me() {
         <ListItem icon="bell" title={t('profile.notifications')} chevron onPress={() => router.push('/settings/notifications')} testID="li-notifications" />
         <ListItem icon="password" title={t('profile.security')} chevron onPress={() => router.push('/settings/security')} testID="li-security" />
         <ListItem icon="safety" title={t('safety.center')} chevron onPress={() => router.push('/safety')} testID="li-safety" />
+        <ListItem icon="crown" title={t('pay.title')} chevron onPress={() => router.push('/paywall')} testID="li-paywall" />
         <ListItem icon="download" title={t('profile.exportData')} onPress={() => void exportData()} testID="li-export" />
         {profile?.role === 'admin' || profile?.role === 'moderator' ? <ListItem icon="shield" title={t('admin.title')} chevron onPress={() => router.push('/admin')} testID="li-admin" /> : null}
         {devToolsEnabled() ? <ListItem icon="settings" title={t('profile.devTools')} chevron onPress={() => router.push('/dev')} testID="li-dev" /> : null}

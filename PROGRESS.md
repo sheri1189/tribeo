@@ -111,10 +111,10 @@
 - [x] `npm run test:season` — 26 live checks (all 8 weeks)
 
 ## Phase 8 — Payments
-- [ ] `PaymentProvider` interface + mock + RevenueCat + Stripe adapters
-- [ ] Paywalls, restore, regional pricing table
-- [ ] Entitlement gates; webhooks
-- [ ] Café `offer` on meetup cards
+- [x] `PaymentProvider` with sandbox provider, entitlements, localised pricing, paywall, restore
+- [x] Season Pass gate on meetups (SOS and safety never gated); Circle Plus priority matching and extra Seasons
+- [x] RevenueCat and Stripe webhook functions (written, not deployed)
+- [ ] Real store / card purchases: **not integrated** (no SDK or accounts). Sandbox only.
 
 ## Phase 9 — Memory Book, permanent circle, analytics, polish
 - [ ] Memory Book + export
@@ -152,6 +152,8 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 
 13. **Live calls:** create a LiveKit project, add `LIVEKIT_URL/API_KEY/API_SECRET` to `.env.secrets`, run `scripts/set-secrets.sh`, deploy `livekit-token`, add `@livekit/react-native` in an EAS dev build and return a `livekit` session from `src/features/video/provider.ts`.
 14. **Cafés:** verify the seeded cafés exist and agree to take part, add their `lat`/`lng` (turns on the geofence), and print each QR from Admin → Café check-in codes.
+
+15. **Real payments:** create RevenueCat + Stripe (or local gateway) accounts, implement them behind `src/features/payments/provider.ts`, add the webhook secrets, deploy `revenuecat-webhook` and `stripe-webhook`, then set `app_config.payments_mock` to `false`. Verify current Apple/Google policy for paying a Season Pass outside IAP.
 
 (Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
 

@@ -756,5 +756,37 @@
     "message": "I need help. Please call me.",
     "noContacts": "Add a trusted contact first.",
     "failed": "Could not send. Call emergency services or a contact directly."
+  },
+  "pay": {
+    "title": "Plans",
+    "sandbox": "Sandbox mode: no money is charged.",
+    "season_pass": {
+      "title": "Season Pass",
+      "period": "per 8-week Season"
+    },
+    "plus_monthly": {
+      "title": "Circle Plus",
+      "period": "per month"
+    },
+    "perks": {
+      "concierge": "Weekly café meetups planned for you",
+      "host": "Table activities for every meetup",
+      "cafes": "Café partner offers",
+      "safety": "Check-in and safety follow-up",
+      "priority": "Priority matching",
+      "seasons": "Extra Seasons with your Circle"
+    },
+    "owned": "Active",
+    "buy": "Continue",
+    "afterVote": "Available after your Season vote",
+    "restore": "Restore purchases",
+    "restored": "Your purchases are up to date.",
+    "success": "You're all set.",
+    "unavailable": "Purchases are not available yet.",
+    "terms": "Safety features are always free.",
+    "lockedTitle": "Your Season is ready",
+    "lockedBody": "Get a Season Pass to choose times, check in and unlock table activities.",
+    "seePass": "See Season Pass",
+    "extraSeason": "Start another Season"
   }
 }

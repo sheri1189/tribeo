@@ -59,3 +59,5 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-058 — SOS by device SMS:** works with no SMS provider, and the location never reaches the server.
 - **D-059 — Backfill is staff-assisted:** health check frees the seat and notifies staff, who invite from Admin → Matching (keeps the compatibility rules in one place).
 - **D-060 — Season scheduling is SQL:** `season_tick` (cron + on app open) replaces a `season-concierge` function; Season starts the Monday after the fourth yes vote.
+- **D-061 — Sandbox payments:** `mock_purchase` works only while `app_config.payments_mock` is true; real entitlements come only from webhooks.
+- **D-062 — What the pass gates:** meetup voting, details, check-in and deck. SOS, trusted contacts and reporting are always free.

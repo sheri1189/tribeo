@@ -2478,6 +2478,178 @@ grant execute on function set_memory_consent(uuid, boolean), add_memory_item(uui
 select cron.schedule('cs-rituals', '10 6 * * *', 'select public.monthly_ritual_packs()');
 
 
+-- ===== 0019_release_hardening.sql =====
+-- Release hardening: erasure covers uploaded files, fuller data export, rate limits. Idempotent.
+
+-- A file can only be removed through the Storage API by someone who may also see it: owners may see their own selfie.
+drop policy if exists cs_selfies_own_read on storage.objects;
+create policy cs_selfies_own_read on storage.objects for select to authenticated
+  using (bucket_id = 'selfies' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Every file the caller uploaded, so the app can remove them before deleting the account.
+create or replace function my_files() returns table (bucket text, path text)
+language sql stable security definer set search_path = public, storage, pg_temp as $$
+  select o.bucket_id::text, o.name::text from storage.objects o
+  where auth.uid() is not null and (
+    (o.bucket_id in ('selfies','photos') and (storage.foldername(o.name))[1] = auth.uid()::text)
+    or (o.bucket_id in ('responses','voice') and (storage.foldername(o.name))[2] = auth.uid()::text))
+$$;
+
+create or replace function export_my_data() returns jsonb language plpgsql stable security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  return jsonb_build_object(
+    'profile', (select to_jsonb(p) - 'interest_embedding' from profiles p where p.id = u),
+    'responses', coalesce((select jsonb_agg(to_jsonb(r)) from responses r where r.user_id = u), '[]'),
+    'messages', coalesce((select jsonb_agg(to_jsonb(m)) from circle_messages m where m.user_id = u), '[]'),
+    'notes_sent', coalesce((select jsonb_agg(to_jsonb(n)) from appreciation_notes n where n.from_user = u), '[]'),
+    'notes_received', coalesce((select jsonb_agg(to_jsonb(n)) from appreciation_notes n where n.to_user = u), '[]'),
+    'circles', coalesce((select jsonb_agg(to_jsonb(c)) from circle_members c where c.user_id = u), '[]'),
+    'trusted_contacts', coalesce((select jsonb_agg(to_jsonb(t)) from trusted_contacts t where t.user_id = u), '[]'),
+    'memory_items', coalesce((select jsonb_agg(to_jsonb(i)) from memory_items i where i.user_id = u), '[]'),
+    'memory_consents', coalesce((select jsonb_agg(to_jsonb(k)) from memory_consents k where k.user_id = u), '[]'),
+    'reports_filed', coalesce((select jsonb_agg(jsonb_build_object('reason', r.reason, 'details', r.details, 'created_at', r.created_at)) from reports r where r.reporter = u), '[]'),
+    'files', coalesce((select jsonb_agg(to_jsonb(f)) from my_files() f), '[]'),
+    'exported_at', now());
+end $$;
+
+-- ---- rate limits (server side, so a modified client cannot skip them) -----------------------------------------------
+create or replace function limit_messages() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.user_id is not null and new.kind <> 'system'
+     and (select count(*) from circle_messages m where m.circle_id = new.circle_id and m.user_id = new.user_id and m.created_at > effective_now() - interval '1 minute') >= 30 then
+    raise exception 'rate_limited';
+  end if;
+  return new;
+end $$;
+drop trigger if exists cs_limit_messages on circle_messages;
+create trigger cs_limit_messages before insert on circle_messages for each row execute function limit_messages();
+
+-- Only reports a person files by hand are limited; automated holds always go through.
+create or replace function limit_reports() returns trigger language plpgsql security definer set search_path = public, pg_temp as $$
+begin
+  if new.reporter is not null and new.reporter = auth.uid()
+     and (select count(*) from reports r where r.reporter = new.reporter and r.created_at > now() - interval '1 hour') >= 20 then
+    raise exception 'rate_limited';
+  end if;
+  return new;
+end $$;
+drop trigger if exists cs_limit_reports on reports;
+create trigger cs_limit_reports before insert on reports for each row execute function limit_reports();
+
+revoke all on function my_files(), export_my_data(), limit_messages(), limit_reports() from public, anon;
+grant execute on function my_files(), export_my_data() to authenticated;
+
+
+-- ===== 0020_delete_rules.sql =====
+-- The live database was missing the delete rules that 0002 declares, so deleting an account failed for anyone who had
+-- posted, been appreciated, reported, etc. Re-creates those foreign keys. Changes constraints only, no rows.
+do $$
+declare r record;
+begin
+  for r in select * from (values
+    ('daily_prompts','host_id','profiles','set null'),
+    ('appreciation_notes','from_user','profiles','cascade'),
+    ('appreciation_notes','to_user','profiles','cascade'),
+    ('circle_messages','user_id','profiles','set null'),
+    ('meetup_rsvps','user_id','profiles','cascade'),
+    ('reports','reporter','profiles','set null'),
+    ('reports','target_user','profiles','set null'),
+    ('feedback','user_id','profiles','cascade'),
+    ('feedback','circle_id','circles','cascade'),
+    ('season_passes','user_id','profiles','set null')
+  ) as v(tbl, col, ref, rule) loop
+    execute format('alter table public.%I drop constraint if exists %I', r.tbl, r.tbl || '_' || r.col || '_fkey');
+    execute format('alter table public.%I add constraint %I foreign key (%I) references public.%I(id) on delete %s',
+                   r.tbl, r.tbl || '_' || r.col || '_fkey', r.col, r.ref, r.rule);
+  end loop;
+end $$;
+
+
+-- ===== 0021_erasure_window.sql =====
+-- Selfies stay unreadable to their owner except for a few minutes while the owner is deleting the account.
+create table if not exists erasure_requests (user_id uuid primary key references profiles on delete cascade, at timestamptz not null default now());
+alter table erasure_requests enable row level security;
+revoke all on erasure_requests from anon, authenticated;
+
+create or replace function begin_erasure() returns void language plpgsql security definer set search_path = public, pg_temp as $$
+declare u uuid := require_user();
+begin
+  insert into erasure_requests (user_id) values (u) on conflict (user_id) do update set at = now();
+end $$;
+
+create or replace function erasing_now() returns boolean language sql stable security definer set search_path = public, pg_temp as $$
+  select exists (select 1 from erasure_requests where user_id = auth.uid() and at > now() - interval '5 minutes')
+$$;
+
+drop policy if exists cs_selfies_own_read on storage.objects;
+create policy cs_selfies_own_read on storage.objects for select to authenticated
+  using (bucket_id = 'selfies' and (storage.foldername(name))[1] = auth.uid()::text and public.erasing_now());
+
+revoke all on function begin_erasure(), erasing_now() from public, anon;
+grant execute on function begin_erasure(), erasing_now() to authenticated;
+
+
+-- ===== 0022_lock_down_functions.sql =====
+-- SECURITY: signed-in users could execute internal functions (notify anyone, dissolve any Circle, post system messages),
+-- because new functions are executable by default and only signed-out access had been revoked. From here on a function is
+-- callable by the app only if it is granted by name. Keep scripts/security-allowlist.json in step (npm run audit:security).
+do $$
+declare
+  allowed constant text[] := array[
+    'add_memory_item', 'admin_apply_matching', 'admin_backfill', 'admin_get_candidates', 'admin_get_match_pool', 'admin_list_cafes',
+    'admin_list_reports', 'admin_list_verifications', 'admin_open_circles', 'admin_reset_time', 'admin_resolve_report', 'admin_review_verification',
+    'admin_run_matching', 'admin_set_time_multiplier', 'admin_set_user_status', 'begin_erasure', 'block_user', 'check_in',
+    'circle_day', 'delete_account', 'delete_message', 'dev_promote_self', 'erasing_now', 'export_my_data',
+    'get_circle_home', 'get_graduation', 'get_meetup', 'get_memory_book', 'get_my_appreciation_notes', 'get_my_blocks',
+    'get_my_circles', 'get_my_host_duty', 'get_my_reports', 'get_pool_status', 'get_prompt_days', 'get_season',
+    'get_time_state', 'get_today_prompt', 'get_verification_status', 'has_answered', 'host_prompt_options', 'host_set_prompt',
+    'is_active_member', 'is_admin', 'is_blocked_between', 'is_circle_member', 'is_staff', 'leave_circle',
+    'mark_notes_read', 'mark_notifications_read', 'media_readable', 'mock_purchase', 'my_entitlements', 'my_files',
+    'pause_membership', 'photo_visible_to_me', 'post_message', 'pricing_for_me', 'record_consent', 'register_device_token',
+    'remove_memory_item', 'report_content', 'respond_to_circle_invite', 'resume_membership', 'rsvp_meetup', 'save_onboarding_draft',
+    'send_appreciation', 'set_date_of_birth', 'set_memory_consent', 'sos', 'start_extra_season', 'submit_onboarding',
+    'submit_reflection', 'submit_response', 'submit_verification', 'tick_circle', 'tick_season', 'unblock_user',
+    'video_access', 'vote_meetup', 'vote_permanent', 'vote_season'];
+  r record;
+begin
+  for r in select p.oid::regprocedure as sig, p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+           where n.nspname = 'public' and p.prosecdef and p.prorettype not in ('trigger'::regtype, 'event_trigger'::regtype)
+             and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') loop
+    execute format('revoke execute on function %s from public, anon, authenticated', r.sig);
+    if r.proname = any (allowed) then execute format('grant execute on function %s to authenticated', r.sig); end if;
+  end loop;
+end $$;
+
+alter default privileges revoke execute on functions from public;
+alter default privileges in schema public revoke execute on functions from anon, authenticated;
+
+-- Block relationships are only answerable about yourself (server jobs have no auth.uid()).
+do $$
+declare src text := pg_get_functiondef('public.is_blocked_between(uuid,uuid)'::regprocedure);
+begin
+  if src not like '%auth.uid() is null%' then
+    create or replace function public.is_blocked_between(a uuid, b uuid) returns boolean
+    language sql stable security definer set search_path = public, pg_temp as $f$
+      select (auth.uid() is null or auth.uid() in (a, b))
+         and exists (select 1 from blocks where (blocker = a and blocked = b) or (blocker = b and blocked = a))
+    $f$;
+  end if;
+end $$;
+
+-- Age and gender decide who you can be matched with: set once through the RPCs, never by a direct update.
+create or replace function protect_identity_columns() returns trigger language plpgsql as $$
+begin
+  if current_user in ('authenticated', 'anon') then
+    new.date_of_birth := old.date_of_birth;
+    new.gender := old.gender;
+  end if;
+  return new;
+end $$;
+drop trigger if exists cs_protect_identity on profiles;
+create trigger cs_protect_identity before update on profiles for each row execute function protect_identity_columns();
+
+
 -- ===== seed.sql =====
 -- generated by scripts/build-seed.ts — idempotent
 

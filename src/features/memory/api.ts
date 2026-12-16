@@ -37,7 +37,13 @@ export function useMemoryActions(circleId: string, userId: string) {
       },
       onSuccess,
     }),
-    remove: useMutation({ mutationFn: async (id: string) => check(await supabase.rpc('remove_memory_item', { p_id: id })), onSuccess }),
+    remove: useMutation({
+      mutationFn: async (item: { id: string; media_path: string | null }) => {
+        check(await supabase.rpc('remove_memory_item', { p_id: item.id }));
+        if (item.media_path) await supabase.storage.from('responses').remove([item.media_path]);
+      },
+      onSuccess,
+    }),
     votePermanent: useMutation({ mutationFn: async (yes: boolean) => check(await supabase.rpc('vote_permanent', { p_circle: circleId, p_yes: yes })), onSuccess }),
   };
 }

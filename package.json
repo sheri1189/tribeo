@@ -114,7 +114,9 @@
     "test:thread": "tsx scripts/test-thread.ts",
     "test:safety": "tsx scripts/test-safety.ts",
     "test:season": "tsx scripts/test-season.ts",
-    "db:drift": "tsx scripts/check-drift.ts"
+    "db:drift": "tsx scripts/check-drift.ts",
+    "audit:security": "tsx scripts/audit-security.ts",
+    "test:privacy": "tsx scripts/test-privacy.ts"
   },
   "private": true,
   "jest": {

@@ -1,0 +1,16 @@
+[
+  "add_memory_item", "admin_apply_matching", "admin_backfill", "admin_get_candidates", "admin_get_match_pool", "admin_list_cafes",
+  "admin_list_reports", "admin_list_verifications", "admin_open_circles", "admin_reset_time", "admin_resolve_report",
+  "admin_review_verification", "admin_run_matching", "admin_set_time_multiplier", "admin_set_user_status", "begin_erasure",
+  "block_user", "check_in", "circle_day", "delete_account", "delete_message", "dev_promote_self", "erasing_now", "export_my_data",
+  "get_circle_home", "get_graduation", "get_meetup", "get_memory_book", "get_my_appreciation_notes", "get_my_blocks",
+  "get_my_circles", "get_my_host_duty", "get_my_reports", "get_pool_status", "get_prompt_days", "get_season", "get_time_state",
+  "get_today_prompt", "get_verification_status", "has_answered", "host_prompt_options", "host_set_prompt", "is_active_member",
+  "is_admin", "is_blocked_between", "is_circle_member", "is_staff", "leave_circle", "mark_notes_read", "mark_notifications_read",
+  "media_readable", "mock_purchase", "my_entitlements", "my_files", "pause_membership", "photo_visible_to_me", "post_message",
+  "pricing_for_me", "record_consent", "register_device_token", "remove_memory_item", "report_content",
+  "respond_to_circle_invite", "resume_membership", "rsvp_meetup", "save_onboarding_draft", "send_appreciation",
+  "set_date_of_birth", "set_memory_consent", "sos", "start_extra_season", "submit_onboarding", "submit_reflection",
+  "submit_response", "submit_verification", "tick_circle", "tick_season", "unblock_user", "video_access", "vote_meetup",
+  "vote_permanent", "vote_season"
+]

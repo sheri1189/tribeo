@@ -14,6 +14,7 @@ import { useAppForm } from '@/lib/form/useAppForm';
 import { useFormChain } from '@/lib/form/useFormChain';
 import { changePasswordSchema, type ChangePasswordValues } from '@/features/auth/schemas';
 import { changePassword, signOut } from '@/features/auth/api';
+import { removeMyFiles } from '@/lib/storage';
 import { supabase } from '@/lib/supabase';
 import { t } from '@/i18n';
 
@@ -44,7 +45,8 @@ export default function Security() {
   const deleteAccount = async () => {
     const ok = await confirm({ title: t('auth.deleteAccountTitle'), message: t('auth.deleteAccountBody'), confirmLabel: t('auth.deleteAccount'), destructive: true, icon: 'trash', typeToConfirm: t('auth.deleteWord') });
     if (!ok) return;
-    const { error } = await supabase.rpc('delete_account');
+    // Files first: once the account is gone nobody is left who can remove them from the app.
+    const { error } = await removeMyFiles().then(() => supabase.rpc('delete_account'), (e: Error) => ({ error: e }));
     if (error) toast.error(t('common.genericError'));
     else await signOut();
   };

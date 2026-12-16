@@ -317,6 +317,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"erasure_requests": {
+                  Row: {
+                    "at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "erasure_requests_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "circle_member_public"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "erasure_requests_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: true
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"feedback": {
                   Row: {
                     "circle_id": string | null,"closeness": number | null,"created_at": string | null,"id": string,"moment": string | null,"note": string | null,"user_id": string | null,"would_meet_again": Json | null
@@ -954,6 +980,9 @@ isOneToOne: false
 "apply_user_sanction":
 { Args: { "p_action": string,"p_user": string }; Returns: undefined
                            },
+"begin_erasure":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "block_user":
 { Args: { "p_user": string }; Returns: undefined
                            },
@@ -1001,6 +1030,9 @@ isOneToOne: false
                            },
 "effective_now":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"erasing_now":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "export_my_data":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -1124,6 +1156,11 @@ isOneToOne: false
                            },
 "my_entitlements":
 { Args: { "p_circle"?: string }; Returns: Json
+                           },
+"my_files":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "bucket": string,"path": string
+            }[]
                            },
 "my_meetup":
 { Args: { "p_id": string }; Returns: {

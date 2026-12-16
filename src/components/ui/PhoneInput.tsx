@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import * as Localization from 'expo-localization';
-import { colors } from '@/theme/colors';
+import { colors, isDark } from '@/theme/colors';
 import { fontFamily } from '@/theme/typography';
 import { radius, sizes } from '@/theme/spacing';
 import { t } from '@/i18n';
@@ -82,7 +82,7 @@ export function PhoneInput({
             returnKeyType={returnKeyType}
             onSubmitEditing={onSubmitEditing}
             selectionColor={colors.primary}
-            keyboardAppearance="dark"
+            keyboardAppearance={isDark ? 'dark' : 'light'}
             accessibilityLabel={label ?? t('forms.phone.label')}
             onFocus={() => setFocused(true)}
             onBlur={() => {

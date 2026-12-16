@@ -16,6 +16,8 @@ import { TimelineItem } from '@/components/ui/TimelineItem';
 import { PhotoPicker } from '@/components/ui/PhotoPicker';
 import { confirm } from '@/components/ui/Dialog';
 import { toast } from '@/components/ui/Toast';
+import { MyStats } from '@/features/circle/MyStats';
+import { setThemeChoice, themeChoice } from '@/theme/mode';
 import { useAuth } from '@/features/auth/useAuth';
 import { signOut } from '@/features/auth/api';
 import { supabase } from '@/lib/supabase';
@@ -105,6 +107,11 @@ export default function Me() {
 
       <SectionHeader title={t('profile.language')} />
       <SegmentedControl segments={[{ value: 'en', label: t('profile.english') }, { value: 'ur', label: t('profile.urdu') }]} value={language === 'ur' ? 'ur' : 'en'} onChange={(v) => void changeLanguage(v)} testID="seg-language" />
+
+      <SectionHeader title={t('theme.title')} subtitle={t('theme.hint')} />
+      <SegmentedControl segments={[{ value: 'dark', label: t('theme.dark') }, { value: 'light', label: t('theme.light') }, { value: 'system', label: t('theme.system') }]} value={themeChoice()} onChange={(v) => void setThemeChoice(v)} testID="seg-theme" />
+
+      <MyStats />
 
       <SectionHeader title={t('profile.account')} />
       <Card>

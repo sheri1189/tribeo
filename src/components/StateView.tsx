@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { t } from '@/i18n';
 import { Banner, useIsOffline } from './ui/Banner';
 import { EmptyState, type EmptyStateProps } from './ui/EmptyState';
-import { SkeletonList } from './ui/Skeleton';
+import { Loader } from './ui/Loader';
 
 export type StateViewProps = {
   loading?: boolean;
@@ -12,7 +12,6 @@ export type StateViewProps = {
   /** True when there is no data to show. */
   empty?: boolean;
   emptyProps?: Omit<EmptyStateProps, 'tone'>;
-  skeletonCount?: number;
   /** Skeleton placeholder override. */
   skeleton?: React.ReactNode;
   children: React.ReactNode;
@@ -22,9 +21,9 @@ export type StateViewProps = {
  * Standard loading / error / offline / empty handling used by every data screen (Section 0.1 #9).
  * Offline + cached data shows the content with a banner; offline with nothing cached shows the offline state.
  */
-export function StateView({ loading, error, onRetry, empty, emptyProps, skeletonCount = 3, skeleton, children }: StateViewProps) {
+export function StateView({ loading, error, onRetry, empty, emptyProps, skeleton, children }: StateViewProps) {
   const offline = useIsOffline();
-  if (loading) return <View testID="state-loading">{skeleton ?? <SkeletonList count={skeletonCount} />}</View>;
+  if (loading) return <View testID="state-loading">{skeleton ?? <Loader />}</View>;
   if (error && offline) {
     return <EmptyState icon="offline" tone="offline" title={t('state.offlineTitle')} message={t('state.offlineBody')} actionLabel={t('common.retry')} onAction={onRetry} testID="state-offline" />;
   }

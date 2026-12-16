@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { colors } from '../colors';
+import { colors, palettes } from '../colors';
 
 const hexToRgb = (hex: string) => {
   const h = hex.replace('#', '').slice(0, 6);
@@ -60,6 +60,18 @@ describe('Midnight Rose design tokens', () => {
     // Button labels are bold: WCAG large-text/UI-component floor is 3:1 (buttonFrom is 4.2:1 — see DECISIONS.md D-004).
     expect(contrast(colors.textOnPrimary, colors.buttonFrom)).toBeGreaterThanOrEqual(4);
     expect(contrast(colors.textOnPrimary, colors.buttonTo)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('light theme text stays readable and has no blue', () => {
+    const c = palettes.light;
+    for (const bg of [c.bg, c.surface, c.surfaceRaised]) {
+      for (const fg of [c.textPrimary, c.textSecondary, c.textMuted, c.primary, c.petal]) expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const v of Object.values(c).flat()) {
+      const h = hue(v);
+      const [r, g, b] = hexToRgb(v);
+      if (h !== null && Math.max(r, g, b) - Math.min(r, g, b) >= 12) expect(h >= 190 && h <= 260).toBe(false);
+    }
   });
 
   it('member colours are the six pink-spectrum values', () => {

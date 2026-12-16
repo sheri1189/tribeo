@@ -1,6 +1,6 @@
 import React, { forwardRef, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { colors } from '@/theme/colors';
+import { colors, isDark } from '@/theme/colors';
 import { fontFamily } from '@/theme/typography';
 import { t, useLanguage } from '@/i18n';
 import { haptics } from '@/lib/haptics';
@@ -85,7 +85,7 @@ export const TextField = forwardRef<TextInputRef, TextFieldProps>(function TextF
             blurOnSubmit={!multiline && returnKeyType !== 'next'}
             selectionColor={colors.primary}
             cursorColor={colors.primary}
-            keyboardAppearance="dark"
+            keyboardAppearance={isDark ? 'dark' : 'light'}
             accessibilityLabel={label}
             accessibilityHint={error ?? helper}
             maxFontSizeMultiplier={1.3}

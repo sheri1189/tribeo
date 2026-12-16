@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { colors } from '@/theme/colors';
+import { colors, isDark } from '@/theme/colors';
 import type { ScrollViewRef, ViewRef } from '@/lib/refs';
 import { layout } from '@/theme/spacing';
 
@@ -64,7 +64,7 @@ export function ScreenContainer({
   return (
     <ScrollContext.Provider value={ctx}>
       <KeyboardAvoidingView style={[styles.root, { paddingTop: top }]} behavior="padding" testID={testID}>
-        <StatusBar style="light" />
+        <StatusBar style={isDark ? 'light' : 'dark'} />
         <View style={styles.flex} onTouchStart={undefined}>
           {body}
         </View>

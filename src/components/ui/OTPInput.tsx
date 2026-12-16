@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
-import { colors } from '@/theme/colors';
+import { colors, isDark } from '@/theme/colors';
 import { fontFamily } from '@/theme/typography';
 import { radius } from '@/theme/spacing';
 import { t } from '@/i18n';
@@ -110,7 +110,7 @@ export function OTPInput({ value, onChangeValue, onComplete, error, loading, suc
               selectTextOnFocus
               editable={!loading && !success}
               selectionColor={colors.primary}
-              keyboardAppearance="dark"
+              keyboardAppearance={isDark ? 'dark' : 'light'}
               accessibilityLabel={t('a11y.otpDigit', { n: i + 1, total: LENGTH })}
               style={[
                 styles.box,

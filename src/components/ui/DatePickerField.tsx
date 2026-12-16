@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import DateTimePicker, { DateTimePickerAndroid, type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { format, subYears, differenceInYears, parseISO, isValid } from 'date-fns';
-import { colors } from '@/theme/colors';
+import { colors, isDark } from '@/theme/colors';
 import { t } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { BottomSheet } from './BottomSheet';
@@ -96,7 +96,7 @@ export function DatePickerField({
             mode="date"
             display="spinner"
             maximumDate={max}
-            themeVariant="dark"
+            themeVariant={isDark ? 'dark' : 'light'}
             textColor={colors.textPrimary}
             onChange={(_e, d) => d && setDraft(d)}
           />

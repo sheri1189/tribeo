@@ -5,16 +5,15 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Text } from '@/components/ui/Text';
 import { Button } from '@/components/ui/Button';
-import { CircleRing } from '@/components/ui/CircleRing';
 import { Divider } from '@/components/ui/Divider';
-import { AVATAR_KEYS } from '@/components/ui/avatars';
+import { IconButton } from '@/components/ui/IconButton';
+import { WelcomeHero } from '@/features/auth/WelcomeHero';
+import { setThemeChoice } from '@/theme/mode';
 import { SocialButtons } from '@/features/auth/SocialButtons';
 import { t } from '@/i18n';
-import { accents, gradients } from '@/theme/colors';
+import { accents, gradients, isDark } from '@/theme/colors';
 import { Icon } from '@/components/ui/Icon';
 import { spacing } from '@/theme/spacing';
-
-const HERO = ['Ayesha', 'Hamza', 'Sana', 'Bilal', 'Mariam', 'Zain'].map((name, i) => ({ id: name, name, avatarKey: AVATAR_KEYS[(i * 2) % 12], answered: i < 4 }));
 
 const FEATURES = [
   { key: 'auth.featureMatch', icon: 'users', accent: 'orchid' },
@@ -27,8 +26,11 @@ export default function Welcome() {
   return (
     <ScreenContainer testID="screen-welcome">
       <LinearGradient colors={gradients.hero} style={styles.gradient} pointerEvents="none" />
+      <View style={styles.themeToggle}>
+        <IconButton icon={isDark ? 'sun' : 'moon'} label={t(isDark ? 'theme.light' : 'theme.dark')} onPress={() => void setThemeChoice(isDark ? 'light' : 'dark')} testID="btn-theme" />
+      </View>
       <View style={styles.hero}>
-        <CircleRing members={HERO} size={260} />
+        <WelcomeHero />
       </View>
       <Text variant="display" align="center" accessibilityRole="header">
         {t('auth.welcomeTitle')}
@@ -61,8 +63,9 @@ export default function Welcome() {
 }
 
 const styles = StyleSheet.create({
-  gradient: { position: 'absolute', top: 0, left: 0, right: 0, height: 360 },
-  hero: { alignItems: 'center', marginTop: spacing.xl, marginBottom: spacing.xl },
+  gradient: { position: 'absolute', top: 0, left: 0, right: 0, height: 420 },
+  themeToggle: { alignItems: 'flex-start' },
+  hero: { alignItems: 'center', marginBottom: spacing.xl },
   sub: { marginTop: spacing.md, marginBottom: spacing.xl },
   features: { flexDirection: 'row', gap: spacing.md, marginBottom: spacing.xxl },
   feature: { flex: 1, alignItems: 'center', gap: spacing.sm },

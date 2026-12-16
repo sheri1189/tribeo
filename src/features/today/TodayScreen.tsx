@@ -5,6 +5,7 @@ import { Text } from '@/components/ui/Text';
 import { PromptCard } from '@/components/ui/PromptCard';
 import { LockedAnswerCard } from '@/components/ui/LockedAnswerCard';
 import { AnswerCard } from '@/components/ui/AnswerCard';
+import { ChartCard } from '@/components/ui/ChartCard';
 import { Chip } from '@/components/ui/Chip';
 import { Banner } from '@/components/ui/Banner';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -90,6 +91,7 @@ export function TodayScreen() {
         ) : (
           <View style={{ gap: spacing.lg }}>
             <PromptCard text={prompt.text} day={prompt.day_number} hostName={prompt.host_name} isHost={prompt.is_host} theme={prompt.theme} />
+            {members.length ? <ChartCard title={t('insights.today')} subtitle={t('insights.todayHint')} value={answeredSet.size} total={members.length} color="orchid" /> : null}
             {prompt.status === 'closed' && !answeredMe ? <Banner tone="info" message={t('today.closed')} /> : null}
             {circleId ? <HostCard circleId={circleId} /> : null}
 

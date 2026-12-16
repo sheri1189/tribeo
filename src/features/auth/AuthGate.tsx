@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
 import { useRouter, useSegments } from 'expo-router';
-import { colors } from '@/theme/colors';
+import { Loader } from '@/components/ui/Loader';
 import { useAuth, useNextRoute } from './useAuth';
 import { guardRedirect } from './routing';
 import { useTimeSync } from '@/lib/useTime';
@@ -24,6 +23,6 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
     if (to) router.replace(to as never);
   }, [ready, navReady, target, segments, recovering, signedIn, router]);
 
-  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.bg }} />;
+  if (!ready) return <Loader full size={88} />;
   return <>{children}</>;
 }

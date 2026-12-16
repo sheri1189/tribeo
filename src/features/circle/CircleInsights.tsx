@@ -17,17 +17,20 @@ type Insights = {
   streak: number; mine: number; notes: number; rate: number;
 };
 
-/** Streak, totals, a seven-day chart and who has been showing up. */
-export function CircleInsights({ circleId, day }: { circleId: string; day: number }) {
-  const q = useQuery({
+export const useInsights = (circleId: string | undefined, day = 0) =>
+  useQuery({
+    enabled: !!circleId,
     queryKey: ['circle-insights', circleId, day],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc('get_circle_insights', { p_circle: circleId });
+      const { data, error } = await supabase.rpc('get_circle_insights', { p_circle: circleId! });
       if (error) throw new Error(error.message);
       return data as unknown as Insights;
     },
   });
-  const d = q.data;
+
+/** Streak, totals, a seven-day chart and who has been showing up. */
+export function CircleInsights({ circleId, day }: { circleId: string; day: number }) {
+  const d = useInsights(circleId, day).data;
   if (!d) return null;
   const most = Math.max(1, ...d.members.map((m) => m.count));
 

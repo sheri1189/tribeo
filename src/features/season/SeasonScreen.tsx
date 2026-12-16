@@ -5,6 +5,7 @@ import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { ChartCard } from '@/components/ui/ChartCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ListItem } from '@/components/ui/ListItem';
 import { Text } from '@/components/ui/Text';
@@ -44,7 +45,7 @@ export function SeasonScreen() {
                 <View style={{ gap: spacing.md }}>
                   <Text variant="h3">{t('season.voteTitle')}</Text>
                   <Text variant="body" color="textSecondary">{t('season.voteBody')}</Text>
-                  <Text variant="bodyStrong">{t('season.votes', { yes: s.yes, needed: s.needed })}</Text>
+                  <ChartCard title={t('season.votes', { yes: s.yes, needed: s.needed })} subtitle={t('insights.voteHint')} value={s.yes} total={s.needed} color="gold" />
                   <Button title={t(s.my_vote === true ? 'season.votedYes' : 'season.voteYes')} leadingIcon="thumbsUp" onPress={() => vote(true)} disabled={s.my_vote === true} loading={voteSeason.isPending} testID="btn-vote-yes" />
                   <Button title={t(s.my_vote === false ? 'season.votedNo' : 'season.voteNo')} variant="ghost" onPress={() => vote(false)} disabled={s.my_vote === false} testID="btn-vote-no" />
                 </View>
@@ -70,6 +71,7 @@ export function SeasonScreen() {
                   onPress={() => (ent?.plus ? extraSeason.mutate(circle!.id, { onError: () => toast.error(t('common.genericError')) }) : router.push('/paywall'))} />
               ) : null}
               {s.weeks.length === 0 ? <Banner tone="info" message={t('season.planning')} /> : null}
+              {s.weeks.length ? <ChartCard title={t('insights.season')} subtitle={t('insights.seasonHint')} value={s.weeks.filter((w) => w.status === 'completed').length} total={s.weeks.length} color="success" /> : null}
               {s.weeks.map((w, i) => (
                 <Pressable key={w.id} accessibilityRole="button" onPress={() => router.push(locked ? '/paywall' : { pathname: '/meetup/[id]', params: { id: w.id } })} testID={`week-${w.week}`}>
                   <TimelineItem

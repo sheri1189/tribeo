@@ -822,6 +822,21 @@
     "week": "Last 7 questions",
     "weekHint": "How many answered. Pink bars are days you joined in.",
     "dayShort": "D{{n}}",
-    "showingUp": "Who has been showing up"
+    "showingUp": "Who has been showing up",
+    "mine": "Your activity",
+    "consistency": "Consistency",
+    "consistencyHint": "Recent questions you answered.",
+    "today": "Today's answers",
+    "todayHint": "People in your Circle who have answered.",
+    "season": "Season progress",
+    "seasonHint": "Meetup weeks completed.",
+    "voteHint": "Yes votes needed to start a Season."
+  },
+  "theme": {
+    "title": "Appearance",
+    "hint": "The app restarts to apply it.",
+    "dark": "Dark",
+    "light": "Light",
+    "system": "Auto"
   }
 }

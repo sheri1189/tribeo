@@ -510,7 +510,8 @@
       "warn": "Warn",
       "suspend": "Suspend 7 days",
       "ban": "Ban"
-    }
+    },
+    "cafes": "Café check-in codes"
   },
   "today": {
     "submit": "Share my answer",
@@ -663,5 +664,97 @@
     "leaveConfirm": "Leave this Circle?",
     "leaveBody": "Your Circle sees a short, kind note. You cannot rejoin.",
     "paused": "You are on a break."
+  },
+  "season": {
+    "title": "Season",
+    "voteTitle": "Start a Season together?",
+    "voteBody": "Eight weekly café meetups, planned for you, with a table activity each week.",
+    "votes": "{{yes}} of {{needed}} yes votes",
+    "voteYes": "I'm in",
+    "votedYes": "You're in",
+    "voteNo": "Not now",
+    "votedNo": "You chose not now",
+    "lockedTitle": "Seasons open after Day 30",
+    "lockedBody": "Get to know your Circle first. Meetups unlock together with group video.",
+    "completed": "Season complete. You made it to eight weeks.",
+    "planning": "Your first meetup options arrive soon.",
+    "week": "Week {{n}} · {{theme}}",
+    "needsVote": "Vote for a time",
+    "cafes": "Café directory",
+    "noCafes": "No cafés in your city yet.",
+    "pickSlot": "Pick a time",
+    "pickSlotSub": "The most popular slot wins.",
+    "voteCount": "{{n}} votes",
+    "going": "{{n}} going",
+    "directions": "Get directions",
+    "rsvp": {
+      "going": "Going",
+      "maybe": "Maybe",
+      "no": "Can't"
+    },
+    "checkIn": "Check in",
+    "checkInLater": "Check-in opens 30 minutes before the meetup.",
+    "checkedIn": "You're checked in.",
+    "scan": "Scan the café QR",
+    "code": "Café code",
+    "codePlaceholder": "e.g. 4F9A21BC",
+    "cameraDenied": "Camera access is off. Type the café code instead.",
+    "checkInError": {
+      "wrong_code": "That code doesn't match this café.",
+      "too_far": "You seem to be too far from the café.",
+      "location_required": "Turn on location so we can confirm you are at the café. It is not stored.",
+      "check_in_closed": "Check-in is not open right now.",
+      "generic": "Check-in failed. Please try again."
+    },
+    "reflect": "How was it?",
+    "mood": "How did you feel? (1 low, 5 great)",
+    "safety": "How safe did you feel? (1 not safe, 5 very safe)",
+    "note": "Anything to add?",
+    "notePlaceholder": "Optional. Low safety ratings are reviewed by our team.",
+    "sendReflection": "Send",
+    "thanks": "Thanks for sharing.",
+    "deck": "Table activities",
+    "deckSub": "Swipe through. Turn the dial for deeper cards.",
+    "level": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "deep": "Deep"
+    },
+    "type": {
+      "icebreaker": "Icebreaker",
+      "game": "Game",
+      "reflection": "Reflection",
+      "challenge": "Challenge"
+    },
+    "minutes": "{{n}} min"
+  },
+  "video": {
+    "join": "Join group video",
+    "joinAudio": "Join audio mini-call",
+    "lockedTitle": "Not open yet",
+    "lockedVideo": "Group video opens after 30 days together.",
+    "lockedAudio": "Audio mini-calls open on Day 25.",
+    "mock": "Practice room: live calling is not switched on in this build.",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "cameraOn": "Turn camera on",
+    "cameraOff": "Turn camera off",
+    "switch": "Switch camera",
+    "icebreakers": "Icebreakers",
+    "leave": "Leave call",
+    "allowCamera": "Allow camera",
+    "cards": {
+      "one": "What was the best part of your week?",
+      "two": "Which answer from the last month stayed with you?",
+      "three": "What would a perfect first meetup look like?"
+    }
+  },
+  "sos": {
+    "button": "SOS",
+    "confirm": "Send an SOS?",
+    "body": "We open a text to your trusted contacts with your location, and alert our safety team. In danger, call emergency services first.",
+    "message": "I need help. Please call me.",
+    "noContacts": "Add a trusted contact first.",
+    "failed": "Could not send. Call emergency services or a contact directly."
   }
 }

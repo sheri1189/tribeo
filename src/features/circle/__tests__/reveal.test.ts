@@ -12,8 +12,8 @@ describe('slow reveal ladder', () => {
     expect(canShowPhotos(9)).toBe(false);
     expect(canShowPhotos(10)).toBe(true);
     expect(contactInfoAllowed(9)).toBe(false);
-    expect(canUseGroupVideo(29)).toBe(false);
-    expect(canUseGroupVideo(30)).toBe(true);
+    expect(canUseGroupVideo('2026-01-31T00:00:00Z', new Date('2026-01-30T23:59:59Z'))).toBe(false);
+    expect(canUseGroupVideo('2026-01-31T00:00:00Z', new Date('2026-01-31T00:00:00Z'))).toBe(true);
   });
   it('limits answer kinds by day', () => {
     expect(allowedAnswerKinds(1)).toEqual(['text']);

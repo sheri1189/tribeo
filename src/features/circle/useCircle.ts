@@ -22,6 +22,7 @@ export const useCircleHome = (id: string | undefined) =>
     queryFn: async () => {
       // Lazy tick so prompts/invites/milestones advance even without cron (and at Time Machine speed).
       await supabase.rpc('tick_circle', { p_circle: id! });
+      await supabase.rpc('tick_season', { p_circle: id! });
       const { data, error } = await supabase.rpc('get_circle_home', { p_circle: id! });
       if (error) throw error;
       return data as unknown as CircleHome;

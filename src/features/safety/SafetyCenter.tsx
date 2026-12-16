@@ -17,6 +17,7 @@ import { StateView } from '@/components/StateView';
 import { isValidPhone, toE164 } from '@/lib/phone';
 import { useMyBlocks, useMyReports, useSafetyActions, useTrustedContacts } from './api';
 import { emergencyNumbers } from './emergency';
+import { SosButton } from './SosButton';
 import { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 
@@ -66,6 +67,7 @@ export function SafetyCenter() {
 
   return (
     <AuthLayout title={t('safety.center')} onBack={() => router.back()} testID="screen-safety">
+      <SosButton />
       <SectionHeader title={t('safety.emergencyTitle')} />
       <Card>
         {emergencyNumbers(deviceCountry()).map((e) => (

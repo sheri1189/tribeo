@@ -14,8 +14,8 @@ import { useCircleHome, type HomeMember } from './useCircle';
 import { useInterestsCatalog } from '@/features/onboarding/queries';
 import { useNow } from '@/lib/useTime';
 import { formatCountdown, msUntil } from '@/lib/time';
-import { VIDEO_UNLOCK_DAY } from '@/lib/constants';
-import { revealStage } from './reveal';
+import { REVEAL_DAYS, VIDEO_UNLOCK_DAY } from '@/lib/constants';
+import { canUseGroupVideo, revealStage } from './reveal';
 import { MembershipCard } from './MembershipCard';
 import { SeatActions } from './SeatActions';
 import { t } from '@/i18n';
@@ -32,7 +32,7 @@ export function CircleHome({ circleId }: { circleId: string }) {
   const day = home?.circle.day ?? 0;
   const label = (slug: string) => catalog.data?.find((i) => i.slug === slug)?.label ?? slug;
   const unlockMs = msUntil(home?.circle.video_unlocks_at, now);
-  const unlocked = !!home?.circle.video_unlocks_at && unlockMs <= 0;
+  const unlocked = canUseGroupVideo(home?.circle.video_unlocks_at, now);
   const members = home?.members.filter((m) => m.status === 'active' || m.status === 'paused') ?? [];
   const answered = members.filter((m) => m.answered_today).length;
 
@@ -71,6 +71,11 @@ export function CircleHome({ circleId }: { circleId: string }) {
           </View>
         </Card>
 
+        {unlocked ? (
+          <Button title={t('video.join')} leadingIcon="video" onPress={() => router.push({ pathname: '/room/[circleId]', params: { circleId, mode: 'video' } })} testID="btn-join-video" />
+        ) : day >= REVEAL_DAYS.audioCalls ? (
+          <Button title={t('video.joinAudio')} leadingIcon="mic" variant="secondary" onPress={() => router.push({ pathname: '/room/[circleId]', params: { circleId, mode: 'audio' } })} testID="btn-join-audio" />
+        ) : null}
         <Button title={t('circle.openToday')} leadingIcon="tabToday" onPress={() => router.navigate('/(main)/today')} testID="btn-open-today" />
         <MembershipCard circleId={circleId} paused={home?.my_status === 'paused'} />
       </StateView>

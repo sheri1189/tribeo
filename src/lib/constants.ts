@@ -10,7 +10,7 @@ export const APPRECIATION_MAX = 140;
 export const MESSAGE_MAX = 2000;
 export const VOICE_MAX_SEC = 60;
 export const PHOTO_MAX_PX = 1600;
-export const REVEAL_DAYS = { voice: 4, photo: 10, video: 30, videoAnswers: 20 } as const;
+export const REVEAL_DAYS = { audioCalls: 25, voice: 4, photo: 10, video: 30, videoAnswers: 20 } as const;
 export const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English' },
   { code: 'ur', label: 'Urdu', native: 'اردو' },

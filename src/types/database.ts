@@ -449,14 +449,14 @@ isOneToOne: false
                   ]
                 },"meetups": {
                   Row: {
-                    "activity_deck": Json | null,"cafe_id": string | null,"circle_id": string | null,"id": string,"options": Json | null,"scheduled_at": string | null,"season_id": string | null,"status": Database["public"]['Enums']["meetup_status"] | null,"theme": string | null,"week_no": number
+                    "activity_deck": Json | null,"cafe_id": string | null,"circle_id": string | null,"id": string,"options": Json | null,"scheduled_at": string | null,"season_id": string | null,"slot_votes": NonNullable<Json>,"status": Database["public"]['Enums']["meetup_status"] | null,"theme": string | null,"week_no": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity_deck"?: Json | null,"cafe_id"?: string | null,"circle_id"?: string | null,"id"?: string,"options"?: Json | null,"scheduled_at"?: string | null,"season_id"?: string | null,"status"?: Database["public"]['Enums']["meetup_status"] | null,"theme"?: string | null,"week_no": number
+                    "activity_deck"?: Json | null,"cafe_id"?: string | null,"circle_id"?: string | null,"id"?: string,"options"?: Json | null,"scheduled_at"?: string | null,"season_id"?: string | null,"slot_votes"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["meetup_status"] | null,"theme"?: string | null,"week_no": number
                   }
                   Update: {
-                    "activity_deck"?: Json | null,"cafe_id"?: string | null,"circle_id"?: string | null,"id"?: string,"options"?: Json | null,"scheduled_at"?: string | null,"season_id"?: string | null,"status"?: Database["public"]['Enums']["meetup_status"] | null,"theme"?: string | null,"week_no"?: number
+                    "activity_deck"?: Json | null,"cafe_id"?: string | null,"circle_id"?: string | null,"id"?: string,"options"?: Json | null,"scheduled_at"?: string | null,"season_id"?: string | null,"slot_votes"?: NonNullable<Json>,"status"?: Database["public"]['Enums']["meetup_status"] | null,"theme"?: string | null,"week_no"?: number
                   }
                   Relationships: [
                     {
@@ -848,6 +848,9 @@ isOneToOne: false
 "admin_get_match_pool":
 { Args: { "p_city": string }; Returns: Json
                            },
+"admin_list_cafes":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "admin_list_reports":
 { Args: { "p_status"?: string }; Returns: Json
                            },
@@ -884,11 +887,20 @@ isOneToOne: false
 "block_user":
 { Args: { "p_user": string }; Returns: undefined
                            },
+"build_activity_deck":
+{ Args: { "p_meetup": string }; Returns: Json
+                           },
+"check_in":
+{ Args: { "p_code": string,"p_id": string,"p_lat"?: number,"p_lng"?: number }; Returns: undefined
+                           },
 "circle_day":
 { Args: { "c": string }; Returns: number
                            },
 "config_int":
 { Args: { "p_default": number,"p_key": string }; Returns: number
+                           },
+"confirm_meetup":
+{ Args: { "p_id": string }; Returns: undefined
                            },
 "create_circles_from_groups":
 { Args: { "p_city": string,"p_groups": Json,"p_run"?: string }; Returns: number
@@ -923,6 +935,9 @@ isOneToOne: false
 "get_circle_home":
 { Args: { "p_circle": string }; Returns: Json
                            },
+"get_meetup":
+{ Args: { "p_id": string }; Returns: Json
+                           },
 "get_my_appreciation_notes":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -942,6 +957,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "get_prompt_days":
+{ Args: { "p_circle": string }; Returns: Json
+                           },
+"get_season":
 { Args: { "p_circle": string }; Returns: Json
                            },
 "get_time_state":
@@ -1001,9 +1019,35 @@ isOneToOne: false
 "media_readable":
 { Args: { "obj_name": string }; Returns: boolean
                            },
+"meetup_options":
+{ Args: { "p_circle": string,"p_week": number,"p_week_start": string }; Returns: Json
+                           },
+"meters_between":
+{ Args: { "lat1": number,"lat2": number,"lng1": number,"lng2": number }; Returns: number
+                           },
 "moderation_screen":
 { Args: { "p_day": number,"p_text": string }; Returns: Record<string, unknown>
                            },
+"my_meetup":
+{ Args: { "p_id": string }; Returns: {
+              "activity_deck": Json | null,
+"cafe_id": string | null,
+"circle_id": string | null,
+"id": string,
+"options": Json | null,
+"scheduled_at": string | null,
+"season_id": string | null,
+"slot_votes": NonNullable<Json>,
+"status": Database["public"]['Enums']["meetup_status"] | null,
+"theme": string | null,
+"week_no": number
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "meetups"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "notify_user":
 { Args: { "p_body": string,"p_category": string,"p_data"?: Json,"p_dedupe"?: string,"p_send_at"?: string,"p_title": string,"p_type": string,"p_user": string }; Returns: undefined
                            },
@@ -1046,6 +1090,12 @@ isOneToOne: false
 "reveal_day":
 { Args: { "p_key": string }; Returns: number
                            },
+"rsvp_meetup":
+{ Args: { "p_id": string,"p_response": string }; Returns: undefined
+                           },
+"run_health_check":
+{ Args: { "p_circle"?: string }; Returns: number
+                           },
 "run_maintenance":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -1055,14 +1105,23 @@ isOneToOne: false
 "schedule_prompt_notifications":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"season_tick":
+{ Args: { "p_circle"?: string }; Returns: number
+                           },
 "send_appreciation":
 { Args: { "p_note": string,"p_response": string }; Returns: Json
                            },
 "set_date_of_birth":
 { Args: { "p_dob": string }; Returns: undefined
                            },
+"sos":
+{ Args: { "p_meetup"?: string }; Returns: Json
+                           },
 "submit_onboarding":
 { Args: { "p_embedding"?: (number)[],"p_payload": Json }; Returns: Json
+                           },
+"submit_reflection":
+{ Args: { "p_id": string,"p_mood": number,"p_note"?: string,"p_safety": number }; Returns: undefined
                            },
 "submit_response":
 { Args: { "p_body"?: string,"p_duration"?: number,"p_kind": Database["public"]['Enums']["response_kind"],"p_media_path"?: string,"p_prompt": string }; Returns: Json
@@ -1076,11 +1135,26 @@ isOneToOne: false
 "tick_circle":
 { Args: { "p_circle": string }; Returns: undefined
                            },
+"tick_season":
+{ Args: { "p_circle": string }; Returns: undefined
+                           },
 "unblock_user":
 { Args: { "p_user": string }; Returns: undefined
                            },
 "unread_notification_count":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"video_access":
+{ Args: { "p_circle": string }; Returns: Json
+                           },
+"vote_meetup":
+{ Args: { "p_id": string,"p_option": string }; Returns: undefined
+                           },
+"vote_season":
+{ Args: { "p_circle": string,"p_yes": boolean }; Returns: Json
+                           },
+"week_meetup_theme":
+{ Args: { "p_week": number }; Returns: string
                            },
 "week_theme":
 { Args: { "p_day": number }; Returns: string

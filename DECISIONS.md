@@ -54,3 +54,8 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 - **D-053 — One moderation queue:** automated holds create a `reports` row (DB trigger), so staff work from a single list.
 - **D-054 — Photo screening model:** `claude-haiku-5-5` (low-cost triage, per the blueprint), override with `MODERATION_MODEL`. Refusals and truncated answers are held for a person.
 - **D-055 — Media fast path:** photo/voice answers stay visible until screened or reported; rule-flagged text is hidden immediately.
+- **D-056 — Call room is mocked:** LiveKit's native SDK would break Expo Go, so the room sits behind `joinCall()`; the server gate is real.
+- **D-057 — Café map:** list plus "open in maps" links; an embedded map needs a Google key on Android.
+- **D-058 — SOS by device SMS:** works with no SMS provider, and the location never reaches the server.
+- **D-059 — Backfill is staff-assisted:** health check frees the seat and notifies staff, who invite from Admin → Matching (keeps the compatibility rules in one place).
+- **D-060 — Season scheduling is SQL:** `season_tick` (cron + on app open) replaces a `season-concierge` function; Season starts the Monday after the fourth yes vote.

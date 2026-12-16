@@ -1,4 +1,4 @@
-import { REVEAL_DAYS, VIDEO_UNLOCK_DAY } from '@/lib/constants';
+import { REVEAL_DAYS } from '@/lib/constants';
 
 export type RevealStage = 'avatar' | 'voice' | 'photo' | 'video';
 
@@ -13,7 +13,8 @@ export function revealStage(day: number): RevealStage {
 export const canShowPhotos = (day: number): boolean => day >= REVEAL_DAYS.photo;
 export const canUseVoice = (day: number): boolean => day >= REVEAL_DAYS.voice;
 export const canUseVideoAnswers = (day: number): boolean => day >= REVEAL_DAYS.videoAnswers;
-export const canUseGroupVideo = (day: number): boolean => day >= VIDEO_UNLOCK_DAY;
+/** Group video opens at the server's `video_unlocks_at` (30 full days after start), not at a day number. */
+export const canUseGroupVideo = (unlocksAt: string | null | undefined, now: Date): boolean => !!unlocksAt && now.getTime() >= new Date(unlocksAt).getTime();
 export const canSharePhotoAnswer = (day: number): boolean => day >= REVEAL_DAYS.photo;
 /** Contact info (phones, socials, URLs) is blocked until photos unlock (Day 10). */
 export const contactInfoAllowed = (day: number): boolean => day >= REVEAL_DAYS.photo;

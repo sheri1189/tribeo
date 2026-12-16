@@ -14,7 +14,7 @@
 | 4 Daily ritual & reveal engine | done |
 | 5 Thread, appreciation, notifications | done |
 | 6 Safety & moderation | done |
-| 7 Health, video, Season & meetups | not started |
+| 7 Health, video, Season & meetups | done (live calls mocked) |
 | 8 Payments & monetization | not started |
 | 9 Memory Book, permanent circle, analytics, polish | not started |
 | 10 Beta release | not started |
@@ -101,13 +101,14 @@
 - `test:thread` realtime check failed once, then passed 3 times in a row.
 
 ## Phase 7 — Health, video, Season & meetups
-- [ ] `health-check` (nudges, ghosts, backfill, min-4)
-- [ ] LiveKit token function + Video Room (mock room when keys absent) + Day-25 countdown
-- [ ] Season vote
-- [ ] Café directory + `season-concierge` + voting + reminders
-- [ ] QR + geofence check-in, reflection, safety pulse
-- [ ] `generate-activity-deck` + deck UI
-- [ ] SOS to trusted contacts
+- [x] Circle health (hourly): 48h/72h nudges, quiet-member notice, seat released inside Day 10, health score
+- [x] Server Day-25 audio / Day-30 video gate; call room with mic/camera/switch/icebreakers
+- [ ] Live calls: the room is a **practice (mock) room**. `livekit-token` is written but not deployed, and the LiveKit native SDK is not installed (needs a dev build)
+- [x] Season vote (4 yes), 8-week concierge with 3 slot options, majority vote, confirmation and reminders
+- [x] Café directory (list + open in maps), QR or code check-in with 200 m check, reflection, safety pulse
+- [x] Activity deck with intensity dial (curated SQL deck; `generate-activity-deck` AI function written, not deployed)
+- [x] SOS: flags staff and opens an SMS to trusted contacts with location
+- [x] `npm run test:season` — 26 live checks (all 8 weeks)
 
 ## Phase 8 — Payments
 - [ ] `PaymentProvider` interface + mock + RevenueCat + Stripe adapters
@@ -148,6 +149,9 @@ Numbered, each with the exact action. Nothing here blocks the app from running t
 
 11. **Photo moderation:** `npx supabase login`, add `ANTHROPIC_API_KEY` to `.env.secrets`, run `scripts/set-secrets.sh`, then `npx supabase functions deploy moderate-content --no-verify-jwt` and schedule it (it requires the secret key in the `apikey` header).
 12. **Helplines:** verify the emergency numbers in `src/features/safety/emergency.ts` for your launch country and add a local crisis line.
+
+13. **Live calls:** create a LiveKit project, add `LIVEKIT_URL/API_KEY/API_SECRET` to `.env.secrets`, run `scripts/set-secrets.sh`, deploy `livekit-token`, add `@livekit/react-native` in an EAS dev build and return a `livekit` session from `src/features/video/provider.ts`.
+14. **Cafés:** verify the seeded cafés exist and agree to take part, add their `lat`/`lng` (turns on the geofence), and print each QR from Admin → Café check-in codes.
 
 (Items for later phases — LiveKit project, RevenueCat/Stripe products, Apple/Google developer accounts, EAS project — are appended as those phases land.)
 

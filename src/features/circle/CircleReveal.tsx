@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Text } from '@/components/ui/Text';
 import { Button } from '@/components/ui/Button';
-import { CircleRing } from '@/components/ui/CircleRing';
+import { CircleRing, CircleLegend } from '@/components/ui/CircleRing';
 import { MemberSeat } from '@/components/ui/MemberSeat';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Badge } from '@/components/ui/Badge';
@@ -49,8 +49,8 @@ export function CircleReveal({ circleId }: { circleId: string }) {
     <ScreenContainer refreshing={q.isRefetching} onRefresh={() => void q.refetch()} testID="screen-circle-reveal"
       footer={invited ? (
         <View style={{ gap: spacing.sm }}>
-          <Button title={t('circle.accept')} onPress={() => void decide(true)} loading={respond.isPending} disabled={expired} testID="btn-accept" />
-          <Button title={t('circle.decline')} variant="ghost" onPress={() => void decide(false)} disabled={respond.isPending || expired} testID="btn-decline" />
+          <Button leadingIcon="success" title={t('circle.accept')} onPress={() => void decide(true)} loading={respond.isPending} disabled={expired} testID="btn-accept" />
+          <Button leadingIcon="close" title={t('circle.decline')} variant="ghost" onPress={() => void decide(false)} disabled={respond.isPending || expired} testID="btn-decline" />
         </View>
       ) : undefined}>
       <StateView loading={q.isLoading} error={q.error} onRetry={() => void q.refetch()}>
@@ -64,6 +64,7 @@ export function CircleReveal({ circleId }: { circleId: string }) {
             size={290}
             onPressMember={(m) => setSeat(members.find((x) => x.user_id === m.id) ?? null)}
           />
+          <CircleLegend answeredLabel={t('ring.joined')} waitingLabel={t('ring.pending')} />
         </View>
         {invited && home?.circle.invite_deadline ? (
           expired ? <Banner tone="warning" message={t('circle.expired')} /> : <View style={{ alignItems: 'center' }}><Badge label={t('circle.timeLeft', { time: formatCountdown(left) })} tone="gold" icon="countdown" /></View>

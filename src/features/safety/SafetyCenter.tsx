@@ -18,7 +18,7 @@ import { isValidPhone, toE164 } from '@/lib/phone';
 import { useMyBlocks, useMyReports, useSafetyActions, useTrustedContacts } from './api';
 import { emergencyNumbers } from './emergency';
 import { SosButton } from './SosButton';
-import { t } from '@/i18n';
+import i18n, { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 
 const TIPS = ['public', 'tell', 'money', 'leave', 'report'] as const;
@@ -104,7 +104,7 @@ export function SafetyCenter() {
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Avatar avatarKey={b.avatar_key} size={40} />
               <Text variant="bodyStrong" style={{ flex: 1 }}>{b.first_name}</Text>
-              <Button title={t('safety.unblock')} variant="secondary" size="sm" fullWidth={false} onPress={() => unblock.mutate(b.user_id)} testID={`unblock-${b.user_id}`} />
+              <Button leadingIcon="unlocked" title={t('safety.unblock')} variant="secondary" size="sm" fullWidth={false} onPress={() => unblock.mutate(b.user_id)} testID={`unblock-${b.user_id}`} />
             </View>
           </Card>
         ))}
@@ -114,7 +114,7 @@ export function SafetyCenter() {
       <StateView loading={reports.isLoading} error={reports.error} onRetry={() => void reports.refetch()}>
         {(reports.data ?? []).length === 0 ? <Text variant="caption" color="textMuted">{t('safety.noReports')}</Text> : null}
         {(reports.data ?? []).map((r) => (
-          <ListItem key={r.id} icon="report" title={t(`safety.reason.${r.reason}`)} subtitle={`${new Date(r.created_at).toLocaleDateString()} · ${t(`safety.status.${r.status}`)}`} />
+          <ListItem key={r.id} icon="report" title={t(`safety.reason.${r.reason}`)} subtitle={`${new Date(r.created_at).toLocaleDateString(i18n.language)} · ${t(`safety.status.${r.status}`)}`} />
         ))}
       </StateView>
     </AuthLayout>

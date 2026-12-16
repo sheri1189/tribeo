@@ -33,7 +33,7 @@ export function GraduationCard({ circleId }: { circleId: string }) {
             <Text variant="body" color="textSecondary">{t('memory.voteBody')}</Text>
             <Text variant="bodyStrong">{t('season.votes', { yes: g.yes, needed: g.needed })}</Text>
             <Button title={t('memory.voteYes')} leadingIcon="heart" disabled={g.my_vote === true} loading={votePermanent.isPending} onPress={() => vote(true)} testID="btn-permanent-yes" />
-            <Button title={t('memory.voteNo')} variant="ghost" disabled={g.my_vote === false} onPress={() => vote(false)} testID="btn-permanent-no" />
+            <Button leadingIcon="close" title={t('memory.voteNo')} variant="ghost" disabled={g.my_vote === false} onPress={() => vote(false)} testID="btn-permanent-no" />
           </>
         )}
       </View>

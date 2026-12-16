@@ -33,7 +33,7 @@ export default function PhoneScreen() {
       subtitle={t('auth.phoneSub')}
       icon="phone"
       testID="screen-phone"
-      footer={<Button title={t('auth.sendCode')} loading={busy} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="send" title={t('auth.sendCode')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
       <FormField control={form.control} name="phone" component={PhoneInput} label={t('forms.phone.label')} placeholder={t('forms.phone.placeholder')} helper={t('forms.phone.helper')} returnKeyType="done" onSubmitEditing={() => void submit()} />
     </AuthLayout>

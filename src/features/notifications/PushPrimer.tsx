@@ -52,8 +52,8 @@ export function PushPrimer() {
     <BottomSheet visible={open} onClose={close} title={t('push.title')}>
       <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
         <EmptyState icon="bell" title={t('push.heading')} message={t('push.body')} />
-        <Button title={t('push.allow')} onPress={async () => { await enablePush(); close(); }} testID="btn-push-allow" />
-        <Button title={t('common.later')} variant="ghost" onPress={close} testID="btn-push-later" />
+        <Button leadingIcon="bellRing" title={t('push.allow')} onPress={async () => { await enablePush(); close(); }} testID="btn-push-allow" />
+        <Button leadingIcon="time" title={t('common.later')} variant="ghost" onPress={close} testID="btn-push-later" />
       </View>
     </BottomSheet>
   );

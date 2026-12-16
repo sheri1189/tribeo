@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/lib/supabase';
+import { t } from '@/i18n';
 
 export const useCities = () =>
   useQuery({
@@ -21,4 +22,5 @@ export const useInterestsCatalog = () =>
       if (error) throw error;
       return data;
     },
+    select: (rows) => rows.map((r) => ({ ...r, label: t(`interests.${r.slug}`, { defaultValue: r.label }) })),
   });

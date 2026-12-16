@@ -1,12 +1,19 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { colors } from '@/theme/colors';
+import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
 
-export type SectionHeaderProps = { title: string; subtitle?: string; actionLabel?: string; onAction?: () => void };
+export type SectionHeaderProps = { title: string; subtitle?: string; icon?: IconName; actionLabel?: string; onAction?: () => void };
 
-export function SectionHeader({ title, subtitle, actionLabel, onAction }: SectionHeaderProps) {
+export function SectionHeader({ title, subtitle, icon, actionLabel, onAction }: SectionHeaderProps) {
   return (
     <View style={styles.row}>
+      {icon ? (
+        <View style={styles.badge}>
+          <Icon name={icon} size={18} color="primary" />
+        </View>
+      ) : null}
       <View style={styles.text}>
         <Text variant="h3" accessibilityRole="header">
           {title}
@@ -29,7 +36,8 @@ export function SectionHeader({ title, subtitle, actionLabel, onAction }: Sectio
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  badge: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primaryFaint },
   text: { flex: 1, gap: 2 },
   action: { minHeight: 44, justifyContent: 'center' },
 });

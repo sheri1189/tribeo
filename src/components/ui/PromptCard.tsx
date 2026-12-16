@@ -37,7 +37,7 @@ export function PromptCard({ text, day, hostName, isHost, theme, cta, onPress, t
           {isHost ? t('prompt.hostYou') : t('prompt.hostBy', { name: hostName })}
         </Text>
       ) : null}
-      {cta && onPress ? <Button title={cta} onPress={onPress} size="md" /> : null}
+      {cta && onPress ? <Button leadingIcon="edit" title={cta} onPress={onPress} size="md" /> : null}
     </View>
   );
 }

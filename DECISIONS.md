@@ -78,3 +78,9 @@ Ambiguities and deviations, recorded as they are decided (Section 0.1 #8). Forma
 ## 2026-12-16 — Real cause of the form focus jumping
 
 The frame around each input gained `elevation` on focus and lost it on a validation error. On Android (New Architecture) `elevation` decides whether a view owns its children, so each change re-parented the TextInput, which dropped focus to the next field: exactly when an email became valid, or a new password became too short. Fixed with `collapsable={false}` on `FieldFrame` and no elevation on its glow. Keep any view that wraps an input stable this way. The earlier return-key removal did not address this.
+
+## 2026-12-16 — Five app languages, clearer circle ring, icons (user requests)
+
+- App languages: English, Spanish, French, German, Arabic (RTL). Urdu removed, overriding the blueprint's en + ur. Changing language restarts the app so that direction and load-time strings match. Arabic uses the system font.
+- Questions, table activities, match explanations and legal documents stay in English for now: they are server content, not interface strings.
+- The translations are unreviewed; have native speakers check them before launch (safety wording first).

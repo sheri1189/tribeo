@@ -36,7 +36,7 @@ export default function AgeGate() {
       icon="birthday"
       testID="screen-age-gate"
       onBack={() => void signOut()}
-      footer={<Button title={t('auth.ageCta')} loading={busy} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="calendar" title={t('auth.ageCta')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
       <FormField control={form.control} name="dob" component={DatePickerField} label={t('forms.dob.label')} placeholder={t('forms.dob.placeholder')} helper={t('forms.dob.helper')} />
     </AuthLayout>

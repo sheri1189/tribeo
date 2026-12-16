@@ -56,7 +56,7 @@ export default function Reports() {
               <Text variant="caption" color="textMuted">{t('admin.reportedBy', { name: r.reporter_name ?? t('admin.system') })}</Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                 {ACTIONS.map((a) => (
-                  <Button key={a} title={t(`admin.action.${a}`)} size="sm" fullWidth={false} variant={a === 'ban' || a === 'suspend' ? 'danger' : 'secondary'} onPress={() => void run(r, a)} testID={`${a}-${r.id}`} />
+                  <Button leadingIcon="shield" key={a} title={t(`admin.action.${a}`)} size="sm" fullWidth={false} variant={a === 'ban' || a === 'suspend' ? 'danger' : 'secondary'} onPress={() => void run(r, a)} testID={`${a}-${r.id}`} />
                 ))}
               </View>
             </View>

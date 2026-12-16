@@ -36,7 +36,7 @@ export default function SignIn() {
       title={t('auth.logInTitle')}
       subtitle={t('auth.logInSub')}
       testID="screen-sign-in"
-      footer={<Button title={t('buttons.logIn')} loading={busy} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="key" title={t('buttons.logIn')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
       {formError ? <Banner tone="error" message={formError} testID="login-error" /> : null}
       <FormField control={form.control} name="email" label={t('forms.email.label')} placeholder={t('forms.email.placeholder')} icon="email" keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="username" autoCorrect={false} normalize={(v) => v.trim().toLowerCase()} {...chain.props('email')} />

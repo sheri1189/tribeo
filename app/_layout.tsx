@@ -3,7 +3,6 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useFonts, Sora_600SemiBold, Sora_700Bold } from '@expo-google-fonts/sora';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold } from '@expo-google-fonts/inter';
-import { NotoNastaliqUrdu_400Regular, NotoNastaliqUrdu_700Bold } from '@expo-google-fonts/noto-nastaliq-urdu';
 import { colors } from '@/theme/colors';
 import { AppProviders } from '@/components/AppProviders';
 import { AuthGate } from '@/features/auth/AuthGate';
@@ -26,7 +25,6 @@ export function ErrorBoundary({ error, retry }: { error: Error; retry: () => Pro
 export default function RootLayout() {
   const [loaded, error] = useFonts({
     Sora_600SemiBold, Sora_700Bold, Inter_400Regular, Inter_500Medium, Inter_600SemiBold,
-    NotoNastaliqUrdu_400Regular, NotoNastaliqUrdu_700Bold,
   });
   useEffect(() => {
     if (loaded || error) void SplashScreen.hideAsync();

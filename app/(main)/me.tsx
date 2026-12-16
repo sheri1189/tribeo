@@ -23,7 +23,8 @@ import { signOut } from '@/features/auth/api';
 import { supabase } from '@/lib/supabase';
 import { uploadImage } from '@/lib/storage';
 import { devToolsEnabled } from '@/lib/env';
-import { t, useLanguage } from '@/i18n';
+import { t } from '@/i18n';
+import { LanguageRow } from '@/components/LanguagePicker';
 import type { PickedImage } from '@/lib/media';
 import { colors } from '@/theme/colors';
 import { spacing } from '@/theme/spacing';
@@ -32,8 +33,6 @@ export default function Me() {
   const router = useRouter();
   const qc = useQueryClient();
   const { profile, session, refresh } = useAuth();
-  const language = useLanguage((s) => s.language);
-  const setLanguage = useLanguage((s) => s.setLanguage);
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [photo, setPhoto] = useState<PickedImage | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -46,11 +45,6 @@ export default function Me() {
       toast.success(t('profile.saved'));
       await refresh();
     }
-  };
-
-  const changeLanguage = async (l: 'en' | 'ur') => {
-    await setLanguage(l);
-    await update({ language: l });
   };
 
   const uploadPhoto = async (img: PickedImage | null) => {
@@ -95,25 +89,27 @@ export default function Me() {
         </View>
       </Card>
 
-      <SectionHeader title={t('profile.reveal')} />
+      <SectionHeader icon="eye" title={t('profile.reveal')} />
       <Card>
         <TimelineItem title={t('profile.revealNow')} subtitle={t('profile.nowSees')} icon="name" state="done" />
         <TimelineItem title={t('profile.revealDay10')} subtitle={t('profile.day10Sees')} icon="camera" state="locked" />
         <TimelineItem title={t('profile.revealDay30')} subtitle={t('profile.day30Sees')} icon="video" state="locked" last />
       </Card>
 
-      <SectionHeader title={t('profile.photo')} subtitle={t('profile.photoHint')} />
+      <SectionHeader icon="camera" title={t('profile.photo')} subtitle={t('profile.photoHint')} />
       <PhotoPicker value={photo} onChange={uploadPhoto} uploading={uploading} />
 
-      <SectionHeader title={t('profile.language')} />
-      <SegmentedControl segments={[{ value: 'en', label: t('profile.english') }, { value: 'ur', label: t('profile.urdu') }]} value={language === 'ur' ? 'ur' : 'en'} onChange={(v) => void changeLanguage(v)} testID="seg-language" />
+      <SectionHeader icon="globe" title={t('profile.language')} />
+      <Card>
+        <LanguageRow onPick={(l) => update({ language: l })} />
+      </Card>
 
-      <SectionHeader title={t('theme.title')} subtitle={t('theme.hint')} />
-      <SegmentedControl segments={[{ value: 'dark', label: t('theme.dark') }, { value: 'light', label: t('theme.light') }, { value: 'system', label: t('theme.system') }]} value={themeChoice()} onChange={(v) => void setThemeChoice(v)} testID="seg-theme" />
+      <SectionHeader icon="palette" title={t('theme.title')} subtitle={t('theme.hint')} />
+      <SegmentedControl segments={[{ value: 'dark', icon: 'moon', label: t('theme.dark') }, { value: 'light', icon: 'sun', label: t('theme.light') }, { value: 'system', icon: 'device', label: t('theme.system') }]} value={themeChoice()} onChange={(v) => void setThemeChoice(v)} testID="seg-theme" />
 
       <MyStats />
 
-      <SectionHeader title={t('profile.account')} />
+      <SectionHeader icon="settings" title={t('profile.account')} />
       <Card>
         <ListItem icon="bellRing" accent="gold" title={t('push.inbox')} chevron onPress={() => router.push('/notifications')} testID="li-inbox" />
         <ListItem icon="bell" accent="gold" title={t('profile.notifications')} chevron onPress={() => router.push('/settings/notifications')} testID="li-notifications" />

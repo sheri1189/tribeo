@@ -72,7 +72,7 @@ export default function AdminMatching() {
 
   return (
     <AuthLayout title={t('admin.matching')} subtitle={t('admin.matchingSub')} onBack={() => router.back()} testID="screen-admin-matching"
-      footer={result && result.groups.length ? <Button title={t('admin.createCircles', { n: result.groups.length })} onPress={apply} loading={busy} testID="btn-apply" /> : <Button title={t('admin.run')} onPress={run} loading={busy} disabled={!city} testID="btn-run" />}>
+      footer={result && result.groups.length ? <Button leadingIcon="check" title={t('admin.createCircles', { n: result.groups.length })} onPress={apply} loading={busy} testID="btn-apply" /> : <Button leadingIcon="zap" title={t('admin.run')} onPress={run} loading={busy} disabled={!city} testID="btn-run" />}>
       <SelectField value={city} onChangeValue={setCity} options={options} label={t('forms.city.label')} placeholder={t('forms.city.placeholder')} sheetTitle={t('forms.city.label')} testID="select-city" />
       {pool ? <Banner tone="info" message={t('admin.poolSize', { n: pool.length })} /> : null}
       {result ? (
@@ -100,7 +100,7 @@ export default function AdminMatching() {
             <Card key={c.id}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <View><Text variant="bodyStrong">{c.name}</Text><Text variant="caption" color="textMuted">{t('admin.members', { n: c.active })}</Text></View>
-                <Button title={t('admin.fill')} size="sm" fullWidth={false} variant="secondary" onPress={() => void backfill(c)} testID={`btn-fill-${c.id}`} />
+                <Button leadingIcon="userAdd" title={t('admin.fill')} size="sm" fullWidth={false} variant="secondary" onPress={() => void backfill(c)} testID={`btn-fill-${c.id}`} />
               </View>
             </Card>
           ))}

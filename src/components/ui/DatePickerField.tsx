@@ -101,7 +101,7 @@ export function DatePickerField({
             onChange={(_e, d) => d && setDraft(d)}
           />
         </View>
-        <Button
+        <Button leadingIcon="check"
           title={t('common.done')}
           onPress={() => {
             onChangeValue(toIsoDate(draft));

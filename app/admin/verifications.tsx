@@ -46,8 +46,8 @@ export default function Verifications() {
               <Selfie path={v.selfie_path} />
               <View style={{ flex: 1, gap: spacing.sm }}>
                 <Text variant="bodyStrong">{v.first_name}</Text>
-                <Button title={t('admin.approve')} size="sm" onPress={() => review.mutate({ id: v.id, approve: true })} />
-                <Button title={t('admin.reject')} size="sm" variant="danger" onPress={() => review.mutate({ id: v.id, approve: false })} />
+                <Button leadingIcon="userCheck" title={t('admin.approve')} size="sm" onPress={() => review.mutate({ id: v.id, approve: true })} />
+                <Button leadingIcon="userX" title={t('admin.reject')} size="sm" variant="danger" onPress={() => review.mutate({ id: v.id, approve: false })} />
               </View>
             </View>
           </Card>

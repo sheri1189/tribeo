@@ -1,4 +1,5 @@
-import React from 'react';
+import { LanguageSheet } from '@/components/LanguagePicker';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -23,10 +24,12 @@ const FEATURES = [
 
 export default function Welcome() {
   const router = useRouter();
+  const [langOpen, setLangOpen] = useState(false);
   return (
     <ScreenContainer testID="screen-welcome">
       <LinearGradient colors={gradients.hero} style={styles.gradient} pointerEvents="none" />
       <View style={styles.themeToggle}>
+        <IconButton icon="globe" label={t('common.language')} onPress={() => setLangOpen(true)} testID="btn-language" />
         <IconButton icon={isDark ? 'sun' : 'moon'} label={t(isDark ? 'theme.light' : 'theme.dark')} onPress={() => void setThemeChoice(isDark ? 'light' : 'dark')} testID="btn-theme" />
       </View>
       <View style={styles.hero}>
@@ -53,18 +56,19 @@ export default function Welcome() {
         <Button title={t('auth.continueEmail')} variant="secondary" leadingIcon="email" onPress={() => router.push('/(auth)/sign-up')} testID="btn-email" />
         <Divider label={t('common.or')} />
         <SocialButtons />
-        <Button title={t('auth.haveAccount')} variant="ghost" onPress={() => router.push('/(auth)/sign-in')} testID="btn-login" />
+        <Button title={t('auth.haveAccount')} variant="ghost" leadingIcon="key" onPress={() => router.push('/(auth)/sign-in')} testID="btn-login" />
       </View>
       <Text variant="caption" color="textMuted" align="center" style={styles.legal}>
         {t('auth.legal')}
       </Text>
+      <LanguageSheet visible={langOpen} onClose={() => setLangOpen(false)} />
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
   gradient: { position: 'absolute', top: 0, left: 0, right: 0, height: 420 },
-  themeToggle: { alignItems: 'flex-start' },
+  themeToggle: { flexDirection: 'row', justifyContent: 'space-between' },
   hero: { alignItems: 'center', marginBottom: spacing.xl },
   sub: { marginTop: spacing.md, marginBottom: spacing.xl },
   features: { flexDirection: 'row', gap: spacing.md, marginBottom: spacing.xxl },

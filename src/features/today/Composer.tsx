@@ -57,7 +57,7 @@ export function Composer({ promptId, day, kinds, submitting, error, onSubmit, la
       {kind === 'text' ? (
         <>
           <TextArea label={t('forms.answer.label')} placeholder={t('forms.answer.placeholder')} value={text} onChangeValue={setText} maxLength={1000} minLines={5} testID="answer-text" />
-          <Button title={t('today.submit')} onPress={send} loading={submitting} disabled={trimmed.length < 1} testID="btn-submit-answer" />
+          <Button leadingIcon="send" title={t('today.submit')} onPress={send} loading={submitting} disabled={trimmed.length < 1} testID="btn-submit-answer" />
         </>
       ) : null}
       {kind === 'voice' ? <VoiceRecorder submitting={submitting} onSubmit={(r) => onSubmit({ kind: 'voice', uri: r.uri, durationSec: r.durationSec })} /> : null}
@@ -65,7 +65,7 @@ export function Composer({ promptId, day, kinds, submitting, error, onSubmit, la
         <>
           <PhotoPicker value={photo} onChange={setPhoto} uploading={submitting} />
           <TextArea label={`${t('today.caption')} (${t('common.optional')})`} placeholder={t('today.captionPlaceholder')} value={caption} onChangeValue={setCaption} maxLength={300} minLines={2} testID="answer-caption" />
-          <Button title={t('today.submit')} onPress={send} loading={submitting} disabled={!photo} testID="btn-submit-photo" />
+          <Button leadingIcon="send" title={t('today.submit')} onPress={send} loading={submitting} disabled={!photo} testID="btn-submit-photo" />
         </>
       ) : null}
     </View>

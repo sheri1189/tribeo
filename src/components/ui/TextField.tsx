@@ -101,7 +101,7 @@ export const TextField = forwardRef<TextInputRef, TextFieldProps>(function TextF
               }
               onBlur?.();
             }}
-            style={[styles.input, { fontFamily: lang === 'ur' ? fontFamily.urdu : fontFamily.body }, multiline && styles.multiline]}
+            style={[styles.input, { fontFamily: lang === 'ar' ? undefined : fontFamily.body }, multiline && styles.multiline]}
             {...rest}
           />
         </FieldFrame>

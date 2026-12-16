@@ -27,7 +27,7 @@ export default function ForgotPassword() {
 
   if (sentTo) {
     return (
-      <AuthLayout title="" back={false} testID="screen-forgot-sent" footer={<Button title={t('auth.backToLogin')} onPress={() => router.replace('/(auth)/sign-in')} testID="btn-back-login" />}>
+      <AuthLayout title="" back={false} testID="screen-forgot-sent" footer={<Button leadingIcon="chevronLeft" title={t('auth.backToLogin')} onPress={() => router.replace('/(auth)/sign-in')} testID="btn-back-login" />}>
         <View style={{ marginTop: 40 }}>
           <EmptyState icon="email" title={t('auth.checkInbox')} message={t('auth.checkInboxSub', { email: sentTo })} />
         </View>
@@ -40,7 +40,7 @@ export default function ForgotPassword() {
       subtitle={t('auth.forgotSub')}
       icon="password"
       testID="screen-forgot"
-      footer={<Button title={t('auth.sendLink')} loading={busy} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="email" title={t('auth.sendLink')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
       <FormField control={form.control} name="email" label={t('forms.email.label')} placeholder={t('forms.email.placeholder')} icon="email" keyboardType="email-address" autoCapitalize="none" autoComplete="email" autoCorrect={false} normalize={(v) => v.trim().toLowerCase()} returnKeyType="done" onSubmitEditing={() => void submit()} />
     </AuthLayout>

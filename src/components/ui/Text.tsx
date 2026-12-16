@@ -14,9 +14,10 @@ export type TextProps = RNTextProps & {
 export function Text({ variant = 'body', color = 'textPrimary', align, tabular, style, ...rest }: TextProps) {
   const lang = useLanguage((s) => s.language);
   const spec = typeScale[variant];
-  const urdu = lang === 'ur';
+  const arabic = lang === 'ar';
   const heavy = spec.font === 'headingBold' || spec.font === 'heading' || spec.font === 'bodySemi';
-  const family = urdu ? (heavy ? fontFamily.urduBold : fontFamily.urdu) : fontFamily[spec.font];
+  // The Latin fonts have no Arabic glyphs, so Arabic uses the system font with a weight.
+  const family = arabic ? undefined : fontFamily[spec.font];
   return (
     <RNText
       maxFontSizeMultiplier={MAX_FONT_SCALE}
@@ -24,8 +25,9 @@ export function Text({ variant = 'body', color = 'textPrimary', align, tabular, 
       style={[
         {
           fontFamily: family,
+          fontWeight: arabic && heavy ? '700' : undefined,
           fontSize: spec.size,
-          lineHeight: urdu ? Math.round(spec.line * 1.55) : spec.line,
+          lineHeight: arabic ? Math.round(spec.line * 1.2) : spec.line,
           color: colors[color],
         },
         align ? { textAlign: align } : null,

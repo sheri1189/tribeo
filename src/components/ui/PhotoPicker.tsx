@@ -80,7 +80,7 @@ export function PhotoPicker({ value, onChange, front, uploading, error, onRetry,
           <Text variant="caption" color="danger" style={styles.errText}>
             {error}
           </Text>
-          {onRetry ? <Button title={t('common.retry')} onPress={onRetry} size="sm" variant="ghost" fullWidth={false} /> : null}
+          {onRetry ? <Button leadingIcon="retry" title={t('common.retry')} onPress={onRetry} size="sm" variant="ghost" fullWidth={false} /> : null}
         </View>
       ) : null}
       {denied ? (
@@ -89,7 +89,7 @@ export function PhotoPicker({ value, onChange, front, uploading, error, onRetry,
           <Text variant="caption" color="warning" style={styles.errText}>
             {t('photo.denied')}
           </Text>
-          <Button title={t('voice.openSettings')} size="sm" variant="ghost" fullWidth={false} onPress={() => void openAppSettings()} />
+          <Button leadingIcon="settings" title={t('voice.openSettings')} size="sm" variant="ghost" fullWidth={false} onPress={() => void openAppSettings()} />
         </View>
       ) : null}
       <BottomSheet visible={open} onClose={() => setOpen(false)} title={t('photo.add')}>

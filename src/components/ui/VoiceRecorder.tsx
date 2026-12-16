@@ -96,7 +96,7 @@ export function VoiceRecorder({ maxSec = VOICE_MAX_SEC, onSubmit, submitting, te
           {t('voice.deniedBody')}
         </Text>
         <Button title={t('voice.openSettings')} variant="secondary" size="md" leadingIcon="settings" onPress={() => void openAppSettings()} />
-        <Button title={t('common.retry')} variant="ghost" size="md" onPress={() => setPhase('idle')} />
+        <Button leadingIcon="retry" title={t('common.retry')} variant="ghost" size="md" onPress={() => setPhase('idle')} />
       </View>
     );
   }

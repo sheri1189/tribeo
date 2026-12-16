@@ -37,7 +37,7 @@ export function VideoRoom({ circleId, mode }: { circleId: string; mode: CallMode
     return (
       <ScreenContainer testID="screen-room-locked">
         <EmptyState icon="locked" title={t('video.lockedTitle')} message={t(mode === 'video' ? 'video.lockedVideo' : 'video.lockedAudio')} />
-        <Button title={t('common.back')} variant="secondary" onPress={() => router.back()} />
+        <Button leadingIcon="chevronLeft" title={t('common.back')} variant="secondary" onPress={() => router.back()} />
       </ScreenContainer>
     );
   }

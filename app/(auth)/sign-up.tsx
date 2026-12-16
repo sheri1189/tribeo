@@ -47,7 +47,7 @@ export default function SignUp() {
       title={t('auth.signUpTitle')}
       subtitle={t('auth.signUpSub')}
       testID="screen-sign-up"
-      footer={<Button title={t('buttons.createAccount')} loading={busy} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="userAdd" title={t('buttons.createAccount')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
       <FormField control={form.control} name="firstName" label={t('forms.firstName.label')} placeholder={t('forms.firstName.placeholder')} helper={t('forms.firstName.helper')} icon="name" autoCapitalize="words" autoComplete="given-name" textContentType="givenName" {...chain.props('firstName')} />
       <FormField control={form.control} name="email" label={t('forms.email.label')} placeholder={t('forms.email.placeholder')} icon="email" keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" autoCorrect={false} normalize={(v) => v.trim().toLowerCase()} {...chain.props('email')} />

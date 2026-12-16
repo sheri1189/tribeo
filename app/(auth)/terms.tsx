@@ -43,7 +43,7 @@ export default function Terms() {
       icon="shield"
       testID="screen-terms"
       onBack={() => void signOut()}
-      footer={<Button title={t('auth.termsCta')} loading={busy} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="check" title={t('auth.termsCta')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
       <Card>
         <Text variant="body" color="textSecondary">

@@ -13,7 +13,10 @@ export const PHOTO_MAX_PX = 1600;
 export const REVEAL_DAYS = { audioCalls: 25, voice: 4, photo: 10, video: 30, videoAnswers: 20 } as const;
 export const LANGUAGES = [
   { code: 'en', label: 'English', native: 'English' },
-  { code: 'ur', label: 'Urdu', native: 'اردو' },
+  { code: 'es', label: 'Spanish', native: 'Español' },
+  { code: 'fr', label: 'French', native: 'Français' },
+  { code: 'de', label: 'German', native: 'Deutsch' },
+  { code: 'ar', label: 'Arabic', native: 'العربية' },
 ] as const;
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];
 export const TERMS_VERSION = '2026-01';

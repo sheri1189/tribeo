@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { ScreenContainer } from '@/components/ui/ScreenContainer';
 import { Text } from '@/components/ui/Text';
 import { Card } from '@/components/ui/Card';
-import { CircleRing } from '@/components/ui/CircleRing';
+import { CircleRing, CircleLegend } from '@/components/ui/CircleRing';
 import { ProgressArc } from '@/components/ui/ProgressArc';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Badge } from '@/components/ui/Badge';
@@ -59,7 +59,10 @@ export function CircleHome({ circleId }: { circleId: string }) {
             <Text variant="h2">{answered}/{members.length}</Text>
             <Text variant="caption" color="textMuted">{t('circle.answeredToday')}</Text>
           </CircleRing>
+          <CircleLegend />
         </View>
+
+        <Text variant="bodySmall" color="textMuted" align="center">{t('ring.about')}</Text>
 
         <Card glow>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg }}>

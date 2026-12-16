@@ -43,7 +43,7 @@ export function OnboardingLayout({ step, title, subtitle, children, onNext, next
           {t('onb.step', { n: step + 1, total })}
         </Text>
       }
-      footer={<Button title={nextLabel ?? t('common.continue')} onPress={onNext} loading={loading} testID="btn-next" />}
+      footer={<Button leadingIcon="chevronRight" title={nextLabel ?? t('common.continue')} onPress={onNext} loading={loading} testID="btn-next" />}
     >
       <View style={{ marginTop: -spacing.md, marginBottom: spacing.sm }}>
         <ProgressBar progress={(step + 1) / total} label={t('onb.step', { n: step + 1, total })} />

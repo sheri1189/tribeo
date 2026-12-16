@@ -58,7 +58,7 @@ export function Paywall() {
             </Card>
           );
         })}
-        <Button title={t('pay.restore')} variant="ghost" onPress={restore} testID="btn-restore" />
+        <Button leadingIcon="retry" title={t('pay.restore')} variant="ghost" onPress={restore} testID="btn-restore" />
         <Text variant="caption" color="textMuted" align="center">{t('pay.terms')}</Text>
       </StateView>
     </AuthLayout>

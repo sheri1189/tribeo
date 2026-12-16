@@ -57,7 +57,7 @@ export function HostCard({ circleId }: { circleId: string }) {
           </View>
           <Text variant="body">{d.text}</Text>
           <Text variant="caption" color="textMuted">{d.source === 'host' ? t('today.host.yours') : t('today.host.suggested')}</Text>
-          <Button title={t('today.host.change')} variant="secondary" size="md" onPress={() => setOpen(true)} testID="btn-host-change" />
+          <Button leadingIcon="edit" title={t('today.host.change')} variant="secondary" size="md" onPress={() => setOpen(true)} testID="btn-host-change" />
         </View>
       </Card>
       <BottomSheet visible={open} onClose={() => setOpen(false)} title={t('today.host.change')}>
@@ -66,7 +66,7 @@ export function HostCard({ circleId }: { circleId: string }) {
             <ListItem key={o.text} title={o.text} subtitle={o.theme} icon="repeat" onPress={() => set.mutate(o.text)} disabled={set.isPending} />
           ))}
           <TextArea label={t('today.host.writeOwn')} placeholder={t('today.host.placeholder')} value={custom} onChangeValue={setCustom} maxLength={200} minLines={3} testID="host-custom" />
-          <Button title={t('today.host.use')} onPress={() => set.mutate(custom.trim())} loading={set.isPending} disabled={custom.trim().length < 8} testID="btn-host-use" />
+          <Button leadingIcon="check" title={t('today.host.use')} onPress={() => set.mutate(custom.trim())} loading={set.isPending} disabled={custom.trim().length < 8} testID="btn-host-use" />
         </View>
       </BottomSheet>
     </>

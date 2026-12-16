@@ -6,8 +6,6 @@ export const fontFamily = {
   body: 'Inter_400Regular',
   bodyMedium: 'Inter_500Medium',
   bodySemi: 'Inter_600SemiBold',
-  urdu: 'NotoNastaliqUrdu_400Regular',
-  urduBold: 'NotoNastaliqUrdu_700Bold',
 } as const;
 
 export const MAX_FONT_SCALE = 1.3;

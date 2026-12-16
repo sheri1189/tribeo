@@ -52,7 +52,7 @@ export default function Security() {
   };
 
   return (
-    <AuthLayout title={t('profile.security')} onBack={() => router.back()} testID="screen-security" footer={<Button title={t('auth.changePassword')} loading={busy} onPress={submit} testID="btn-submit" />}>
+    <AuthLayout title={t('profile.security')} onBack={() => router.back()} testID="screen-security" footer={<Button leadingIcon="key" title={t('auth.changePassword')} loading={busy} onPress={submit} testID="btn-submit" />}>
       <SectionHeader title={t('auth.changePassword')} />
       <FormField control={form.control} name="currentPassword" component={PasswordInput} mode="login" label={t('forms.currentPassword.label')} placeholder={t('forms.currentPassword.placeholder')} autoComplete="current-password" {...chain.props('currentPassword')} />
       <FormField control={form.control} name="password" component={PasswordInput} mode="new" label={t('forms.newPassword.label')} autoComplete="new-password" {...chain.props('password')} />

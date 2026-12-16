@@ -41,7 +41,7 @@ export function MembershipCard({ circleId, paused }: { circleId: string; paused:
         <View style={{ gap: spacing.md, paddingBottom: spacing.xl }}>
           <Text variant="body" color="textSecondary">{t('circle_membership.pauseBody')}</Text>
           {PAUSE_DAYS.map((n) => (
-            <Button key={n} title={t('circle_membership.days', { n })} variant="secondary" onPress={() => { setOpen(false); pause.mutate({ circleId, days: n }, { onError: fail }); }} testID={`pause-${n}`} />
+            <Button leadingIcon="pause" key={n} title={t('circle_membership.days', { n })} variant="secondary" onPress={() => { setOpen(false); pause.mutate({ circleId, days: n }, { onError: fail }); }} testID={`pause-${n}`} />
           ))}
         </View>
       </BottomSheet>

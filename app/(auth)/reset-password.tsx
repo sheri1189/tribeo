@@ -69,9 +69,9 @@ export default function ResetPassword() {
       testID="screen-reset"
       footer={
         state === 'expired' ? (
-          <Button title={t('auth.sendLink')} onPress={() => router.replace('/(auth)/forgot-password')} testID="btn-request-new" />
+          <Button leadingIcon="retry" title={t('auth.sendLink')} onPress={() => router.replace('/(auth)/forgot-password')} testID="btn-request-new" />
         ) : (
-          <Button title={t('auth.resetCta')} loading={busy} disabled={state !== 'ready'} onPress={submit} testID="btn-submit" />
+          <Button leadingIcon="key" title={t('auth.resetCta')} loading={busy} disabled={state !== 'ready'} onPress={submit} testID="btn-submit" />
         )
       }
     >

@@ -21,7 +21,7 @@ import { directionsUrl } from '@/lib/maps';
 import { haptics } from '@/lib/haptics';
 import { checkInErrorKey, parseCheckInCode, useMeetup, useSeasonActions, type Meetup } from './api';
 import { DeckView } from './DeckView';
-import { t } from '@/i18n';
+import i18n, { t } from '@/i18n';
 import { radius, spacing } from '@/theme/spacing';
 
 const RATINGS = ['1', '2', '3', '4', '5'] as const;
@@ -64,7 +64,7 @@ function CheckIn({ meetup }: { meetup: Meetup }) {
         {error ? <Banner tone="error" message={error} /> : null}
         <Button title={t('season.scan')} leadingIcon="qr" onPress={() => void scan()} testID="btn-scan" />
         <TextField label={t('season.code')} placeholder={t('season.codePlaceholder')} icon="key" value={code} onChangeValue={setCode} autoCapitalize="characters" autoCorrect={false} testID="checkin-code" />
-        <Button title={t('season.checkIn')} variant="secondary" onPress={() => void submit(code)} loading={checkIn.isPending} disabled={!code.trim()} testID="btn-check-in" />
+        <Button leadingIcon="map" title={t('season.checkIn')} variant="secondary" onPress={() => void submit(code)} loading={checkIn.isPending} disabled={!code.trim()} testID="btn-check-in" />
       </View>
       <BottomSheet visible={scanning} onClose={() => setScanning(false)} title={t('season.scan')}>
         <View style={styles.scanner}>
@@ -92,7 +92,7 @@ function Reflection({ id }: { id: string }) {
         <Text variant="label" color="textSecondary">{t('season.safety')}</Text>
         <SegmentedControl segments={segments} value={safety} onChange={setSafety} testID="seg-safety" />
         <TextArea label={t('season.note')} placeholder={t('season.notePlaceholder')} value={note} onChangeValue={setNote} maxLength={500} minLines={2} />
-        <Button title={t('season.sendReflection')} loading={reflect.isPending} testID="btn-reflect"
+        <Button leadingIcon="send" title={t('season.sendReflection')} loading={reflect.isPending} testID="btn-reflect"
           onPress={() => reflect.mutate({ id, mood: Number(mood), safety: Number(safety), note: note.trim() }, { onSuccess: () => toast.success(t('season.thanks')), onError: () => toast.error(t('common.genericError')) })} />
       </View>
     </Card>
@@ -115,7 +115,7 @@ export function MeetupScreen({ id }: { id: string }) {
             <SectionHeader title={t('season.pickSlot')} subtitle={t('season.pickSlotSub')} />
             <Card>
               {m.options.map((o) => (
-                <ListItem key={o.id} icon={m.my_vote === o.id ? 'success' : 'calendar'} title={new Date(o.at).toLocaleString()}
+                <ListItem key={o.id} icon={m.my_vote === o.id ? 'success' : 'calendar'} title={new Date(o.at).toLocaleString(i18n.language)}
                   subtitle={[o.cafe_name, t('season.voteCount', { n: o.votes })].filter(Boolean).join(' · ')}
                   onPress={() => voteSlot.mutate({ id, option: o.id }, { onError: fail })} testID={`option-${o.id}`} />
               ))}
@@ -127,7 +127,7 @@ export function MeetupScreen({ id }: { id: string }) {
           <>
             <Card>
               <ListItem icon="cafe" title={m.cafe.name} subtitle={[m.cafe.address, m.cafe.offer].filter(Boolean).join(' · ')} />
-              <ListItem icon="calendar" title={new Date(m.scheduled_at!).toLocaleString()} subtitle={t('season.going', { n: m.going })} />
+              <ListItem icon="calendar" title={new Date(m.scheduled_at!).toLocaleString(i18n.language)} subtitle={t('season.going', { n: m.going })} />
               <ListItem icon="directions" title={t('season.directions')} chevron onPress={() => void Linking.openURL(directionsUrl(m.cafe!))} />
             </Card>
             {m.status === 'confirmed' ? (

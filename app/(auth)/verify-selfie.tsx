@@ -57,7 +57,7 @@ export default function VerifySelfie() {
         title=""
         back={false}
         testID="screen-under-review"
-        footer={<Button title={t('auth.checkAgain')} variant="secondary" onPress={async () => { await refresh(); toast.info(t('auth.underReviewSub')); }} testID="btn-check" />}
+        footer={<Button leadingIcon="retry" title={t('auth.checkAgain')} variant="secondary" onPress={async () => { await refresh(); toast.info(t('auth.underReviewSub')); }} testID="btn-check" />}
         right={<Text variant="bodySmall" color="textMuted" onPress={() => void signOut()}>{t('buttons.logOut')}</Text>}
       >
         <EmptyState icon="safety" title={t('auth.underReviewTitle')} message={t('auth.underReviewSub')} />
@@ -72,7 +72,7 @@ export default function VerifySelfie() {
       icon="verified"
       testID="screen-verify-selfie"
       onBack={() => void signOut()}
-      footer={<Button title={t('auth.submitSelfie')} loading={busy} disabled={!img} onPress={submit} testID="btn-submit" />}
+      footer={<Button leadingIcon="userCheck" title={t('auth.submitSelfie')} loading={busy} disabled={!img} onPress={submit} testID="btn-submit" />}
     >
       {error ? <Banner tone="error" message={error} /> : null}
       <PhotoPicker value={img} onChange={setImg} front uploading={busy} error={error} onRetry={submit} />

@@ -77,6 +77,7 @@ export function DialogView({ visible, title, message, confirmLabel, cancelLabel,
           ) : null}
           <View style={styles.actions}>
             <Button
+              leadingIcon={destructive ? 'warning' : 'check'}
               title={confirmLabel ?? t('common.confirm')}
               variant={destructive ? 'danger' : 'primary'}
               disabled={!canConfirm}

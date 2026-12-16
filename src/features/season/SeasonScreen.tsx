@@ -16,7 +16,7 @@ import { useMyCircles } from '@/features/pool/usePool';
 import { useSeason, useSeasonActions } from './api';
 import { GraduationCard } from '@/features/memory/GraduationCard';
 import { useEntitlements } from '@/features/payments/api';
-import { t } from '@/i18n';
+import i18n, { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 
 export function SeasonScreen() {
@@ -47,7 +47,7 @@ export function SeasonScreen() {
                   <Text variant="body" color="textSecondary">{t('season.voteBody')}</Text>
                   <ChartCard title={t('season.votes', { yes: s.yes, needed: s.needed })} subtitle={t('insights.voteHint')} value={s.yes} total={s.needed} color="gold" />
                   <Button title={t(s.my_vote === true ? 'season.votedYes' : 'season.voteYes')} leadingIcon="thumbsUp" onPress={() => vote(true)} disabled={s.my_vote === true} loading={voteSeason.isPending} testID="btn-vote-yes" />
-                  <Button title={t(s.my_vote === false ? 'season.votedNo' : 'season.voteNo')} variant="ghost" onPress={() => vote(false)} disabled={s.my_vote === false} testID="btn-vote-no" />
+                  <Button leadingIcon="close" title={t(s.my_vote === false ? 'season.votedNo' : 'season.voteNo')} variant="ghost" onPress={() => vote(false)} disabled={s.my_vote === false} testID="btn-vote-no" />
                 </View>
               </Card>
             ) : (
@@ -76,7 +76,7 @@ export function SeasonScreen() {
                 <Pressable key={w.id} accessibilityRole="button" onPress={() => router.push(locked ? '/paywall' : { pathname: '/meetup/[id]', params: { id: w.id } })} testID={`week-${w.week}`}>
                   <TimelineItem
                     title={t('season.week', { n: w.week, theme: w.theme })}
-                    subtitle={w.status === 'voting' ? t('season.needsVote') : `${w.cafe_name ?? ''} · ${w.scheduled_at ? new Date(w.scheduled_at).toLocaleString() : ''}`}
+                    subtitle={w.status === 'voting' ? t('season.needsVote') : `${w.cafe_name ?? ''} · ${w.scheduled_at ? new Date(w.scheduled_at).toLocaleString(i18n.language) : ''}`}
                     icon="cafe"
                     state={w.status === 'completed' ? 'done' : w.id === next?.id ? 'current' : 'locked'}
                     last={i === s.weeks.length - 1}

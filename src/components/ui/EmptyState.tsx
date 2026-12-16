@@ -32,7 +32,7 @@ export function EmptyState({ icon, title, message, actionLabel, onAction, tone =
           {message}
         </Text>
       ) : null}
-      {actionLabel && onAction ? <Button title={actionLabel} onPress={onAction} variant="secondary" size="md" fullWidth={false} /> : null}
+      {actionLabel && onAction ? <Button leadingIcon="chevronRight" title={actionLabel} onPress={onAction} variant="secondary" size="md" fullWidth={false} /> : null}
     </View>
   );
 }

@@ -24,6 +24,11 @@ export function themeMode(): 'dark' | 'light' {
 /** Saves the choice and restarts the JavaScript app so every style picks up the new palette. */
 export async function setThemeChoice(choice: ThemeChoice): Promise<void> {
   SecureStore.setItem(KEY, choice);
+  await reloadApp();
+}
+
+/** Restarts the JavaScript app (theme and language changes apply at start). */
+export async function reloadApp(): Promise<void> {
   if (Platform.OS === 'web') globalThis.location?.reload();
   else if (__DEV__) DevSettings.reload();
   else await Updates.reloadAsync();

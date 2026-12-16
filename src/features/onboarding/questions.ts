@@ -32,8 +32,8 @@ export function computeTraits(answers: PersonalityAnswers): Record<Trait, number
 
 export const GOALS = ['friends', 'accountability', 'hobby', 'city', 'network'] as const;
 export const LANGUAGES = [
-  { value: 'en', label: 'English' }, { value: 'ur', label: 'اردو' }, { value: 'pa', label: 'ਪੰਜਾਬੀ / پنجابی' }, { value: 'sd', label: 'سنڌي' },
-  { value: 'ps', label: 'پښتو' }, { value: 'hi', label: 'हिन्दी' }, { value: 'ar', label: 'العربية' },
+  { value: 'en', label: 'English' }, { value: 'es', label: 'Español' }, { value: 'fr', label: 'Français' }, { value: 'de', label: 'Deutsch' },
+  { value: 'ar', label: 'العربية' }, { value: 'pt', label: 'Português' }, { value: 'zh', label: '中文' }, { value: 'hi', label: 'हिन्दी' },
 ];
 export const DAYPARTS = ['morning', 'afternoon', 'evening'] as const;
 export const NOTIFY_TIMES = ['09:00', '12:00', '17:00', '19:00', '21:00'];

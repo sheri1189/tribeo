@@ -68,11 +68,11 @@ export function MemoryScreen() {
               <Card key={i.id}>
                 {i.kind === 'photo' ? <Photo item={i} /> : <Text variant="body">{i.body}</Text>}
                 <Text variant="caption" color="textMuted">{i.name}</Text>
-                {i.mine ? <Button title={t('common.delete')} variant="ghost" size="sm" fullWidth={false} onPress={() => actions.remove.mutate(i, { onError: fail })} testID={`remove-${i.id}`} /> : null}
+                {i.mine ? <Button leadingIcon="trash" title={t('common.delete')} variant="ghost" size="sm" fullWidth={false} onPress={() => actions.remove.mutate(i, { onError: fail })} testID={`remove-${i.id}`} /> : null}
               </Card>
             ))}
             <TextField label={t('memory.addJoke')} placeholder={t('memory.jokePlaceholder')} icon="smile" value={joke} onChangeValue={setJoke} maxLength={200} testID="joke-input" />
-            <Button title={t('memory.save')} variant="secondary" disabled={!joke.trim()} loading={actions.addJoke.isPending}
+            <Button leadingIcon="plus" title={t('memory.save')} variant="secondary" disabled={!joke.trim()} loading={actions.addJoke.isPending}
               onPress={() => actions.addJoke.mutate(joke.trim(), { onSuccess: () => setJoke(''), onError: fail })} testID="btn-add-joke" />
             <Text variant="caption" color="textMuted">{t('memory.photoConsent')}</Text>
             <PhotoPicker value={null} uploading={actions.addPhoto.isPending} onChange={(img) => { if (img) actions.addPhoto.mutate(img.uri, { onError: fail }); }} testID="memory-photo" />

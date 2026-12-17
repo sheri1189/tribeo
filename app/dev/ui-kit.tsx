@@ -60,7 +60,7 @@ export default function UiKit() {
 
       <SectionHeader title="Display" />
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-        <Avatar name="Ayesha" />
+        <Avatar name="Emily Carter" />
         <Avatar name="Sam" verified />
         <Avatar />
         <Badge label="Primary" />

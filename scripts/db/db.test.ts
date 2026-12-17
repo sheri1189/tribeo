@@ -140,7 +140,7 @@ describe('onboarding', () => {
     assert.equal((await p.rpc<{ onboarding_done: boolean }>('get_my_state')).onboarding_done, true);
     const data = await p.rpc<{ photos: unknown[]; location: { city: string }; age: number }>('get_my_onboarding');
     assert.equal(data.photos.length, 2);
-    assert.equal(data.location.city, 'Lahore');
+    assert.equal(data.location.city, 'Austin');
     assert.ok(data.age >= 18);
   });
 
@@ -148,7 +148,7 @@ describe('onboarding', () => {
     const p = await person(local);
     await onboard(local, p);
     const l = await one<{ approx_latitude: number; approx_longitude: number }>('select approx_latitude, approx_longitude from user_locations where user_id = $1', [p.id]);
-    assert.deepEqual(l, { approx_latitude: 31.52, approx_longitude: 74.36 });
+    assert.deepEqual(l, { approx_latitude: 30.27, approx_longitude: -97.74 });
   });
 });
 
@@ -242,7 +242,7 @@ describe('the exact payloads the onboarding screens send', () => {
   it('are accepted and read back unchanged', async () => {
     const p = await person(local);
     await p.rpc('save_basics', { ...basics(), pronouns: '', bio: '', occupation: '', education: '', relationship_status: '', show_relationship: false, hometown: '' });
-    const city = await one<{ id: string; country_code: string }>("select id, country_code from cities where name = 'Lahore'");
+    const city = await one<{ id: string; country_code: string }>("select id, country_code from cities where name = 'Austin'");
     await p.rpc('save_location', { country_code: city.country_code, city_id: city.id, area: '', address: '', latitude: null, longitude: null, max_distance_km: 40 });
     const ids = (await all<{ id: string }>('select id from interests order by slug limit 3')).map((r) => r.id);
     await p.rpc('save_interests', ids, ['Restoring cameras']);

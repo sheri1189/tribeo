@@ -119,16 +119,16 @@
     },
     "firstName": {
       "label": "First name",
-      "placeholder": "e.g. Ayesha",
+      "placeholder": "e.g. Emily",
       "helper": "This is what people will see."
     },
     "lastName": {
       "label": "Last name",
-      "placeholder": "e.g. Khan"
+      "placeholder": "e.g. Carter"
     },
     "username": {
       "label": "Username",
-      "placeholder": "e.g. ayesha.k",
+      "placeholder": "e.g. emily.c",
       "helper": "Letters, numbers, dots and underscores.",
       "invalid": "Use 3–20 letters, numbers, dots or underscores.",
       "taken": "That username is taken.",
@@ -136,7 +136,7 @@
     },
     "dob": {
       "label": "Date of birth",
-      "placeholder": "DD / MM / YYYY",
+      "placeholder": "MM / DD / YYYY",
       "helper": "Only your age may be shown, never your birthday.",
       "invalid": "Enter a real date of birth.",
       "underage": "You must be 18 or older."
@@ -170,7 +170,7 @@
     },
     "hometown": {
       "label": "Hometown",
-      "placeholder": "e.g. Faisalabad"
+      "placeholder": "e.g. Austin"
     },
     "country": {
       "label": "Country",
@@ -183,7 +183,7 @@
     },
     "area": {
       "label": "Area",
-      "placeholder": "e.g. Peoples Colony"
+      "placeholder": "e.g. Downtown"
     },
     "address": {
       "label": "Home address",
@@ -192,8 +192,7 @@
     },
     "distance": {
       "label": "Preferred distance",
-      "helper": "People within this distance.",
-      "value": "{{km}} km"
+      "helper": "People within this distance."
     },
     "interestSearch": {
       "placeholder": "Search interests, e.g. hiking"
@@ -323,7 +322,12 @@
       "cycling": "Cycling",
       "movies": "Movie nights",
       "photo_walks": "Photo walks",
-      "volunteering": "Volunteering"
+      "volunteering": "Volunteering",
+      "baseball": "Baseball",
+      "basketball": "Basketball",
+      "brunch": "Brunch",
+      "bowling": "Bowling",
+      "pickleball": "Pickleball"
     },
     "weekend": {
       "sports": "Sports",
@@ -569,5 +573,12 @@
   "uikit": {
     "title": "UI kit",
     "subtitle": "Every component in its states."
+  },
+  "units": {
+    "mi": "{{value}} mi",
+    "km": "{{value}} km",
+    "label": "Distance units",
+    "miles": "Miles",
+    "kilometers": "Kilometers"
   }
 }

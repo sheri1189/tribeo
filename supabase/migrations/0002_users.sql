@@ -73,7 +73,7 @@ create table public.user_preferences (
   user_id uuid primary key references auth.users on delete cascade,
   age_min int not null default 21 check (age_min between 18 and 65),
   age_max int not null default 40 check (age_max between 18 and 65),
-  max_distance_km int not null default 25 check (max_distance_km between 1 and 100),
+  max_distance_km int not null default 40 check (max_distance_km between 1 and 100),
   show_me text not null default 'everyone' check (show_me in ('everyone', 'man', 'woman', 'non_binary')),
   preferred_interest_ids uuid[] not null default '{}',
   who_can_request text not null default 'everyone' check (who_can_request in ('everyone', 'friends_of_friends', 'nobody')),

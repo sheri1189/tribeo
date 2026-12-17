@@ -49,7 +49,7 @@ export function DatePickerField({
     }
   };
 
-  const display = value && isValid(parseISO(value)) ? format(parseISO(value), 'dd / MM / yyyy') : undefined;
+  const display = value && isValid(parseISO(value)) ? format(parseISO(value), 'MM / dd / yyyy') : undefined;
 
   if (Platform.OS === 'web') {
     return (

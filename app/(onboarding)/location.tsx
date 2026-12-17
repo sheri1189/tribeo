@@ -8,11 +8,11 @@ import { useRegisterSubmit, useStepSubmit, type StepApi } from '@/features/onboa
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { SelectField } from '@/components/ui/SelectField';
-import { Slider } from '@/components/ui/Slider';
 import { TextField } from '@/components/ui/TextField';
 import { toast } from '@/components/ui/Toast';
 import { haptics } from '@/lib/haptics';
 import { openAppSettings } from '@/lib/permissions';
+import { DistanceSlider } from '@/components/DistanceSlider';
 import { t } from '@/i18n';
 
 type Values = { country_code: string; city_id: string; area: string; address: string; latitude: number | null; longitude: number | null; distance: number };
@@ -100,15 +100,7 @@ function Form({ values, setValues, errors }: { values: Values; setValues: (fn: (
       />
       <TextField testID="field-area" icon="map" label={t('common.optional', { label: t('forms.area.label') })} placeholder={t('forms.area.placeholder')} maxLength={80} value={values.area} onChangeValue={(area) => set({ area })} error={errors.area} />
       <TextField testID="field-address" icon="password" label={t('common.optional', { label: t('forms.address.label') })} placeholder={t('forms.address.placeholder')} helper={t('forms.address.helper')} maxLength={200} value={values.address} onChangeValue={(address) => set({ address })} error={errors.address} />
-      <Slider
-        testID="slider-distance"
-        label={t('forms.distance.label')}
-        min={1}
-        max={100}
-        value={[values.distance]}
-        onChange={(v) => set({ distance: v[0] as number })}
-        format={(v) => t('forms.distance.value', { km: v[0] })}
-      />
+      <DistanceSlider label={t('forms.distance.label')} km={values.distance} onChange={(distance) => set({ distance })} />
     </>
   );
 }

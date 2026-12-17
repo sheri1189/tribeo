@@ -3,7 +3,7 @@ import { moved } from '../photos';
 import '@/i18n';
 
 const valid = {
-  first_name: 'عائشہ', last_name: "O'Neil", username: 'ayesha.k', date_of_birth: '1998-04-02', gender: 'woman', pronouns: '', bio: '',
+  first_name: 'عائشہ', last_name: "O'Neil", username: 'emily.c', date_of_birth: '1998-04-02', gender: 'woman', pronouns: '', bio: '',
   occupation: '', education: '', relationship_status: '', show_relationship: false, hometown: '',
 };
 
@@ -47,10 +47,10 @@ it('adds and removes availability slots', () => {
 
 it('preselects the closest city', () => {
   const cities = [
-    { id: '1', country_code: 'PK', name: 'Lahore', latitude: 31.52, longitude: 74.36 },
-    { id: '2', country_code: 'PK', name: 'Karachi', latitude: 24.86, longitude: 67.0 },
+    { id: '1', country_code: 'US', name: 'Austin', latitude: 30.267, longitude: -97.743 },
+    { id: '2', country_code: 'US', name: 'Seattle', latitude: 47.606, longitude: -122.332 },
   ];
-  expect(nearestCity(cities, 31.4, 73.1)?.name).toBe('Lahore');
+  expect(nearestCity(cities, 30.5, -97.8)?.name).toBe('Austin');
   expect(nearestCity([], 0, 0)).toBeNull();
 });
 

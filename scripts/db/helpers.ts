@@ -32,7 +32,7 @@ export async function failure(p: Promise<unknown>): Promise<string> {
 }
 
 export const basics = (over: Record<string, unknown> = {}) => ({
-  first_name: 'Ayesha', last_name: 'Khan', username: `u${randomUUID().slice(0, 8)}`, date_of_birth: '1998-04-02', gender: 'woman', ...over,
+  first_name: 'Emily', last_name: 'Carter', username: `u${randomUUID().slice(0, 8)}`, date_of_birth: '1998-04-02', gender: 'woman', ...over,
 });
 
 export async function upload(p: Person, bucket: 'photos' | 'selfies', name = `${p.id}/${randomUUID()}.jpg`): Promise<string> {
@@ -45,14 +45,14 @@ export async function addPhoto(p: Person): Promise<string> {
 }
 
 export async function onboard(local: LocalDb, p: Person): Promise<void> {
-  const city = (await local.admin.query("select id, country_code from cities where name = 'Lahore'")).rows[0];
+  const city = (await local.admin.query("select id, country_code from cities where name = 'Austin'")).rows[0];
   const interests = (await local.admin.query('select id from interests order by slug limit 3')).rows.map((r) => r.id as string);
   await p.rpc('save_basics', basics());
   await addPhoto(p);
   await addPhoto(p);
   await p.rpc('finish_photos');
-  await p.rpc('save_location', { country_code: city.country_code, city_id: city.id, latitude: 31.520312, longitude: 74.358749, max_distance_km: 25, address: 'House 1, Street 2' });
+  await p.rpc('save_location', { country_code: city.country_code, city_id: city.id, latitude: 30.267153, longitude: -97.743061, max_distance_km: 40, address: '500 Congress Ave' });
   await p.rpc('save_interests', interests, []);
-  await p.rpc('save_lifestyle', { languages: [{ code: 'ur', proficiency: 'native' }] });
+  await p.rpc('save_lifestyle', { languages: [{ code: 'en', proficiency: 'native' }] });
   await p.rpc('complete_onboarding');
 }

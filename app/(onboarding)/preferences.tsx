@@ -10,6 +10,7 @@ import { SelectField } from '@/components/ui/SelectField';
 import { Slider } from '@/components/ui/Slider';
 import { Switch } from '@/components/ui/Switch';
 import { toast } from '@/components/ui/Toast';
+import { DistanceSlider } from '@/components/DistanceSlider';
 import { t } from '@/i18n';
 
 type Values = MyOnboarding['preferences'];
@@ -49,7 +50,7 @@ function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
   return (
     <>
       <Slider testID="slider-age" label={t('forms.ageRange.label')} min={18} max={65} value={[values.age_min, values.age_max]} onChange={(v) => set({ age_min: v[0] as number, age_max: v[1] as number })} />
-      <Slider testID="slider-distance" label={t('forms.distance.label')} min={1} max={100} value={[values.max_distance_km]} onChange={(v) => set({ max_distance_km: v[0] as number })} format={(v) => t('forms.distance.value', { km: v[0] })} />
+      <DistanceSlider label={t('forms.distance.label')} km={values.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
       {select('show_me', 'forms.genderPref.label', 'genderPref', ['everyone', 'man', 'woman', 'non_binary'])}
       {mine.length ? <ChipSelect testID="preferred" label={t('forms.preferredInterests.label')} options={mine} value={values.preferred_interest_ids} onChange={(preferred_interest_ids) => set({ preferred_interest_ids })} /> : null}
       <Switch testID="switch-discoverable" label={t('forms.discoverable.label')} value={values.discoverable} onChange={(discoverable) => set({ discoverable })} />

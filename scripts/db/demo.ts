@@ -7,12 +7,15 @@ import type { LocalDb } from './local';
 import { addPhoto, person } from './helpers';
 
 const PEOPLE = [
-  { first: 'Ayesha', last: 'Khan', gender: 'woman', born: '1998-04-02', city: 'Lahore', languages: ['ur', 'en'] },
-  { first: 'Bilal', last: 'Ahmed', gender: 'man', born: '1995-11-20', city: 'Lahore', languages: ['ur'] },
-  { first: 'Hira', last: 'Malik', gender: 'woman', born: '2000-07-15', city: 'Lahore', languages: ['en'] },
-  { first: 'Usman', last: 'Raza', gender: 'man', born: '1992-01-30', city: 'Karachi', languages: ['ur', 'en'] },
-  { first: 'Sana', last: 'Iqbal', gender: 'woman', born: '1996-09-09', city: 'Karachi', languages: ['ur'] },
+  { first: 'Emily', last: 'Carter', gender: 'woman', born: '1998-04-02', city: 'Austin', languages: ['en'] },
+  { first: 'Jake', last: 'Thompson', gender: 'man', born: '1995-11-20', city: 'Austin', languages: ['en'] },
+  { first: 'Sofia', last: 'Ramirez', gender: 'woman', born: '2000-07-15', city: 'Austin', languages: ['en'] },
+  { first: 'Marcus', last: 'Lee', gender: 'man', born: '1992-01-30', city: 'Seattle', languages: ['en'] },
+  { first: 'Olivia', last: 'Brooks', gender: 'woman', born: '1996-09-09', city: 'Seattle', languages: ['en'] },
   { first: 'Daniel', last: 'Reed', gender: 'man', born: '1990-03-18', city: 'New York', languages: ['en'] },
+  { first: 'Ava', last: 'Nguyen', gender: 'woman', born: '1997-05-21', city: 'Chicago', languages: ['en'] },
+  { first: 'Noah', last: 'Bennett', gender: 'man', born: '1993-08-12', city: 'Denver', languages: ['en'] },
+  { first: 'Maya', last: 'Patel', gender: 'woman', born: '1999-02-27', city: 'San Diego', languages: ['en'] },
 ];
 
 export async function seedDemo(local: LocalDb): Promise<string[]> {

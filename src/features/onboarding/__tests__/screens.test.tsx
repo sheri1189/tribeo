@@ -49,13 +49,13 @@ it('shows field errors and saves nothing when basics are empty', async () => {
 });
 
 it('puts a server rejection on the field it belongs to', async () => {
-  answers.get_my_onboarding = { data: { ...blank, date_of_birth: '1998-04-02', profile: { ...blank.profile, first_name: 'Ayesha', last_name: 'Khan', username: 'ayesha.k', gender: 'woman' } }, error: null };
+  answers.get_my_onboarding = { data: { ...blank, date_of_birth: '1998-04-02', profile: { ...blank.profile, first_name: 'Emily', last_name: 'Carter', username: 'emily.c', gender: 'woman' } }, error: null };
   answers.save_basics = { data: null, error: { message: 'taken', details: 'username' } };
   await show(<Basics />);
   await screen.findByTestId('field-first_name');
   await fireEvent.press(screen.getByTestId('btn-submit'));
   expect(await screen.findByText('That username is taken.')).toBeTruthy();
-  expect(screen.getByDisplayValue('Ayesha')).toBeTruthy();
+  expect(screen.getByDisplayValue('Emily')).toBeTruthy();
 });
 
 it('needs three interests before saving', async () => {

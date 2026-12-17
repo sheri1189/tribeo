@@ -1,6 +1,5 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import * as Localization from 'expo-localization';
 import { I18nManager } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
@@ -14,18 +13,13 @@ const RTL_LANGS: LanguageCode[] = ['ur'];
 export const isRtlLanguage = (l: string): boolean => RTL_LANGS.includes(l as LanguageCode);
 const supported = (l: string | null | undefined): l is LanguageCode => LANGUAGES.some((x) => x.code === l);
 
-export function detectDeviceLanguage(): LanguageCode {
-  const code = Localization.getLocales()[0]?.languageCode;
-  return supported(code) ? code : 'en';
-}
-
 /** Read synchronously so that strings built while modules load already use the chosen language. */
 function startLanguage(): LanguageCode {
   try {
     const saved = SecureStore.getItem(STORAGE_KEY);
-    return supported(saved) ? saved : detectDeviceLanguage();
+    return supported(saved) ? saved : 'en'; // English unless the user picks another
   } catch {
-    return detectDeviceLanguage();
+    return 'en';
   }
 }
 

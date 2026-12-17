@@ -18,3 +18,6 @@ Older CircleSync decisions are in `legacy/DECISIONS.md`.
 13. **Deletion:** data is erased 30 days after the request; reactivating before then cancels it.
 14. **Photo order:** menu actions instead of drag and drop for now; they also work with a screen reader.
 15. **Map pin:** deferred until a maps key and development build exist; nothing pretends to be a map.
+16. **US sample data:** by the founder's instruction, examples, demo people and formats are US style (United States default, MM/DD/YYYY, 12-hour time, USD), overriding the examples in the master prompt. Other countries stay selectable.
+17. **Units:** distances are stored in kilometres and shown in miles unless the user picks kilometres.
+18. **Cloud:** nothing is run against the Supabase project until the whole build is complete.

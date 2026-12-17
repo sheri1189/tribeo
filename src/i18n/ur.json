@@ -119,16 +119,16 @@
     },
     "firstName": {
       "label": "پہلا نام",
-      "placeholder": "مثلاً عائشہ",
+      "placeholder": "مثلاً Emily",
       "helper": "لوگ یہی نام دیکھیں گے۔"
     },
     "lastName": {
       "label": "آخری نام",
-      "placeholder": "مثلاً خان"
+      "placeholder": "مثلاً Carter"
     },
     "username": {
       "label": "یوزر نیم",
-      "placeholder": "مثلاً ayesha.k",
+      "placeholder": "مثلاً emily.c",
       "helper": "حروف، ہندسے، نقطے اور انڈر سکور۔",
       "invalid": "3 سے 20 حروف، ہندسے، نقطے یا انڈر سکور استعمال کریں۔",
       "taken": "یہ یوزر نیم لیا جا چکا ہے۔",
@@ -136,7 +136,7 @@
     },
     "dob": {
       "label": "تاریخِ پیدائش",
-      "placeholder": "DD / MM / YYYY",
+      "placeholder": "MM / DD / YYYY",
       "helper": "صرف عمر دکھائی جا سکتی ہے، تاریخِ پیدائش کبھی نہیں۔",
       "invalid": "درست تاریخِ پیدائش چنیں۔",
       "underage": "آپ کی عمر 18 سال یا زیادہ ہونی چاہیے۔"
@@ -170,7 +170,7 @@
     },
     "hometown": {
       "label": "آبائی شہر",
-      "placeholder": "مثلاً فیصل آباد"
+      "placeholder": "مثلاً Austin"
     },
     "country": {
       "label": "ملک",
@@ -183,7 +183,7 @@
     },
     "area": {
       "label": "علاقہ",
-      "placeholder": "مثلاً پیپلز کالونی"
+      "placeholder": "مثلاً Downtown"
     },
     "address": {
       "label": "گھر کا پتہ",
@@ -192,8 +192,7 @@
     },
     "distance": {
       "label": "ترجیحی فاصلہ",
-      "helper": "اس فاصلے کے اندر موجود لوگ۔",
-      "value": "{{km}} کلومیٹر"
+      "helper": "اس فاصلے کے اندر موجود لوگ۔"
     },
     "interestSearch": {
       "placeholder": "دلچسپیاں تلاش کریں، مثلاً ہائیکنگ"
@@ -323,7 +322,12 @@
       "cycling": "سائیکلنگ",
       "movies": "فلم نائٹ",
       "photo_walks": "فوٹو واک",
-      "volunteering": "رضاکارانہ کام"
+      "volunteering": "رضاکارانہ کام",
+      "baseball": "بیس بال",
+      "basketball": "باسکٹ بال",
+      "brunch": "برنچ",
+      "bowling": "باؤلنگ",
+      "pickleball": "پکل بال"
     },
     "weekend": {
       "sports": "کھیل",
@@ -569,5 +573,12 @@
   "uikit": {
     "title": "UI کٹ",
     "subtitle": "ہر جز اپنی تمام حالتوں میں۔"
+  },
+  "units": {
+    "mi": "{{value}} میل",
+    "km": "{{value}} کلومیٹر",
+    "label": "فاصلے کی اکائی",
+    "miles": "میل",
+    "kilometers": "کلومیٹر"
   }
 }

@@ -88,18 +88,18 @@ forms.confirmPassword.label	Confirm password	پاس ورڈ کی تصدیق
 forms.confirmPassword.placeholder	Re-enter your password	پاس ورڈ دوبارہ لکھیں
 forms.confirmPassword.mismatch	Passwords don't match.	پاس ورڈ ایک جیسے نہیں۔
 forms.firstName.label	First name	پہلا نام
-forms.firstName.placeholder	e.g. Ayesha	مثلاً عائشہ
+forms.firstName.placeholder	e.g. Emily	مثلاً Emily
 forms.firstName.helper	This is what people will see.	لوگ یہی نام دیکھیں گے۔
 forms.lastName.label	Last name	آخری نام
-forms.lastName.placeholder	e.g. Khan	مثلاً خان
+forms.lastName.placeholder	e.g. Carter	مثلاً Carter
 forms.username.label	Username	یوزر نیم
-forms.username.placeholder	e.g. ayesha.k	مثلاً ayesha.k
+forms.username.placeholder	e.g. emily.c	مثلاً emily.c
 forms.username.helper	Letters, numbers, dots and underscores.	حروف، ہندسے، نقطے اور انڈر سکور۔
 forms.username.invalid	Use 3–20 letters, numbers, dots or underscores.	3 سے 20 حروف، ہندسے، نقطے یا انڈر سکور استعمال کریں۔
 forms.username.taken	That username is taken.	یہ یوزر نیم لیا جا چکا ہے۔
 forms.username.free	Username is available.	یوزر نیم دستیاب ہے۔
 forms.dob.label	Date of birth	تاریخِ پیدائش
-forms.dob.placeholder	DD / MM / YYYY	DD / MM / YYYY
+forms.dob.placeholder	MM / DD / YYYY	MM / DD / YYYY
 forms.dob.helper	Only your age may be shown, never your birthday.	صرف عمر دکھائی جا سکتی ہے، تاریخِ پیدائش کبھی نہیں۔
 forms.dob.invalid	Enter a real date of birth.	درست تاریخِ پیدائش چنیں۔
 forms.dob.underage	You must be 18 or older.	آپ کی عمر 18 سال یا زیادہ ہونی چاہیے۔
@@ -119,20 +119,19 @@ forms.relationship.label	Status	ازدواجی حیثیت
 forms.relationship.placeholder	Select	منتخب کریں
 forms.relationship.visible	Show on my profile	میری پروفائل پر دکھائیں
 forms.hometown.label	Hometown	آبائی شہر
-forms.hometown.placeholder	e.g. Faisalabad	مثلاً فیصل آباد
+forms.hometown.placeholder	e.g. Austin	مثلاً Austin
 forms.country.label	Country	ملک
 forms.country.placeholder	Search your country	اپنا ملک تلاش کریں
 forms.city.label	City	شہر
 forms.city.placeholder	Search your city	اپنا شہر تلاش کریں
 forms.city.helper	Choose your country first.	پہلے ملک منتخب کریں۔
 forms.area.label	Area	علاقہ
-forms.area.placeholder	e.g. Peoples Colony	مثلاً پیپلز کالونی
+forms.area.placeholder	e.g. Downtown	مثلاً Downtown
 forms.address.label	Home address	گھر کا پتہ
 forms.address.placeholder	Street, building, area	گلی، عمارت، علاقہ
 forms.address.helper	Private. Never shown to anyone.	نجی ہے۔ کسی کو نہیں دکھایا جاتا۔
 forms.distance.label	Preferred distance	ترجیحی فاصلہ
 forms.distance.helper	People within this distance.	اس فاصلے کے اندر موجود لوگ۔
-forms.distance.value	{{km}} km	{{km}} کلومیٹر
 forms.interestSearch.placeholder	Search interests, e.g. hiking	دلچسپیاں تلاش کریں، مثلاً ہائیکنگ
 forms.interestFree.label	Something you're weirdly into	کوئی انوکھا شوق
 forms.interestFree.placeholder	e.g. restoring vintage cameras	مثلاً پرانے کیمرے مرمت کرنا
@@ -387,3 +386,13 @@ account.deactivateBody	Your profile will be hidden until you reactivate it.	دو
 account.deleteBody	Your account is hidden now and all data is erased after 30 days. Log in and reactivate before then to cancel.	آپ کا اکاؤنٹ ابھی چھپا دیا جائے گا اور 30 دن بعد تمام ڈیٹا مٹا دیا جائے گا۔ منسوخ کرنے کے لیے اس سے پہلے لاگ اِن کر کے دوبارہ فعال کریں۔
 restricted.deletionTitle	Deletion scheduled	اکاؤنٹ حذف ہونے والا ہے
 restricted.deletionBody	Your account will be erased 30 days after your request. Reactivate to keep it.	آپ کی درخواست کے 30 دن بعد اکاؤنٹ مٹا دیا جائے گا۔ رکھنے کے لیے دوبارہ فعال کریں۔
+options.activity.baseball	Baseball	بیس بال
+options.activity.basketball	Basketball	باسکٹ بال
+options.activity.brunch	Brunch	برنچ
+options.activity.bowling	Bowling	باؤلنگ
+options.activity.pickleball	Pickleball	پکل بال
+units.mi	{{value}} mi	{{value}} میل
+units.km	{{value}} km	{{value}} کلومیٹر
+units.label	Distance units	فاصلے کی اکائی
+units.miles	Miles	میل
+units.kilometers	Kilometers	کلومیٹر

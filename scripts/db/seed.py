@@ -5,15 +5,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 INTERESTS = {
  'technology': ('Technology', 'Gadgets,Artificial intelligence,Robotics,Smart homes,Cybersecurity,Space tech'),
  'programming': ('Programming', 'Web development,Mobile apps,Game development,Data science,Open source,Cloud computing'),
- 'sports': ('Sports', 'Football,Cricket,Basketball,Badminton,Tennis,Table tennis,Swimming,Volleyball,Hockey,Martial arts'),
- 'travel': ('Travelling', 'Road trips,Backpacking,City breaks,Camping,Mountain trips,Beach holidays,Cultural tours'),
+ 'sports': ('Sports', 'Baseball,Basketball,American football,Soccer,Pickleball,Bowling,Golf,Cricket,Badminton,Tennis,Table tennis,Swimming,Volleyball,Hockey,Martial arts,Tailgating'),
+ 'travel': ('Travel', 'Road trips,Backpacking,City breaks,Camping,Mountain trips,Beach holidays,Cultural tours'),
  'photography': ('Photography', 'Street photography,Portraits,Wildlife photography,Film cameras,Drone photography'),
- 'music': ('Music', 'Live concerts,Singing,Guitar,Piano,Pop music,Rock music,Classical music,Qawwali,Hip hop,DJing'),
- 'movies': ('Movies', 'Cinema,Documentaries,Anime,TV series,Filmmaking,Theatre'),
+ 'music': ('Music', 'Live concerts,Singing,Guitar,Piano,Pop music,Rock music,Classical music,Country music,Jazz,Hip hop,DJing'),
+ 'movies': ('Movies', 'Movie theaters,Documentaries,Anime,TV series,Filmmaking,Theater'),
  'gaming': ('Gaming', 'Console games,PC games,Mobile games,Board games,Chess,Card games,Esports'),
  'reading': ('Reading', 'Fiction,Non-fiction,Poetry,Comics,Book clubs,Writing'),
  'fitness': ('Fitness', 'Gym,Running,Yoga,Cycling,Hiking,Walking,Weightlifting,Meditation'),
- 'food': ('Food', 'Street food,Cooking,Baking,Trying restaurants,Vegetarian food,Barbecue'),
+ 'food': ('Food', 'Brunch,Food trucks,Cooking,Baking,Trying restaurants,Vegetarian food,Barbecue'),
  'business': ('Business', 'Entrepreneurship,Startups,Investing,Marketing,Freelancing,Public speaking'),
  'art': ('Art', 'Drawing,Painting,Calligraphy,Graphic design,Crafts,Museums,Fashion,Interior design'),
  'nature': ('Nature', 'Gardening,Birdwatching,Pets,Stargazing,Environment'),
@@ -21,8 +21,7 @@ INTERESTS = {
  'social': ('Social activities', 'Volunteering,Networking,Language exchange,Trivia nights,Community events,Debating'),
 }
 COUNTRIES = {
- 'PK': ('Pakistan', [('Faisalabad',31.418,73.079),('Lahore',31.550,74.344),('Karachi',24.861,67.010),('Islamabad',33.684,73.048),('Rawalpindi',33.599,73.044),('Multan',30.158,71.524),('Peshawar',34.015,71.525),('Sialkot',32.494,74.522),('Gujranwala',32.188,74.195),('Quetta',30.180,66.975),('Hyderabad',25.396,68.358)]),
- 'US': ('United States', [('New York',40.713,-74.006),('Los Angeles',34.052,-118.244),('Chicago',41.878,-87.630),('Houston',29.760,-95.370),('San Francisco',37.775,-122.419),('Seattle',47.606,-122.332),('Boston',42.360,-71.059),('Miami',25.762,-80.192)]),
+ 'US': ('United States', [('Austin',30.267,-97.743),('Seattle',47.606,-122.332),('Chicago',41.878,-87.630),('Denver',39.739,-104.990),('New York',40.713,-74.006),('San Diego',32.716,-117.161),('Los Angeles',34.052,-118.244),('Houston',29.760,-95.370),('Dallas',32.777,-96.797),('Phoenix',33.448,-112.074),('San Francisco',37.775,-122.419),('San Jose',37.339,-121.895),('Portland',45.515,-122.679),('Boston',42.360,-71.059),('Washington',38.907,-77.037),('Philadelphia',39.953,-75.165),('Atlanta',33.749,-84.388),('Miami',25.762,-80.192),('Orlando',28.538,-81.379),('Nashville',36.163,-86.781),('Minneapolis',44.978,-93.265),('Detroit',42.331,-83.046),('Las Vegas',36.170,-115.140),('Salt Lake City',40.761,-111.891),('Charlotte',35.227,-80.843)]),
  'GB': ('United Kingdom', [('London',51.507,-0.128),('Manchester',53.481,-2.242),('Birmingham',52.486,-1.890),('Edinburgh',55.953,-3.188)]),
  'CA': ('Canada', [('Toronto',43.653,-79.383),('Vancouver',49.283,-123.121),('Montreal',45.502,-73.567)]),
  'AE': ('United Arab Emirates', [('Dubai',25.205,55.271),('Abu Dhabi',24.454,54.377),('Sharjah',25.346,55.421)]),
@@ -51,11 +50,12 @@ COUNTRIES = {
  'KE': ('Kenya', [('Nairobi',-1.286,36.817)]),
  'BR': ('Brazil', [('Sao Paulo',-23.551,-46.633),('Rio de Janeiro',-22.907,-43.173)]),
  'MX': ('Mexico', [('Mexico City',19.433,-99.133)]),
+ 'PK': ('Pakistan', [('Islamabad',33.684,73.048),('Karachi',24.861,67.010),('Lahore',31.550,74.344)]),
 }
 CATEGORIES = {
- 'event': 'Coffee Meetup,Dinner,Sports,Football,Cricket,Gaming,Hiking,Travelling,Networking,Study Meetup,Social Gathering',
+ 'event': 'Coffee Meetup,Dinner,Brunch,Sports,Football,Baseball,Basketball,Bowling,Cricket,Gaming,Hiking,Travel,Networking,Study Meetup,Social Gathering',
  'table_talk': 'Coffee,Lunch,Dinner,Study,Networking,Casual meetup',
- 'tribe': 'Sports,Food and coffee,Study,Technology,Arts,Travel,Business,Neighbourhood',
+ 'tribe': 'Sports,Food and coffee,Study,Technology,Arts,Travel,Business,Neighborhood',
  'support': 'Problem,Idea,Safety,Account',
 }
 BASE = ['post', 'share', 'leave']

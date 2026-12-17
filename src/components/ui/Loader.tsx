@@ -18,12 +18,12 @@ function Dot({ index, size }: { index: number; size: number }) {
   const r = (size - dot) / 2 - 3;
   return (
     <Animated.View
-      style={[{ position: 'absolute', width: dot, height: dot, borderRadius: dot / 2, backgroundColor: colors.members[index], left: size / 2 + Math.cos(a) * r - dot / 2, top: size / 2 + Math.sin(a) * r - dot / 2 }, style]}
+      style={[{ position: 'absolute', width: dot, height: dot, borderRadius: dot / 2, backgroundColor: index % 3 === 0 ? colors.accent : colors.primary, left: size / 2 + Math.cos(a) * r - dot / 2, top: size / 2 + Math.sin(a) * r - dot / 2 }, style]}
     />
   );
 }
 
-/** Six seats lighting up in turn: the CircleSync loading indicator. */
+/** A group gathering round a table: dots lighting up in turn. */
 export function Loader({ size = 64, full, label }: { size?: number; full?: boolean; label?: string }) {
   return (
     <View style={[styles.wrap, full && styles.full]} accessibilityRole="progressbar" accessibilityLabel={label ?? t('common.loading')} testID="loader">

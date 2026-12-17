@@ -23,7 +23,7 @@ export function Chip({ label, selected, onPress, disabled, tone = 'default', tes
       style={({ pressed }) => [styles.chip, tone === 'soft' && styles.soft, selected && styles.selected, pressed && styles.pressed, disabled && styles.disabled]}
     >
       {selected ? <Icon name="check" size={14} color="primary" /> : null}
-      <Text variant="bodySmall" color={selected ? 'petal' : tone === 'soft' ? 'petal' : 'textSecondary'}>
+      <Text variant="bodySmall" color={selected || tone === 'soft' ? 'primary' : 'textSecondary'}>
         {label}
       </Text>
     </Pressable>

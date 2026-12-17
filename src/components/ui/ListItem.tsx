@@ -19,12 +19,12 @@ export type ListItemProps = {
   testID?: string;
 };
 
-export function ListItem({ title, subtitle, icon, iconColor = 'primary', accent = 'pink', trailing, onPress, chevron, destructive, disabled, testID }: ListItemProps) {
+export function ListItem({ title, subtitle, icon, iconColor = 'primary', accent, trailing, onPress, chevron, destructive, disabled, testID }: ListItemProps) {
   const content = (
     <View style={styles.row}>
       {icon ? (
-        <View style={[styles.iconWrap, { backgroundColor: accents[accent].soft }, destructive && styles.iconDanger]}>
-          <Icon name={icon} size={20} color={destructive ? 'danger' : accent === 'pink' ? iconColor : accents[accent].color} />
+        <View style={[styles.iconWrap, { backgroundColor: accents[accent ?? 'primary'].soft }, destructive && styles.iconDanger]}>
+          <Icon name={icon} size={20} color={destructive ? 'danger' : accent ? accents[accent].color : iconColor} />
         </View>
       ) : null}
       <View style={styles.text}>

@@ -17,9 +17,9 @@ import { Icon } from '@/components/ui/Icon';
 import { spacing } from '@/theme/spacing';
 
 const FEATURES = [
-  { key: 'auth.featureMatch', icon: 'users', accent: 'orchid' },
-  { key: 'auth.featureDaily', icon: 'sparkles', accent: 'gold' },
-  { key: 'auth.featureSafe', icon: 'safety', accent: 'mint' },
+  { key: 'auth.featureDiscover', icon: 'compass', accent: 'primary' },
+  { key: 'auth.featureMeet', icon: 'cafe', accent: 'accent' },
+  { key: 'auth.featureSafe', icon: 'safety', accent: 'success' },
 ] as const;
 
 export default function Welcome() {

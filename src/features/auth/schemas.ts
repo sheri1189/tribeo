@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { evaluatePassword } from '@/lib/password';
-import { ageFromDob } from '@/components/ui/DatePickerField';
 import { t } from '@/i18n';
 
 export const emailSchema = z
@@ -16,16 +15,8 @@ export const passwordNewSchema = z
   .max(72, { error: () => t('forms.tooLong', { n: 72 }) })
   .refine((v) => evaluatePassword(v).valid, { error: () => t('password.reqLetter') + ' · ' + t('password.reqNumber') });
 
-export const firstNameSchema = z
-  .string()
-  .trim()
-  .min(2, { error: () => t('forms.tooShort', { n: 2 }) })
-  .max(30, { error: () => t('forms.tooLong', { n: 30 }) })
-  .regex(/^[\p{L}][\p{L}\p{M}' .-]*$/u, { error: () => t('forms.nameInvalid') });
-
 export const signUpSchema = z
   .object({
-    firstName: firstNameSchema,
     email: emailSchema,
     password: passwordNewSchema,
     confirmPassword: z.string().min(1, { error: () => t('forms.required') }),
@@ -59,14 +50,3 @@ export const changePasswordSchema = z
   .refine((v) => v.password === v.confirmPassword, { path: ['confirmPassword'], error: () => t('forms.confirmPassword.mismatch'), when: () => true })
   .refine((v) => v.password !== v.currentPassword, { path: ['password'], error: () => t('auth.samePassword'), when: () => true });
 export type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
-
-
-export const dobSchema = z.object({
-  dob: z
-    .string()
-    .min(1, { error: () => t('forms.required') })
-    .refine((v) => ageFromDob(v) !== null, { error: () => t('forms.dob.invalid') })
-    .refine((v) => (ageFromDob(v) ?? 0) >= 18, { error: () => t('forms.dob.underage') })
-    .refine((v) => (ageFromDob(v) ?? 0) <= 110, { error: () => t('forms.dob.invalid') }),
-});
-export type DobValues = z.infer<typeof dobSchema>;

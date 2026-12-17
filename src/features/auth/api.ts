@@ -2,6 +2,7 @@ import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
 import { supabase } from '@/lib/supabase';
 import { t } from '@/i18n';
+import { TERMS_VERSION } from '@/lib/constants';
 import { parseAuthUrl } from './authUrl';
 
 export type ApiResult<T = void> = { ok: true; data: T } | { ok: false; message: string; field?: string };
@@ -15,17 +16,21 @@ export function mapAuthError(e: { message?: string; code?: string; status?: numb
   if (c === 'user_already_exists' || m.includes('already registered') || m.includes('already been registered')) return { message: t('forms.email.taken'), field: 'email' };
   if (c === 'weak_password') return { message: t('password.reqLetter') + ' · ' + t('password.reqNumber'), field: 'password' };
   if (c === 'otp_expired' || m.includes('token has expired')) return { message: t('auth.resetExpired') };
+  if (c === 'email_not_confirmed' || m.includes('not confirmed')) return { message: t('auth.checkInbox'), field: 'unconfirmed' };
   if (c === 'over_request_rate_limit' || c === 'over_email_send_rate_limit' || e?.status === 429) return { message: t('auth.rateLimited') };
   if (m.includes('network') || m.includes('fetch')) return { message: t('common.offline') };
   if (m.includes('provider') && (m.includes('not enabled') || m.includes('unsupported'))) return { message: t('auth.notConfigured', { provider: 'Google' }) };
   return { message: t('common.genericError') };
 }
 
-export async function signUpEmail(v: { firstName: string; email: string; password: string }): Promise<ApiResult<{ needsConfirmation: boolean }>> {
+const callbackUrl = () => Linking.createURL('auth/callback');
+
+export async function signUpEmail(v: { email: string; password: string }): Promise<ApiResult<{ needsConfirmation: boolean }>> {
   const { data, error } = await supabase.auth.signUp({
     email: v.email.trim().toLowerCase(),
     password: v.password,
-    options: { data: { first_name: v.firstName.trim() }, emailRedirectTo: Linking.createURL('auth/callback') },
+    // The database records the consent timestamps itself when the account is created.
+    options: { data: { accepted_terms: TERMS_VERSION }, emailRedirectTo: callbackUrl() },
   });
   if (error) {
     const m = mapAuthError(error);
@@ -36,9 +41,28 @@ export async function signUpEmail(v: { firstName: string; email: string; passwor
   return { ok: true, data: { needsConfirmation: !data.session } };
 }
 
+/** 6-digit code from the confirmation email. Success creates the session. */
+export async function verifyEmailCode(email: string, code: string): Promise<ApiResult> {
+  const { error } = await supabase.auth.verifyOtp({ email, token: code, type: 'signup' });
+  return error ? fail(t('otp.wrong')) : { ok: true, data: undefined };
+}
+
+export async function resendEmailCode(email: string): Promise<ApiResult> {
+  const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: callbackUrl() } });
+  return error ? fail(mapAuthError(error).message) : { ok: true, data: undefined };
+}
+
+export async function acceptConsents(): Promise<ApiResult> {
+  const { error } = await supabase.rpc('accept_consents', { p_version: TERMS_VERSION });
+  return error ? fail(mapAuthError(error).message) : { ok: true, data: undefined };
+}
+
 export async function signInEmail(v: { email: string; password: string }): Promise<ApiResult> {
   const { error } = await supabase.auth.signInWithPassword({ email: v.email.trim().toLowerCase(), password: v.password });
-  if (error) return fail(mapAuthError(error).message);
+  if (error) {
+    const m = mapAuthError(error);
+    return fail(m.message, m.field);
+  }
   return { ok: true, data: undefined };
 }
 
@@ -84,7 +108,7 @@ export async function changePassword(current: string, next: string): Promise<Api
 export async function signInWithGoogle(): Promise<ApiResult> {
   const notReady = () => fail(t('auth.notConfigured', { provider: 'Google' }));
   try {
-    const redirectTo = Linking.createURL('auth/callback');
+    const redirectTo = callbackUrl();
     const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, skipBrowserRedirect: true } });
     if (error || !data.url) return notReady();
     const res = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);

@@ -1,8 +1,5 @@
 import en from './en.json';
-import es from './es.json';
-import fr from './fr.json';
-import de from './de.json';
-import ar from './ar.json';
+import ur from './ur.json';
 
 function flatten(o: object, prefix = ''): Record<string, string> {
   return Object.entries(o).reduce<Record<string, string>>(
@@ -12,7 +9,7 @@ function flatten(o: object, prefix = ''): Record<string, string> {
 }
 const vars = (s: string) => (s.match(/{{\w+}}/g) ?? []).sort();
 
-it.each(Object.entries({ es, fr, de, ar }))('%s has every string with the same placeholders', (_, other) => {
+it.each(Object.entries({ ur }))('%s has every string with the same placeholders', (_, other) => {
   const a = flatten(en);
   const b = flatten(other);
   expect(Object.keys(b).sort()).toEqual(Object.keys(a).sort());

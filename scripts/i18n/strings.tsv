@@ -1,0 +1,342 @@
+common.cancel	Cancel	منسوخ کریں
+common.confirm	Confirm	تصدیق کریں
+common.done	Done	ہو گیا
+common.save	Save	محفوظ کریں
+common.next	Next	اگلا
+common.back	Back	واپس
+common.skip	Skip for now	ابھی چھوڑیں
+common.edit	Edit	ترمیم
+common.send	Send	بھیجیں
+common.search	Search	تلاش
+common.retry	Try again	دوبارہ کوشش کریں
+common.loading	Loading…	لوڈ ہو رہا ہے…
+common.or	or	یا
+common.language	Language	زبان
+common.noMatches	No matches	کوئی نتیجہ نہیں
+common.selected	{{count}} of {{max}} selected	{{max}} میں سے {{count}} منتخب
+common.offline	You're offline. Check your connection and try again.	آپ آف لائن ہیں۔ کنکشن چیک کر کے دوبارہ کوشش کریں۔
+common.genericError	Something went wrong. Please try again.	کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔
+common.errorTitle	Something went wrong	کچھ غلط ہو گیا
+common.optional	{{label}} (optional)	{{label}} (اختیاری)
+common.required	{{label}} *	{{label}} *
+common.add	Add	شامل کریں
+common.remove	Remove	ہٹائیں
+a11y.back	Go back	واپس جائیں
+a11y.close	Close	بند کریں
+a11y.clearField	Clear field	خانہ خالی کریں
+a11y.discard	Discard recording	ریکارڈنگ حذف کریں
+a11y.dismissToast	Dismiss message	پیغام ہٹائیں
+a11y.showPassword	Show password	پاس ورڈ دکھائیں
+a11y.hidePassword	Hide password	پاس ورڈ چھپائیں
+a11y.otpDigit	Digit {{n}} of {{total}}	{{total}} میں سے {{n}} واں ہندسہ
+a11y.play	Play	چلائیں
+a11y.pause	Pause	روکیں
+a11y.record	Record	ریکارڈ کریں
+a11y.stopRecording	Stop recording	ریکارڈنگ بند کریں
+a11y.removeItem	Remove {{name}}	{{name}} ہٹائیں
+state.offlineTitle	You're offline	آپ آف لائن ہیں
+state.offlineBody	We'll refresh as soon as you're back.	کنکشن بحال ہوتے ہی تازہ کر دیں گے۔
+theme.light	Light theme	روشن تھیم
+theme.dark	Dark theme	گہری تھیم
+otp.resend	Resend email	ای میل دوبارہ بھیجیں
+otp.resendIn	Resend in {{s}}s	{{s}} سیکنڈ میں دوبارہ بھیجیں
+otp.wrong	That code didn't match. Check the latest email.	کوڈ درست نہیں۔ تازہ ترین ای میل دیکھیں۔
+otp.verified	Email verified	ای میل کی تصدیق ہو گئی
+otp.changeNumber	Change email	ای میل تبدیل کریں
+password.reqLength	At least 8 characters	کم از کم 8 حروف
+password.reqLetter	At least one letter	کم از کم ایک حرف
+password.reqNumber	At least one number	کم از کم ایک ہندسہ
+password.tooShort	Too short	بہت چھوٹا
+password.strength.weak	Weak	کمزور
+password.strength.fair	Fair	مناسب
+password.strength.good	Good	اچھا
+password.strength.strong	Strong	مضبوط
+photo.add	Add photo	تصویر شامل کریں
+photo.camera	Take a photo	تصویر کھینچیں
+photo.change	Change photo	تصویر بدلیں
+photo.denied	Allow camera or photo access in Settings.	سیٹنگز میں کیمرہ یا تصاویر کی اجازت دیں۔
+photo.gallery	Choose from gallery	گیلری سے چنیں
+photo.remove	Remove photo	تصویر ہٹائیں
+photo.uploading	Uploading…	اپ لوڈ ہو رہا ہے…
+photo.badType	That file type isn't supported.	یہ فائل کی قسم قابلِ قبول نہیں۔
+photo.tooLarge	Photo is too large (max 8 MB).	تصویر بہت بڑی ہے (زیادہ سے زیادہ 8 MB)۔
+photo.makeMain	Set as main photo	مرکزی تصویر بنائیں
+photo.moveLeft	Move earlier	پہلے لے جائیں
+photo.moveRight	Move later	بعد میں لے جائیں
+photo.main	Main	مرکزی
+voice.deniedTitle	Microphone is off	مائیکروفون بند ہے
+voice.deniedBody	Allow microphone access to record.	ریکارڈ کرنے کے لیے مائیکروفون کی اجازت دیں۔
+voice.openSettings	Open settings	سیٹنگز کھولیں
+voice.recording	Recording	ریکارڈنگ جاری ہے
+voice.tapToRecord	Tap to record (up to {{max}}s)	ریکارڈ کرنے کے لیے دبائیں ({{max}} سیکنڈ تک)
+forms.required	This field is required.	یہ خانہ ضروری ہے۔
+forms.tooShort	Use at least {{n}} characters.	کم از کم {{n}} حروف لکھیں۔
+forms.tooLong	Use at most {{n}} characters.	زیادہ سے زیادہ {{n}} حروف لکھیں۔
+forms.counter	{{count}} / {{max}}	{{count}} / {{max}}
+forms.nameInvalid	Use letters, spaces, hyphens or apostrophes.	صرف حروف، خالی جگہ، ہائفن یا apostrophe استعمال کریں۔
+forms.typeToConfirm	Type {{word}} to confirm	تصدیق کے لیے {{word}} لکھیں
+forms.email.label	Email address	ای میل ایڈریس
+forms.email.placeholder	name@example.com	name@example.com
+forms.email.invalid	Enter a valid email address.	درست ای میل ایڈریس لکھیں۔
+forms.email.taken	This email is already registered. Log in instead?	یہ ای میل پہلے سے رجسٹرڈ ہے۔ لاگ اِن کریں؟
+forms.password.label	Password	پاس ورڈ
+forms.password.placeholder	At least 8 characters	کم از کم 8 حروف
+forms.password.yours	Your password	آپ کا پاس ورڈ
+forms.newPassword.label	New password	نیا پاس ورڈ
+forms.currentPassword.label	Current password	موجودہ پاس ورڈ
+forms.confirmPassword.label	Confirm password	پاس ورڈ کی تصدیق
+forms.confirmPassword.placeholder	Re-enter your password	پاس ورڈ دوبارہ لکھیں
+forms.confirmPassword.mismatch	Passwords don't match.	پاس ورڈ ایک جیسے نہیں۔
+forms.firstName.label	First name	پہلا نام
+forms.firstName.placeholder	e.g. Ayesha	مثلاً عائشہ
+forms.firstName.helper	This is what people will see.	لوگ یہی نام دیکھیں گے۔
+forms.lastName.label	Last name	آخری نام
+forms.lastName.placeholder	e.g. Khan	مثلاً خان
+forms.username.label	Username	یوزر نیم
+forms.username.placeholder	e.g. ayesha.k	مثلاً ayesha.k
+forms.username.helper	Letters, numbers, dots and underscores.	حروف، ہندسے، نقطے اور انڈر سکور۔
+forms.username.invalid	Use 3–20 letters, numbers, dots or underscores.	3 سے 20 حروف، ہندسے، نقطے یا انڈر سکور استعمال کریں۔
+forms.username.taken	That username is taken.	یہ یوزر نیم لیا جا چکا ہے۔
+forms.username.free	Username is available.	یوزر نیم دستیاب ہے۔
+forms.dob.label	Date of birth	تاریخِ پیدائش
+forms.dob.placeholder	DD / MM / YYYY	DD / MM / YYYY
+forms.dob.helper	Only your age may be shown, never your birthday.	صرف عمر دکھائی جا سکتی ہے، تاریخِ پیدائش کبھی نہیں۔
+forms.dob.invalid	Enter a real date of birth.	درست تاریخِ پیدائش چنیں۔
+forms.dob.underage	You must be 18 or older.	آپ کی عمر 18 سال یا زیادہ ہونی چاہیے۔
+forms.gender.label	Gender	صنف
+forms.gender.placeholder	Select gender	صنف منتخب کریں
+forms.gender.helper	Used only for discovery preferences.	صرف دریافت کی ترجیحات کے لیے۔
+forms.pronouns.label	Pronouns	ضمیر
+forms.pronouns.placeholder	e.g. she/her	مثلاً she/her
+forms.bio.label	About you	اپنے بارے میں
+forms.bio.placeholder	Coffee lover, weekend hiker, always up for a good chat…	کافی کا شوقین، ویک اینڈ پر ہائیکنگ، اچھی گپ شپ کے لیے ہر وقت تیار…
+forms.bio.helper	Tell people what you enjoy.	بتائیں آپ کو کیا پسند ہے۔
+forms.occupation.label	What do you do?	آپ کیا کرتے ہیں؟
+forms.occupation.placeholder	e.g. Software developer	مثلاً سافٹ ویئر ڈویلپر
+forms.education.label	Education	تعلیم
+forms.education.placeholder	e.g. BS Computer Science	مثلاً BS کمپیوٹر سائنس
+forms.relationship.label	Status	ازدواجی حیثیت
+forms.relationship.placeholder	Select	منتخب کریں
+forms.relationship.visible	Show on my profile	میری پروفائل پر دکھائیں
+forms.hometown.label	Hometown	آبائی شہر
+forms.hometown.placeholder	e.g. Faisalabad	مثلاً فیصل آباد
+forms.country.label	Country	ملک
+forms.country.placeholder	Search your country	اپنا ملک تلاش کریں
+forms.city.label	City	شہر
+forms.city.placeholder	Search your city	اپنا شہر تلاش کریں
+forms.city.helper	Choose your country first.	پہلے ملک منتخب کریں۔
+forms.area.label	Area	علاقہ
+forms.area.placeholder	e.g. Peoples Colony	مثلاً پیپلز کالونی
+forms.address.label	Home address	گھر کا پتہ
+forms.address.placeholder	Street, building, area	گلی، عمارت، علاقہ
+forms.address.helper	Private. Never shown to anyone.	نجی ہے۔ کسی کو نہیں دکھایا جاتا۔
+forms.distance.label	Preferred distance	ترجیحی فاصلہ
+forms.distance.helper	People within this distance.	اس فاصلے کے اندر موجود لوگ۔
+forms.distance.value	{{km}} km	{{km}} کلومیٹر
+forms.interestSearch.placeholder	Search interests, e.g. hiking	دلچسپیاں تلاش کریں، مثلاً ہائیکنگ
+forms.interestFree.label	Something you're weirdly into	کوئی انوکھا شوق
+forms.interestFree.placeholder	e.g. restoring vintage cameras	مثلاً پرانے کیمرے مرمت کرنا
+forms.activities.label	What do you like doing?	آپ کو کیا کرنا پسند ہے؟
+forms.indoorOutdoor.label	Where do you prefer?	آپ کو کہاں پسند ہے؟
+forms.weekend.label	Typical weekend	عام ویک اینڈ
+forms.weekend.placeholder	e.g. Gym in the morning, friends in the evening	مثلاً صبح جم، شام کو دوست
+forms.meetups.label	Preferred meetups	پسندیدہ ملاقاتیں
+forms.availability.label	When are you free?	آپ کب فارغ ہوتے ہیں؟
+forms.professional.label	Work interests	پیشہ ورانہ دلچسپیاں
+forms.professional.placeholder	e.g. Startups, AI, design	مثلاً اسٹارٹ اپس، AI، ڈیزائن
+forms.languages.label	Languages you speak	آپ کون سی زبانیں بولتے ہیں
+forms.languages.add	Add a language	زبان شامل کریں
+forms.languages.placeholder	Search languages	زبانیں تلاش کریں
+forms.vibe.label	Your vibe	آپ کا مزاج
+forms.vibe.quiet	Quiet	پرسکون
+forms.vibe.lively	Lively	زندہ دل
+forms.smoking.label	Smoking	سگریٹ نوشی
+forms.drinking.label	Drinking	شراب نوشی
+forms.ageRange.label	Preferred age range	ترجیحی عمر کی حد
+forms.genderPref.label	Show me	مجھے دکھائیں
+forms.preferredInterests.label	Prioritize people into	ان شوق والوں کو ترجیح دیں
+forms.requests.label	Connection requests	کنکشن کی درخواستیں
+forms.discoverable.label	Show me in Discover	مجھے Discover میں دکھائیں
+forms.distanceVisibility.label	Show my distance	میرا فاصلہ دکھائیں
+forms.profileVisibility.label	Who can see my profile	میری پروفائل کون دیکھ سکتا ہے
+forms.messages.label	Messages	پیغامات
+forms.followers.label	Followers	فالوورز
+forms.online.label	Show when I'm online	میرا آن لائن ہونا دکھائیں
+forms.lastSeen.label	Show last seen	آخری بار کب دیکھا گیا دکھائیں
+options.gender.man	Man	مرد
+options.gender.woman	Woman	خاتون
+options.gender.non_binary	Non-binary	نان بائنری
+options.gender.undisclosed	Prefer not to say	بتانا نہیں چاہتا
+options.genderPref.everyone	Everyone	سب
+options.genderPref.man	Men	مرد
+options.genderPref.woman	Women	خواتین
+options.genderPref.non_binary	Non-binary	نان بائنری
+options.relationship.single	Single	غیر شادی شدہ
+options.relationship.in_relationship	In a relationship	تعلق میں
+options.relationship.married	Married	شادی شدہ
+options.relationship.undisclosed	Prefer not to say	بتانا نہیں چاہتا
+options.indoor.indoor	Indoor	گھر کے اندر
+options.indoor.outdoor	Outdoor	باہر
+options.indoor.both	Both	دونوں
+options.habit.no	No	نہیں
+options.habit.sometimes	Sometimes	کبھی کبھار
+options.habit.yes	Yes	ہاں
+options.habit.undisclosed	Prefer not to say	بتانا نہیں چاہتا
+options.audience.everyone	Everyone	سب
+options.audience.friends_of_friends	Friends of friends	دوستوں کے دوست
+options.audience.friends	Friends	دوست
+options.audience.tribes	Tribe members	Tribe ممبران
+options.audience.hidden	Hidden	پوشیدہ
+options.audience.nobody	Nobody	کوئی نہیں
+options.audience.approval	Approval required	منظوری ضروری
+options.activity.hiking	Hiking	ہائیکنگ
+options.activity.board_games	Board games	بورڈ گیمز
+options.activity.cooking	Cooking	کھانا پکانا
+options.activity.football	Football	فٹبال
+options.activity.cricket	Cricket	کرکٹ
+options.activity.study	Study sessions	مل کر پڑھنا
+options.activity.road_trips	Road trips	سڑک کے سفر
+options.activity.gym	Gym	جم
+options.activity.cycling	Cycling	سائیکلنگ
+options.activity.movies	Movie nights	فلم نائٹ
+options.activity.photo_walks	Photo walks	فوٹو واک
+options.activity.volunteering	Volunteering	رضاکارانہ کام
+options.weekend.sports	Sports	کھیل
+options.weekend.family	Family time	خاندان کے ساتھ
+options.weekend.friends	Out with friends	دوستوں کے ساتھ باہر
+options.weekend.relaxing	Relaxing at home	گھر پر آرام
+options.weekend.exploring	Exploring the city	شہر گھومنا
+options.weekend.learning	Learning something	کچھ سیکھنا
+options.meetup.coffee	Coffee	کافی
+options.meetup.lunch	Lunch	دوپہر کا کھانا
+options.meetup.dinner	Dinner	رات کا کھانا
+options.meetup.study	Study	پڑھائی
+options.meetup.sports	Sports	کھیل
+options.meetup.networking	Networking	نیٹ ورکنگ
+options.meetup.casual	Casual	سادہ ملاقات
+options.work.startups	Startups	اسٹارٹ اپس
+options.work.ai	AI	AI
+options.work.design	Design	ڈیزائن
+options.work.marketing	Marketing	مارکیٹنگ
+options.work.finance	Finance	فنانس
+options.work.education	Education	تعلیم
+options.work.health	Health	صحت
+options.work.engineering	Engineering	انجینئرنگ
+options.proficiency.native	Native	مادری
+options.proficiency.fluent	Fluent	روانی سے
+options.proficiency.conversational	Conversational	بات چیت کی حد تک
+options.day.mon	Mon	پیر
+options.day.tue	Tue	منگل
+options.day.wed	Wed	بدھ
+options.day.thu	Thu	جمعرات
+options.day.fri	Fri	جمعہ
+options.day.sat	Sat	ہفتہ
+options.day.sun	Sun	اتوار
+options.slot.morning	Morning	صبح
+options.slot.afternoon	Afternoon	دوپہر
+options.slot.evening	Evening	شام
+options.slot.night	Night	رات
+auth.welcomeTitle	Find your tribe	اپنا حلقہ تلاش کریں
+auth.welcomeSub	Meet people nearby, make real friends and meet in real life.	قریب کے لوگوں سے ملیں، سچے دوست بنائیں اور حقیقت میں ملیں۔
+auth.featureDiscover	Discover people	لوگ دریافت کریں
+auth.featureMeet	Meet for real	حقیقت میں ملیں
+auth.featureSafe	Private and safe	نجی اور محفوظ
+auth.continueEmail	Create account with email	ای میل سے اکاؤنٹ بنائیں
+auth.continueGoogle	Continue with Google	Google سے جاری رکھیں
+auth.haveAccount	Already have an account? Log in	پہلے سے اکاؤنٹ ہے؟ لاگ اِن کریں
+auth.noAccount	New here? Create account	نئے ہیں؟ اکاؤنٹ بنائیں
+auth.signUpTitle	Create your account	اپنا اکاؤنٹ بنائیں
+auth.signUpSub	It takes a minute.	صرف ایک منٹ لگے گا۔
+auth.logInTitle	Welcome back	خوش آمدید
+auth.logInSub	Log in to {{app}}.	{{app}} میں لاگ اِن کریں۔
+auth.invalidCredentials	Incorrect email or password.	ای میل یا پاس ورڈ غلط ہے۔
+auth.forgot	Forgot password?	پاس ورڈ بھول گئے؟
+auth.forgotTitle	Reset your password	پاس ورڈ دوبارہ بنائیں
+auth.forgotSub	We'll email you a link to set a new one.	ہم نیا پاس ورڈ بنانے کا لنک ای میل کریں گے۔
+auth.sendLink	Send reset link	ری سیٹ لنک بھیجیں
+auth.checkInbox	Check your inbox	اپنا اِن باکس دیکھیں
+auth.checkInboxSub	If an account exists for {{email}}, a link is on its way.	اگر {{email}} کا اکاؤنٹ موجود ہے تو لنک بھیجا جا رہا ہے۔
+auth.verifySub	Enter the 6-digit code we sent to {{email}}, or open the link in that email.	{{email}} پر بھیجا گیا 6 ہندسوں کا کوڈ لکھیں، یا ای میل میں دیا لنک کھولیں۔
+auth.backToLogin	Back to log in	لاگ اِن پر واپس
+auth.resetTitle	Set a new password	نیا پاس ورڈ بنائیں
+auth.resetSub	Choose something you haven't used before.	ایسا پاس ورڈ چنیں جو پہلے استعمال نہ کیا ہو۔
+auth.resetCta	Save new password	نیا پاس ورڈ محفوظ کریں
+auth.resetDone	Password updated. Log in with your new one.	پاس ورڈ بدل گیا۔ نئے پاس ورڈ سے لاگ اِن کریں۔
+auth.resetExpired	That link has expired. Request a new one.	یہ لنک ختم ہو چکا ہے۔ نیا لنک منگوائیں۔
+auth.mustAccept	You must accept to continue.	جاری رکھنے کے لیے قبول کرنا ضروری ہے۔
+auth.notConfigured	{{provider}} sign-in isn't set up yet.	{{provider}} سائن اِن ابھی ترتیب نہیں دیا گیا۔
+auth.rateLimited	Too many attempts. Wait a few minutes and try again.	بہت زیادہ کوششیں۔ چند منٹ بعد دوبارہ کوشش کریں۔
+auth.wrongCurrent	Current password is incorrect.	موجودہ پاس ورڈ غلط ہے۔
+auth.samePassword	Choose a password different from your current one.	موجودہ سے مختلف پاس ورڈ چنیں۔
+auth.legal	Your exact location is never shown to anyone. 18+ only.	آپ کا درست مقام کسی کو نہیں دکھایا جاتا۔ صرف 18 سال سے اوپر۔
+auth.consentTitle	One last thing	ایک آخری بات
+auth.consentSub	Please read and accept these to use {{app}}.	{{app}} استعمال کرنے کے لیے انہیں پڑھ کر قبول کریں۔
+auth.acceptTerms	I accept the Terms of Service	میں سروس کی شرائط قبول کرتا ہوں
+auth.acceptPrivacy	I accept the Privacy Policy	میں پرائیویسی پالیسی قبول کرتا ہوں
+auth.acceptGuidelines	I accept the Community Guidelines	میں کمیونٹی گائیڈ لائنز قبول کرتا ہوں
+auth.read	Read	پڑھیں
+buttons.createAccount	Create account	اکاؤنٹ بنائیں
+buttons.logIn	Log in	لاگ اِن
+buttons.logOut	Log out	لاگ آؤٹ
+buttons.logOutAll	Log out on all devices	تمام آلات سے لاگ آؤٹ
+buttons.finish	Finish	مکمل کریں
+onboarding.step	Step {{n}} of {{total}}	مرحلہ {{n}} از {{total}}
+onboarding.basics.title	About you	آپ کے بارے میں
+onboarding.basics.sub	The basics people will see.	بنیادی معلومات جو لوگ دیکھیں گے۔
+onboarding.photos.title	Your photos	آپ کی تصاویر
+onboarding.photos.sub	Add at least 2 clear photos of your face.	اپنے چہرے کی کم از کم 2 واضح تصاویر شامل کریں۔
+onboarding.photos.count	{{count}} of {{max}} photos	{{max}} میں سے {{count}} تصاویر
+onboarding.photos.need	Add {{n}} more photo to continue.	جاری رکھنے کے لیے مزید {{n}} تصویر شامل کریں۔
+onboarding.selfie.title	Private verification selfie	نجی تصدیقی سیلفی
+onboarding.selfie.helper	Never shown to anyone. Used only to verify you.	کسی کو نہیں دکھائی جاتی۔ صرف تصدیق کے لیے۔
+onboarding.selfie.tips	Face the light, remove hats and sunglasses, look straight at the camera.	روشنی کی طرف رخ کریں، ٹوپی اور دھوپ کا چشمہ اتاریں، سیدھا کیمرے میں دیکھیں۔
+onboarding.selfie.take	Take selfie	سیلفی لیں
+onboarding.selfie.retake	Retake	دوبارہ لیں
+onboarding.selfie.submit	Submit for review	جائزے کے لیے بھیجیں
+onboarding.selfie.pending	Selfie under review	سیلفی زیرِ جائزہ ہے
+onboarding.selfie.approved	You're verified	آپ تصدیق شدہ ہیں
+onboarding.selfie.rejected	Selfie not accepted. Please retake it.	سیلفی قبول نہیں ہوئی۔ دوبارہ لیں۔
+onboarding.location.title	Where are you?	آپ کہاں ہیں؟
+onboarding.location.sub	Others only see your city and a rounded distance.	دوسرے صرف آپ کا شہر اور اندازاً فاصلہ دیکھتے ہیں۔
+onboarding.location.useCurrent	Use my current location	میرا موجودہ مقام استعمال کریں
+onboarding.location.saved	Location added (kept private).	مقام شامل ہو گیا (نجی رہے گا)۔
+onboarding.location.denied	Location permission is off. Choosing your city is enough.	مقام کی اجازت بند ہے۔ شہر منتخب کرنا کافی ہے۔
+onboarding.location.pinTitle	Adjust your pin	اپنی پن درست کریں
+onboarding.location.clear	Remove precise location	درست مقام ہٹائیں
+onboarding.interests.title	Your interests	آپ کی دلچسپیاں
+onboarding.interests.sub	Pick at least {{min}}, up to {{max}}.	کم از کم {{min}} اور زیادہ سے زیادہ {{max}} چنیں۔
+onboarding.interests.all	All	سب
+onboarding.lifestyle.title	Lifestyle and activities	طرزِ زندگی اور مشاغل
+onboarding.lifestyle.sub	Helps us suggest the right people.	اس سے ہم صحیح لوگ تجویز کر پاتے ہیں۔
+onboarding.preferences.title	Preferences and privacy	ترجیحات اور پرائیویسی
+onboarding.preferences.sub	You can change these any time.	آپ یہ کبھی بھی بدل سکتے ہیں۔
+onboarding.review.title	Review your profile	اپنی پروفائل دیکھیں
+onboarding.review.sub	This is how others will see you.	دوسرے آپ کو اسی طرح دیکھیں گے۔
+onboarding.review.missing	Complete these first: {{items}}	پہلے انہیں مکمل کریں: {{items}}
+onboarding.review.age	{{age}} years	{{age}} سال
+errors.invalid	Check this field and try again.	اس خانے کو چیک کر کے دوبارہ کوشش کریں۔
+errors.min_photos	Add at least 2 photos.	کم از کم 2 تصاویر شامل کریں۔
+errors.max_photos	You can add up to 6 photos.	آپ زیادہ سے زیادہ 6 تصاویر شامل کر سکتے ہیں۔
+errors.min_interests	Pick at least 3 interests.	کم از کم 3 دلچسپیاں چنیں۔
+errors.under_18	You must be 18 or older.	آپ کی عمر 18 سال یا زیادہ ہونی چاہیے۔
+errors.not_signed_in	Please log in again.	دوبارہ لاگ اِن کریں۔
+errors.consent_required	Accept the terms to continue.	جاری رکھنے کے لیے شرائط قبول کریں۔
+errors.incomplete	Some required details are still missing.	کچھ ضروری معلومات باقی ہیں۔
+home.title	Hi {{name}}	ہیلو {{name}}
+home.ready	Your profile is ready.	آپ کی پروفائل تیار ہے۔
+account.title	Account	اکاؤنٹ
+account.deactivate	Deactivate account	اکاؤنٹ غیر فعال کریں
+account.delete	Delete account	اکاؤنٹ حذف کریں
+restricted.suspendedTitle	Account restricted	اکاؤنٹ محدود ہے
+restricted.suspendedBody	Your account can't be used right now. Contact support if you think this is a mistake.	آپ کا اکاؤنٹ فی الحال استعمال نہیں ہو سکتا۔ اگر یہ غلطی ہے تو سپورٹ سے رابطہ کریں۔
+restricted.deactivatedTitle	Account deactivated	اکاؤنٹ غیر فعال ہے
+restricted.deactivatedBody	Your profile is hidden. Reactivate to continue.	آپ کی پروفائل چھپی ہوئی ہے۔ جاری رکھنے کے لیے دوبارہ فعال کریں۔
+restricted.reactivate	Reactivate account	اکاؤنٹ دوبارہ فعال کریں
+legal.terms.title	Terms of Service	سروس کی شرائط
+legal.terms.body	You must be 18 or older. Keep your account yours, treat people with respect and meet in public places. We may restrict accounts that break these terms. This draft needs review by a lawyer before public launch.	آپ کی عمر 18 سال یا زیادہ ہونی چاہیے۔ اپنا اکاؤنٹ صرف خود استعمال کریں، لوگوں کا احترام کریں اور عوامی جگہوں پر ملیں۔ ان شرائط کی خلاف ورزی پر اکاؤنٹ محدود ہو سکتا ہے۔ عوامی اجراء سے پہلے اس مسودے کا وکیل سے جائزہ ضروری ہے۔
+legal.privacy.title	Privacy Policy	پرائیویسی پالیسی
+legal.privacy.body	We store what you give us to run {{app}}: your account, profile, photos and, if you allow it, your location. Exact location, address, date of birth and verification selfies are never shown to other people. You can delete your account at any time. This draft needs review by a lawyer before public launch.	{{app}} چلانے کے لیے ہم آپ کا دیا ہوا ڈیٹا محفوظ کرتے ہیں: اکاؤنٹ، پروفائل، تصاویر اور اجازت دینے پر مقام۔ درست مقام، پتہ، تاریخِ پیدائش اور تصدیقی سیلفی دوسروں کو کبھی نہیں دکھائی جاتیں۔ آپ کسی بھی وقت اکاؤنٹ حذف کر سکتے ہیں۔ عوامی اجراء سے پہلے اس مسودے کا وکیل سے جائزہ ضروری ہے۔
+legal.guidelines.title	Community Guidelines	کمیونٹی گائیڈ لائنز
+legal.guidelines.body	Be yourself and be kind. No harassment, hate, sexual content, scams or fake profiles. Report anything that makes you feel unsafe. Meet first in public places.	جو ہیں وہی رہیں اور مہربان رہیں۔ ہراسانی، نفرت، جنسی مواد، دھوکہ دہی اور جعلی پروفائل ممنوع ہیں۔ جس چیز سے غیر محفوظ محسوس ہو اس کی رپورٹ کریں۔ پہلی ملاقات عوامی جگہ پر کریں۔
+uikit.title	UI kit	UI کٹ
+uikit.subtitle	Every component in its states.	ہر جز اپنی تمام حالتوں میں۔

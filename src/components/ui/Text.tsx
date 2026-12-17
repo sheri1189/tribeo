@@ -14,7 +14,7 @@ export type TextProps = RNTextProps & {
 export function Text({ variant = 'body', color = 'textPrimary', align, tabular, style, ...rest }: TextProps) {
   const lang = useLanguage((s) => s.language);
   const spec = typeScale[variant];
-  const arabic = lang === 'ar';
+  const arabic = lang === 'ur';
   const heavy = spec.font === 'headingBold' || spec.font === 'heading' || spec.font === 'bodySemi';
   // The Latin fonts have no Arabic glyphs, so Arabic uses the system font with a weight.
   const family = arabic ? undefined : fontFamily[spec.font];

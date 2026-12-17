@@ -40,7 +40,7 @@ export const toast = {
 
 const META: Record<ToastType, { icon: IconName; color: ColorToken }> = {
   success: { icon: 'success', color: 'success' },
-  info: { icon: 'info', color: 'info' },
+  info: { icon: 'info', color: 'secondary' },
   warning: { icon: 'warning', color: 'warning' },
   error: { icon: 'error', color: 'danger' },
 };

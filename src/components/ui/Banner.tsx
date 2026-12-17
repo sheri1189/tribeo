@@ -10,7 +10,7 @@ import { Text } from './Text';
 export type BannerProps = { tone?: 'info' | 'success' | 'warning' | 'error' | 'offline'; message: string; testID?: string };
 
 const TONES: Record<NonNullable<BannerProps['tone']>, { icon: IconName; color: ColorToken; bg: string }> = {
-  info: { icon: 'info', color: 'blush', bg: colors.primaryFaint },
+  info: { icon: 'info', color: 'secondary', bg: colors.primaryFaint },
   success: { icon: 'success', color: 'success', bg: colors.successSoft },
   warning: { icon: 'warning', color: 'warning', bg: colors.warningSoft },
   error: { icon: 'error', color: 'danger', bg: colors.dangerSoft },

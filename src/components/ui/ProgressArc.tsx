@@ -6,7 +6,7 @@ import { colors } from '@/theme/colors';
 
 export type ProgressArcProps = { progress: number; size?: number; stroke?: number; children?: React.ReactNode; label?: string; testID?: string };
 
-/** Day-N progress arc (270° sweep) used for the Day-30 unlock and the voice recorder ring. */
+/** 270° progress arc (voice recorder ring). */
 export function ProgressArc({ progress, size = 120, stroke = 8, children, label, testID = 'progress-arc' }: ProgressArcProps) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;

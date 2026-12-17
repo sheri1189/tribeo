@@ -5,7 +5,7 @@ import { AuthLayout } from '@/features/auth/AuthLayout';
 import { FormField } from '@/components/ui/FormField';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { PasswordStrength } from '@/components/ui/PasswordStrength';
-import { Checkbox } from '@/components/ui/Checkbox';
+import { ConsentCheckbox } from '@/features/auth/ConsentCheckbox';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
 import { toast } from '@/components/ui/Toast';
@@ -21,9 +21,9 @@ export default function SignUp() {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const form = useAppForm<SignUpValues>(signUpSchema, {
-    defaultValues: { firstName: '', email: '', password: '', confirmPassword: '', terms: false as never, privacy: false as never, guidelines: false as never },
+    defaultValues: { email: '', password: '', confirmPassword: '', terms: false as never, privacy: false as never, guidelines: false as never },
   });
-  const chain = useFormChain(['firstName', 'email', 'password', 'confirmPassword']);
+  const chain = useFormChain(['email', 'password', 'confirmPassword']);
   const password = form.watch('password');
 
   const submit = form.handleSubmit(async (v) => {
@@ -36,10 +36,9 @@ export default function SignUp() {
       return;
     }
     if (r.data.needsConfirmation) {
-      toast.info(t('auth.checkEmailConfirm'));
-      router.replace('/(auth)/sign-in');
+      router.replace({ pathname: '/(auth)/verify-email', params: { email: v.email } });
     }
-    // With a session the root router continues to the age gate automatically.
+    // With a session the root router continues to onboarding automatically.
   }, chain.onInvalid);
 
   return (
@@ -49,7 +48,6 @@ export default function SignUp() {
       testID="screen-sign-up"
       footer={<Button leadingIcon="userAdd" title={t('buttons.createAccount')} loading={busy} onPress={submit} testID="btn-submit" />}
     >
-      <FormField control={form.control} name="firstName" label={t('forms.firstName.label')} placeholder={t('forms.firstName.placeholder')} helper={t('forms.firstName.helper')} icon="name" autoCapitalize="words" autoComplete="given-name" textContentType="givenName" {...chain.props('firstName')} />
       <FormField control={form.control} name="email" label={t('forms.email.label')} placeholder={t('forms.email.placeholder')} icon="email" keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="emailAddress" autoCorrect={false} normalize={(v) => v.trim().toLowerCase()} {...chain.props('email')} />
       <FormField control={form.control} name="password" component={PasswordInput} mode="new" autoComplete="new-password" textContentType="newPassword" {...chain.props('password')} />
       <PasswordStrength password={password} />
@@ -60,7 +58,7 @@ export default function SignUp() {
           control={form.control}
           name={k}
           render={({ field, fieldState }) => (
-            <Checkbox testID={`check-${k}`} checked={!!field.value} onChange={(v) => field.onChange(v as never)} label={t(k === 'terms' ? 'auth.acceptTerms' : k === 'privacy' ? 'auth.acceptPrivacy' : 'auth.acceptGuidelines')} error={fieldState.error?.message} />
+            <ConsentCheckbox doc={k} checked={!!field.value} onChange={(v) => field.onChange(v as never)} error={fieldState.error?.message} />
           )}
         />
       ))}

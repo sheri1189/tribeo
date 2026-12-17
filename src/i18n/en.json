@@ -1,875 +1,520 @@
 {
   "common": {
-    "continue": "Continue",
-    "back": "Back",
-    "next": "Next",
-    "done": "Done",
     "cancel": "Cancel",
-    "save": "Save",
-    "retry": "Try again",
-    "close": "Close",
     "confirm": "Confirm",
+    "done": "Done",
+    "save": "Save",
+    "next": "Next",
+    "back": "Back",
     "skip": "Skip for now",
     "edit": "Edit",
-    "delete": "Delete",
     "send": "Send",
-    "loading": "Loading…",
     "search": "Search",
-    "clear": "Clear",
-    "noMatches": "No matches",
-    "optional": "Optional",
+    "retry": "Try again",
+    "loading": "Loading…",
     "or": "or",
-    "yes": "Yes",
-    "no": "No",
-    "later": "Later",
-    "selected": "{{count}} of {{max}} selected",
-    "offline": "You're offline. Some things may be out of date.",
-    "offlineSaved": "No connection. Your answer is saved and will send when you're back online.",
-    "genericError": "Something went wrong. Please try again.",
-    "errorTitle": "That didn't work",
-    "emptyTitle": "Nothing here yet",
     "language": "Language",
-    "settings": "Settings",
-    "late": "late",
-    "you": "You",
-    "today": "Today",
-    "day": "Day {{n}}",
-    "pull": "Pull to refresh",
-    "copied": "Copied",
-    "any": "Any"
-  },
-  "tabs": {
-    "circle": "Circle",
-    "today": "Today",
-    "thread": "Thread",
-    "season": "Journey",
-    "me": "Me"
+    "noMatches": "No matches",
+    "selected": "{{count}} of {{max}} selected",
+    "offline": "You're offline. Check your connection and try again.",
+    "genericError": "Something went wrong. Please try again.",
+    "errorTitle": "Something went wrong",
+    "optional": "{{label}} (optional)",
+    "required": "{{label}} *",
+    "add": "Add",
+    "remove": "Remove"
   },
   "a11y": {
-    "showPassword": "Show password",
-    "hidePassword": "Hide password",
-    "clearField": "Clear text",
     "back": "Go back",
     "close": "Close",
-    "openMenu": "Open menu",
+    "clearField": "Clear field",
+    "discard": "Discard recording",
     "dismissToast": "Dismiss message",
-    "selectCountry": "Select country code",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "otpDigit": "Digit {{n}} of {{total}}",
     "play": "Play",
     "pause": "Pause",
-    "record": "Start recording",
+    "record": "Record",
     "stopRecording": "Stop recording",
-    "discard": "Discard recording",
-    "send": "Send"
+    "removeItem": "Remove {{name}}"
+  },
+  "state": {
+    "offlineTitle": "You're offline",
+    "offlineBody": "We'll refresh as soon as you're back."
+  },
+  "theme": {
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "otp": {
+    "resend": "Resend email",
+    "resendIn": "Resend in {{s}}s",
+    "wrong": "That code didn't match. Check the latest email.",
+    "verified": "Email verified",
+    "changeNumber": "Change email"
+  },
+  "password": {
+    "reqLength": "At least 8 characters",
+    "reqLetter": "At least one letter",
+    "reqNumber": "At least one number",
+    "tooShort": "Too short",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    }
+  },
+  "photo": {
+    "add": "Add photo",
+    "camera": "Take a photo",
+    "change": "Change photo",
+    "denied": "Allow camera or photo access in Settings.",
+    "gallery": "Choose from gallery",
+    "remove": "Remove photo",
+    "uploading": "Uploading…",
+    "badType": "That file type isn't supported.",
+    "tooLarge": "Photo is too large (max 8 MB).",
+    "makeMain": "Set as main photo",
+    "moveLeft": "Move earlier",
+    "moveRight": "Move later",
+    "main": "Main"
+  },
+  "voice": {
+    "deniedTitle": "Microphone is off",
+    "deniedBody": "Allow microphone access to record.",
+    "openSettings": "Open settings",
+    "recording": "Recording",
+    "tapToRecord": "Tap to record (up to {{max}}s)"
   },
   "forms": {
-    "firstName": {
-      "label": "First name",
-      "placeholder": "e.g. Emily",
-      "helper": "This is what your Circle will call you."
-    },
+    "required": "This field is required.",
+    "tooShort": "Use at least {{n}} characters.",
+    "tooLong": "Use at most {{n}} characters.",
+    "counter": "{{count}} / {{max}}",
+    "nameInvalid": "Use letters, spaces, hyphens or apostrophes.",
+    "typeToConfirm": "Type {{word}} to confirm",
     "email": {
       "label": "Email address",
       "placeholder": "name@example.com",
       "invalid": "Enter a valid email address.",
       "taken": "This email is already registered. Log in instead?"
     },
-    "phone": {
-      "label": "Mobile number",
-      "placeholder": "201 555 0123",
-      "helper": "We'll send a 6-digit code. Standard rates may apply.",
-      "invalid": "Enter a valid mobile number for the selected country."
-    },
     "password": {
       "label": "Password",
       "placeholder": "At least 8 characters",
-      "required": "Enter your password."
+      "yours": "Your password"
+    },
+    "newPassword": {
+      "label": "New password"
+    },
+    "currentPassword": {
+      "label": "Current password"
     },
     "confirmPassword": {
       "label": "Confirm password",
       "placeholder": "Re-enter your password",
-      "mismatch": "Passwords don't match.",
-      "match": "Passwords match."
+      "mismatch": "Passwords don't match."
     },
-    "currentPassword": {
-      "label": "Current password",
-      "placeholder": "Your current password"
+    "firstName": {
+      "label": "First name",
+      "placeholder": "e.g. Ayesha",
+      "helper": "This is what people will see."
     },
-    "newPassword": {
-      "label": "New password",
-      "placeholder": "At least 8 characters"
+    "lastName": {
+      "label": "Last name",
+      "placeholder": "e.g. Khan"
+    },
+    "username": {
+      "label": "Username",
+      "placeholder": "e.g. ayesha.k",
+      "helper": "Letters, numbers, dots and underscores.",
+      "invalid": "Use 3–20 letters, numbers, dots or underscores.",
+      "taken": "That username is taken.",
+      "free": "Username is available."
     },
     "dob": {
       "label": "Date of birth",
       "placeholder": "DD / MM / YYYY",
-      "helper": "You must be 18 or older. Never shown to others.",
-      "underage": "You must be 18 or older to join CircleSync.",
-      "invalid": "Enter a valid date of birth."
+      "helper": "Only your age may be shown, never your birthday.",
+      "invalid": "Enter a real date of birth.",
+      "underage": "You must be 18 or older."
+    },
+    "gender": {
+      "label": "Gender",
+      "placeholder": "Select gender",
+      "helper": "Used only for discovery preferences."
+    },
+    "pronouns": {
+      "label": "Pronouns",
+      "placeholder": "e.g. she/her"
+    },
+    "bio": {
+      "label": "About you",
+      "placeholder": "Coffee lover, weekend hiker, always up for a good chat…",
+      "helper": "Tell people what you enjoy."
+    },
+    "occupation": {
+      "label": "What do you do?",
+      "placeholder": "e.g. Software developer"
+    },
+    "education": {
+      "label": "Education",
+      "placeholder": "e.g. BS Computer Science"
+    },
+    "relationship": {
+      "label": "Status",
+      "placeholder": "Select",
+      "visible": "Show on my profile"
+    },
+    "hometown": {
+      "label": "Hometown",
+      "placeholder": "e.g. Faisalabad"
+    },
+    "country": {
+      "label": "Country",
+      "placeholder": "Search your country"
     },
     "city": {
       "label": "City",
       "placeholder": "Search your city",
-      "helper": "Circles are formed within one city."
+      "helper": "Choose your country first."
+    },
+    "area": {
+      "label": "Area",
+      "placeholder": "e.g. Peoples Colony"
+    },
+    "address": {
+      "label": "Home address",
+      "placeholder": "Street, building, area",
+      "helper": "Private. Never shown to anyone."
+    },
+    "distance": {
+      "label": "Preferred distance",
+      "helper": "People within this distance.",
+      "value": "{{km}} km"
     },
     "interestSearch": {
       "placeholder": "Search interests, e.g. hiking"
     },
     "interestFree": {
       "label": "Something you're weirdly into",
-      "placeholder": "e.g. restoring vintage cameras",
-      "helper": "Optional. Helps us find your people."
+      "placeholder": "e.g. restoring vintage cameras"
     },
-    "answer": {
-      "label": "Your answer",
-      "placeholder": "Share your thoughts…"
+    "activities": {
+      "label": "What do you like doing?"
     },
-    "message": {
-      "placeholder": "Say something to your Circle…"
+    "indoorOutdoor": {
+      "label": "Where do you prefer?"
     },
-    "appreciation": {
-      "placeholder": "Tell {{name}} what you liked…",
-      "helper": "Private — only {{name}} will see this."
+    "weekend": {
+      "label": "Typical weekend",
+      "placeholder": "e.g. Gym in the morning, friends in the evening"
     },
-    "reportDetails": {
-      "label": "Details",
-      "placeholder": "Tell us what happened (optional)",
-      "helper": "Our team reviews every report."
+    "meetups": {
+      "label": "Preferred meetups"
     },
-    "contactName": {
-      "label": "Name",
-      "placeholder": "e.g. Mom"
+    "availability": {
+      "label": "When are you free?"
     },
-    "contactPhone": {
-      "label": "Phone",
-      "placeholder": "201 555 0123",
-      "helper": "We'll only alert them if you press SOS."
+    "professional": {
+      "label": "Work interests",
+      "placeholder": "e.g. Startups, AI, design"
     },
-    "selfie": {
-      "helper": "Take a clear selfie in good light. This is never shown to anyone."
+    "languages": {
+      "label": "Languages you speak",
+      "add": "Add a language",
+      "placeholder": "Search languages"
     },
-    "required": "This field is required.",
-    "tooShort": "Use at least {{n}} characters.",
-    "tooLong": "Use at most {{n}} characters.",
-    "nameInvalid": "Use 2–30 letters. Spaces, hyphens and apostrophes are fine.",
-    "counter": "{{count}} / {{max}}",
-    "typeToConfirm": "Type {{word}} to confirm"
+    "vibe": {
+      "label": "Your vibe",
+      "quiet": "Quiet",
+      "lively": "Lively"
+    },
+    "smoking": {
+      "label": "Smoking"
+    },
+    "drinking": {
+      "label": "Drinking"
+    },
+    "ageRange": {
+      "label": "Preferred age range"
+    },
+    "genderPref": {
+      "label": "Show me"
+    },
+    "preferredInterests": {
+      "label": "Prioritize people into"
+    },
+    "requests": {
+      "label": "Connection requests"
+    },
+    "discoverable": {
+      "label": "Show me in Discover"
+    },
+    "distanceVisibility": {
+      "label": "Show my distance"
+    },
+    "profileVisibility": {
+      "label": "Who can see my profile"
+    },
+    "messages": {
+      "label": "Messages"
+    },
+    "followers": {
+      "label": "Followers"
+    },
+    "online": {
+      "label": "Show when I'm online"
+    },
+    "lastSeen": {
+      "label": "Show last seen"
+    }
   },
-  "password": {
-    "reqLength": "At least 8 characters",
-    "reqLetter": "One letter",
-    "reqNumber": "One number",
-    "strength": {
-      "weak": "Weak",
-      "fair": "Fair",
-      "good": "Good",
-      "strong": "Strong"
+  "options": {
+    "gender": {
+      "man": "Man",
+      "woman": "Woman",
+      "non_binary": "Non-binary",
+      "undisclosed": "Prefer not to say"
     },
-    "tooShort": "Use at least 8 characters.",
-    "needLetter": "Include at least one letter.",
-    "needNumber": "Include at least one number."
+    "genderPref": {
+      "everyone": "Everyone",
+      "man": "Men",
+      "woman": "Women",
+      "non_binary": "Non-binary"
+    },
+    "relationship": {
+      "single": "Single",
+      "in_relationship": "In a relationship",
+      "married": "Married",
+      "undisclosed": "Prefer not to say"
+    },
+    "indoor": {
+      "indoor": "Indoor",
+      "outdoor": "Outdoor",
+      "both": "Both"
+    },
+    "habit": {
+      "no": "No",
+      "sometimes": "Sometimes",
+      "yes": "Yes",
+      "undisclosed": "Prefer not to say"
+    },
+    "audience": {
+      "everyone": "Everyone",
+      "friends_of_friends": "Friends of friends",
+      "friends": "Friends",
+      "tribes": "Tribe members",
+      "hidden": "Hidden",
+      "nobody": "Nobody",
+      "approval": "Approval required"
+    },
+    "activity": {
+      "hiking": "Hiking",
+      "board_games": "Board games",
+      "cooking": "Cooking",
+      "football": "Football",
+      "cricket": "Cricket",
+      "study": "Study sessions",
+      "road_trips": "Road trips",
+      "gym": "Gym",
+      "cycling": "Cycling",
+      "movies": "Movie nights",
+      "photo_walks": "Photo walks",
+      "volunteering": "Volunteering"
+    },
+    "weekend": {
+      "sports": "Sports",
+      "family": "Family time",
+      "friends": "Out with friends",
+      "relaxing": "Relaxing at home",
+      "exploring": "Exploring the city",
+      "learning": "Learning something"
+    },
+    "meetup": {
+      "coffee": "Coffee",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "study": "Study",
+      "sports": "Sports",
+      "networking": "Networking",
+      "casual": "Casual"
+    },
+    "work": {
+      "startups": "Startups",
+      "ai": "AI",
+      "design": "Design",
+      "marketing": "Marketing",
+      "finance": "Finance",
+      "education": "Education",
+      "health": "Health",
+      "engineering": "Engineering"
+    },
+    "proficiency": {
+      "native": "Native",
+      "fluent": "Fluent",
+      "conversational": "Conversational"
+    },
+    "day": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "slot": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "night": "Night"
+    }
   },
-  "otp": {
-    "title": "Enter the 6-digit code",
-    "sentTo": "We sent a code to {{phone}}",
-    "resendIn": "Resend code in {{s}}s",
-    "resend": "Resend code",
-    "changeNumber": "Change number",
-    "wrong": "That code didn't match. Try again or request a new one.",
-    "verified": "Verified"
+  "auth": {
+    "welcomeTitle": "Find your tribe",
+    "welcomeSub": "Meet people nearby, make real friends and meet in real life.",
+    "featureDiscover": "Discover people",
+    "featureMeet": "Meet for real",
+    "featureSafe": "Private and safe",
+    "continueEmail": "Create account with email",
+    "continueGoogle": "Continue with Google",
+    "haveAccount": "Already have an account? Log in",
+    "noAccount": "New here? Create account",
+    "signUpTitle": "Create your account",
+    "signUpSub": "It takes a minute.",
+    "logInTitle": "Welcome back",
+    "logInSub": "Log in to {{app}}.",
+    "invalidCredentials": "Incorrect email or password.",
+    "forgot": "Forgot password?",
+    "forgotTitle": "Reset your password",
+    "forgotSub": "We'll email you a link to set a new one.",
+    "sendLink": "Send reset link",
+    "checkInbox": "Check your inbox",
+    "checkInboxSub": "If an account exists for {{email}}, a link is on its way.",
+    "verifySub": "Enter the 6-digit code we sent to {{email}}, or open the link in that email.",
+    "backToLogin": "Back to log in",
+    "resetTitle": "Set a new password",
+    "resetSub": "Choose something you haven't used before.",
+    "resetCta": "Save new password",
+    "resetDone": "Password updated. Log in with your new one.",
+    "resetExpired": "That link has expired. Request a new one.",
+    "mustAccept": "You must accept to continue.",
+    "notConfigured": "{{provider}} sign-in isn't set up yet.",
+    "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+    "wrongCurrent": "Current password is incorrect.",
+    "samePassword": "Choose a password different from your current one.",
+    "legal": "Your exact location is never shown to anyone. 18+ only.",
+    "consentTitle": "One last thing",
+    "consentSub": "Please read and accept these to use {{app}}.",
+    "acceptTerms": "I accept the Terms of Service",
+    "acceptPrivacy": "I accept the Privacy Policy",
+    "acceptGuidelines": "I accept the Community Guidelines",
+    "read": "Read"
   },
   "buttons": {
     "createAccount": "Create account",
     "logIn": "Log in",
     "logOut": "Log out",
-    "getStarted": "Find my Circle"
+    "logOutAll": "Log out on all devices",
+    "finish": "Finish"
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}",
+    "basics": {
+      "title": "About you",
+      "sub": "The basics people will see."
+    },
+    "photos": {
+      "title": "Your photos",
+      "sub": "Add at least 2 clear photos of your face.",
+      "count": "{{count}} of {{max}} photos",
+      "need": "Add {{n}} more photo to continue."
+    },
+    "selfie": {
+      "title": "Private verification selfie",
+      "helper": "Never shown to anyone. Used only to verify you.",
+      "tips": "Face the light, remove hats and sunglasses, look straight at the camera.",
+      "take": "Take selfie",
+      "retake": "Retake",
+      "submit": "Submit for review",
+      "pending": "Selfie under review",
+      "approved": "You're verified",
+      "rejected": "Selfie not accepted. Please retake it."
+    },
+    "location": {
+      "title": "Where are you?",
+      "sub": "Others only see your city and a rounded distance.",
+      "useCurrent": "Use my current location",
+      "saved": "Location added (kept private).",
+      "denied": "Location permission is off. Choosing your city is enough.",
+      "pinTitle": "Adjust your pin",
+      "clear": "Remove precise location"
+    },
+    "interests": {
+      "title": "Your interests",
+      "sub": "Pick at least {{min}}, up to {{max}}.",
+      "all": "All"
+    },
+    "lifestyle": {
+      "title": "Lifestyle and activities",
+      "sub": "Helps us suggest the right people."
+    },
+    "preferences": {
+      "title": "Preferences and privacy",
+      "sub": "You can change these any time."
+    },
+    "review": {
+      "title": "Review your profile",
+      "sub": "This is how others will see you.",
+      "missing": "Complete these first: {{items}}",
+      "age": "{{age}} years"
+    }
+  },
+  "errors": {
+    "invalid": "Check this field and try again.",
+    "min_photos": "Add at least 2 photos.",
+    "max_photos": "You can add up to 6 photos.",
+    "min_interests": "Pick at least 3 interests.",
+    "under_18": "You must be 18 or older.",
+    "not_signed_in": "Please log in again.",
+    "consent_required": "Accept the terms to continue.",
+    "incomplete": "Some required details are still missing."
+  },
+  "home": {
+    "title": "Hi {{name}}",
+    "ready": "Your profile is ready."
+  },
+  "account": {
+    "title": "Account",
+    "deactivate": "Deactivate account",
+    "delete": "Delete account"
+  },
+  "restricted": {
+    "suspendedTitle": "Account restricted",
+    "suspendedBody": "Your account can't be used right now. Contact support if you think this is a mistake.",
+    "deactivatedTitle": "Account deactivated",
+    "deactivatedBody": "Your profile is hidden. Reactivate to continue.",
+    "reactivate": "Reactivate account"
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms of Service",
+      "body": "You must be 18 or older. Keep your account yours, treat people with respect and meet in public places. We may restrict accounts that break these terms. This draft needs review by a lawyer before public launch."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "body": "We store what you give us to run {{app}}: your account, profile, photos and, if you allow it, your location. Exact location, address, date of birth and verification selfies are never shown to other people. You can delete your account at any time. This draft needs review by a lawyer before public launch."
+    },
+    "guidelines": {
+      "title": "Community Guidelines",
+      "body": "Be yourself and be kind. No harassment, hate, sexual content, scams or fake profiles. Report anything that makes you feel unsafe. Meet first in public places."
+    }
   },
   "uikit": {
-    "title": "UI Kit",
-    "subtitle": "Every component in every state — visual QA reference."
-  },
-  "answers": {
-    "lockedAnswered": "Answered — answer to unlock",
-    "lockedWaiting": "Waiting for their answer",
-    "appreciate": "Appreciate",
-    "appreciated": "Appreciated"
-  },
-  "prompt": {
-    "hostYou": "You're today's Host",
-    "hostBy": "Today's question from {{name}}"
-  },
-  "voice": {
-    "deniedTitle": "Microphone access is off",
-    "deniedBody": "Allow microphone access in Settings to record a voice note.",
-    "openSettings": "Open Settings",
-    "recording": "Recording",
-    "tapToRecord": "Tap to record · up to {{max}}s"
-  },
-  "photo": {
-    "add": "Add a photo",
-    "change": "Change photo",
-    "camera": "Take a photo",
-    "gallery": "Choose from gallery",
-    "remove": "Remove photo",
-    "uploading": "Uploading…",
-    "denied": "Photo access is off. Allow it in Settings."
-  },
-  "state": {
-    "offlineTitle": "You're offline",
-    "offlineBody": "Check your connection and try again. Anything you saved will send when you're back.",
-    "noCircleTitle": "Your Circle isn't ready yet",
-    "noCircleBody": "Once your Circle forms, this is where your day happens."
-  },
-  "auth": {
-    "welcomeTitle": "Six people. One Circle. Thirty days.",
-    "welcomeSub": "Meet a small group matched to you, one daily question at a time — then meet for real.",
-    "continueEmail": "Continue with email",
-    "continueGoogle": "Continue with Google",
-    "legal": "By continuing you agree to our Terms, Privacy Policy and Community Guidelines.",
-    "notConfigured": "{{provider}} sign-in isn't set up yet. Use email or phone for now.",
-    "slide1Title": "Matched, not swiped",
-    "slide1Body": "We form a Circle of six people in your city who genuinely fit — no profiles to browse.",
-    "slide2Title": "One question a day",
-    "slide2Body": "Answer first, then see what everyone else said. Real conversations start slowly.",
-    "slide3Title": "Meet when it's earned",
-    "slide3Body": "Faces and photos open up over 30 days. Then a Season of café meet-ups.",
-    "signUpTitle": "Create your account",
-    "signUpSub": "It takes about a minute. You can finish your profile next.",
-    "logInTitle": "Welcome back",
-    "logInSub": "Log in to rejoin your Circle.",
-    "forgot": "Forgot password?",
-    "noAccount": "New here? Create account",
-    "haveAccount": "Already have an account? Log in",
-    "mustAccept": "Please accept to continue.",
-    "acceptTerms": "I accept the Terms of Service",
-    "acceptPrivacy": "I accept the Privacy Policy",
-    "acceptGuidelines": "I agree to the Community Guidelines",
-    "samePassword": "Choose a password you haven't used here before.",
-    "invalidCredentials": "Incorrect email or password.",
-    "forgotTitle": "Reset your password",
-    "forgotSub": "Enter your email and we'll send you a link to choose a new password.",
-    "sendLink": "Send reset link",
-    "checkInbox": "Check your inbox",
-    "checkInboxSub": "If {{email}} has an account, a reset link is on its way. It may take a minute.",
-    "backToLogin": "Back to log in",
-    "resetTitle": "Choose a new password",
-    "resetSub": "Pick something you haven't used before.",
-    "resetCta": "Update password",
-    "resetDone": "Password updated. You're all set.",
-    "resetExpired": "This reset link has expired. Request a new one.",
-    "ageTitle": "When were you born?",
-    "ageSub": "CircleSync is for adults. Your date of birth is never shown to anyone.",
-    "ageCta": "Confirm",
-    "termsTitle": "A few ground rules",
-    "termsSub": "Circles only work when everyone feels safe. Please read and accept each one.",
-    "termsCta": "Accept and continue",
-    "termsBody": "Be kind and honest. No sharing phone numbers, social handles or links in your first 30 days. No harassment, hate, or pressure. Everyone is verified; reports are reviewed by people.",
-    "verifyTitle": "Quick selfie check",
-    "verifySub": "Take a clear selfie in good light. This is never shown to anyone.",
-    "tipLight": "Face a window or lamp",
-    "tipFace": "Remove sunglasses and hats",
-    "tipAlone": "Just you in the frame",
-    "takeSelfie": "Take selfie",
-    "retake": "Retake",
-    "submitSelfie": "Submit for review",
-    "selfieDenied": "Camera access is needed for the selfie check.",
-    "openSettings": "Open settings",
-    "underReviewTitle": "Under review",
-    "underReviewSub": "We're checking your selfie. This usually takes a few minutes — we'll notify you.",
-    "checkAgain": "Check again",
-    "verifiedTitle": "You're verified",
-    "rejectedTitle": "Let's try that again",
-    "rejectedSub": "The selfie wasn't clear enough. Please retake it in good light.",
-    "signOutAll": "Sign out of all devices",
-    "signOutAllConfirm": "Sign out everywhere?",
-    "signOutAllBody": "You'll need to log in again on every device.",
-    "deleteAccount": "Delete account",
-    "deleteAccountTitle": "Delete your account?",
-    "deleteAccountBody": "This permanently deletes your profile and removes you from your Circle. This can't be undone.",
-    "deleteWord": "DELETE",
-    "changePassword": "Change password",
-    "passwordChanged": "Password updated.",
-    "wrongCurrent": "Your current password is incorrect.",
-    "checkEmailConfirm": "Check your email to confirm your account, then log in.",
-    "rateLimited": "Too many attempts. Please wait a minute and try again.",
-    "featureMatch": "Matched for you",
-    "featureDaily": "One question a day",
-    "featureSafe": "Verified and safe"
-  },
-  "onb": {
-    "step": "Step {{n}} of {{total}}",
-    "saved": "Saved",
-    "resume": "Welcome back — picking up where you left off.",
-    "basicsTitle": "The basics",
-    "basicsSub": "Just enough for your Circle to say hello.",
-    "languages": "Languages you speak",
-    "pronouns": "Pronouns",
-    "pronounsPlaceholder": "e.g. she/her",
-    "gender": "I am",
-    "woman": "Woman",
-    "man": "Man",
-    "nonBinary": "Non-binary",
-    "preferNot": "Prefer not to say",
-    "avatarTitle": "Pick your avatar",
-    "avatarSub": "Your real photo stays private until Day 10.",
-    "cityHelper": "Circles are formed within one city.",
-    "cityPlaceholder": "Search your city",
-    "closedCity": "We're not in {{city}} yet — you'll be first in line when we open.",
-    "typeTitle": "Your kind of Circle",
-    "typeSub": "Who would you like to share your Circle with?",
-    "mixed": "Mixed",
-    "mixedHint": "Women and men together",
-    "womenOnly": "Women-only",
-    "womenOnlyHint": "A women-only Circle",
-    "menOnly": "Men-only",
-    "menOnlyHint": "A men-only Circle",
-    "ageBand": "Age range",
-    "ageClose": "About my age (±5 years)",
-    "ageMid": "A bit wider (±8 years)",
-    "ageAny": "Any age (18+)",
-    "typeMismatch": "This Circle type needs a matching gender in your basics.",
-    "interestsTitle": "What are you into?",
-    "interestsSub": "Choose 5–12 things you genuinely enjoy.",
-    "interestsCount": "{{n}} chosen (5–12)",
-    "interestsError": "Pick between 5 and 12 interests.",
-    "personalityTitle": "A little about you",
-    "personalitySub": "No right answers. Go with your gut.",
-    "valuesTitle": "What matters to you",
-    "valuesSub": "These help us find people you'll click with.",
-    "disagree": "Disagree",
-    "agree": "Agree",
-    "goalsTitle": "What do you want from your Circle?",
-    "goalsSub": "Pick at least one.",
-    "goalFriends": "Real friends",
-    "goalAccountability": "Accountability",
-    "goalHobby": "Hobby partners",
-    "goalCity": "Exploring my city",
-    "goalNetwork": "Light networking",
-    "availabilityTitle": "When are you free?",
-    "availabilitySub": "Tap the evenings that usually work for you.",
-    "weekdays": "Weekday evenings",
-    "weekends": "Weekends",
-    "morning": "Morning",
-    "afternoon": "Afternoon",
-    "evening": "Evening",
-    "budget": "Café budget",
-    "budgetLow": "Easy on the wallet",
-    "budgetMid": "Mid-range",
-    "budgetHigh": "Treat ourselves",
-    "notifyTitle": "When should we nudge you?",
-    "notifySub": "Your daily question arrives at this time.",
-    "notifyTime": "Daily prompt time",
-    "reviewTitle": "Looks good?",
-    "reviewSub": "You can change all of this later in your profile.",
-    "submit": "Join the pool",
-    "edit": "Edit",
-    "poolTitle": "You're in the pool",
-    "poolSub": "We're forming Circles in {{city}}. We'll notify you the moment yours is ready.",
-    "poolCount": "{{n}} of {{target}} people waiting in {{city}}",
-    "poolPosition": "Your place in line: {{n}}",
-    "poolCityClosed": "We're not open in {{city}} yet. You're on the list.",
-    "poolHint": "Meanwhile: add a real photo (private until Day 10) and invite a friend.",
-    "submitError": "We couldn't save your profile. Please try again."
-  },
-  "profile": {
-    "title": "Your profile",
-    "reveal": "What your Circle sees",
-    "revealNow": "Right now",
-    "revealDay10": "From Day 10",
-    "revealDay30": "From Day 30",
-    "nowSees": "Your first name and illustrated avatar",
-    "day10Sees": "Your real photo, if you've added one",
-    "day30Sees": "Live video together in the group room",
-    "avatar": "Change avatar",
-    "photo": "Real photo",
-    "photoHint": "Private until Day 10 of your Circle.",
-    "addPhoto": "Add photo",
-    "replacePhoto": "Replace photo",
-    "removePhoto": "Remove photo",
-    "language": "Language",
-    "notifications": "Notifications",
-    "quiet": "Quiet hours",
-    "quietHelper": "No notifications during these hours.",
-    "quietStart": "From",
-    "quietEnd": "Until",
-    "security": "Security",
-    "account": "Account",
-    "notifPrompt": "Daily prompt",
-    "notifAnswered": "When others answer",
-    "notifAppreciation": "Appreciation notes",
-    "notifNudge": "Gentle nudges",
-    "notifMeetup": "Meet-ups",
-    "notifCircle": "Circle updates",
-    "privacy": "Privacy & data",
-    "exportData": "Export my data",
-    "exportDone": "Your data export is ready.",
-    "saved": "Saved.",
-    "devTools": "Developer tools",
-    "verified": "Verified",
-    "pending": "Verification pending",
-    "notVerified": "Not verified yet",
-    "logOutConfirm": "Log out?",
-    "logOutBody": "You can log back in any time."
-  },
-  "onbq": {
-    "p1": "I love trying things I've never tried before.",
-    "p2": "I prefer familiar routines over surprises.",
-    "p3": "I follow through on plans, even small ones.",
-    "p4": "I tend to leave things until the last minute.",
-    "p5": "I feel energised after spending time with people.",
-    "p6": "I need lots of quiet time alone to recharge.",
-    "p7": "I assume the best about people.",
-    "p8": "I find it hard to forgive when someone lets me down.",
-    "p9": "I worry about things more than most people.",
-    "p10": "I stay calm when plans fall apart.",
-    "family": "Family comes first, always.",
-    "ambition": "I'm driven to build something big.",
-    "faith": "Faith and culture shape my choices.",
-    "adventure": "I'd rather chase adventure than routine.",
-    "social": "I'm at my best in a lively group."
-  },
-  "circle": {
-    "meetTitle": "Meet your Circle",
-    "meetSub": "Five people who fit you. Tap a seat to see what you share.",
-    "waitingTitle": "Waiting for your Circle",
-    "waitingSub": "{{n}} have said yes so far. Day 1 starts as soon as enough people accept.",
-    "waitingHint": "You're in. We'll notify you the moment Day 1 begins.",
-    "accept": "Yes, I'm in",
-    "decline": "Not this time",
-    "declineTitle": "Decline this Circle?",
-    "declineBody": "You'll go back to the pool and we'll find you another Circle. You can decline twice.",
-    "accepted": "You're in! Waiting for the others.",
-    "expired": "This invitation has expired.",
-    "declineLimit": "You've declined twice already — please accept this Circle or contact support.",
-    "timeLeft": "{{time}} left to answer",
-    "shared": "What you share",
-    "noShared": "You're matched on personality and routine.",
-    "answeredToday": "answered today",
-    "answeredBadge": "Answered today",
-    "notAnswered": "Not yet today",
-    "openToday": "Open today's question",
-    "videoProgress": "Day {{day}} of {{total}} toward group video",
-    "videoSoon": "Group video unlocks at Day 30",
-    "videoReady": "Group video is unlocked",
-    "videoReadySub": "Your Circle can meet face to face.",
-    "videoCountdown": "Unlocks in {{time}}",
-    "stage": {
-      "avatar": "Avatars",
-      "voice": "Voices open",
-      "photo": "Photos open",
-      "video": "Video open"
-    }
-  },
-  "admin": {
-    "title": "Admin",
-    "matching": "Matching",
-    "matchingSub": "Form Circles from the waiting pool",
-    "verifications": "Verification queue",
-    "verificationsSub": "Review selfies",
-    "forbidden": "You don't have access to this.",
-    "run": "Run matching",
-    "createCircles": "Create {{n}} Circles and send invites",
-    "created": "{{n}} Circles created and invites sent.",
-    "poolSize": "{{n}} verified people waiting in this city.",
-    "proposed": "Proposed Circles",
-    "noGroups": "Not enough compatible people yet to form a Circle.",
-    "score": "Score",
-    "weakest": "Weakest link",
-    "unmatched": "Unmatched ({{n}})",
-    "openSeats": "Circles with open seats",
-    "members": "{{n}} members",
-    "fill": "Fill a seat",
-    "noBackfill": "Nobody in the pool fits this Circle yet.",
-    "invited": "{{name}} was invited.",
-    "noPending": "Nothing to review",
-    "approve": "Approve",
-    "reject": "Reject",
-    "selfie": "Selfie",
-    "reports": "Reports queue",
-    "reportsSub": "Review reports and held content",
-    "timeMachine": "Time Machine",
-    "resolved": "Report resolved.",
-    "strikes": "{{n}} strikes",
-    "reportedBy": "Reported by {{name}}",
-    "system": "automated screening",
-    "auto": {
-      "auto_moderation": "Held by screening",
-      "auto_escalation": "Urgent: needs a person"
-    },
-    "action": {
-      "dismiss": "Dismiss",
-      "remove": "Remove content",
-      "warn": "Warn",
-      "suspend": "Suspend 7 days",
-      "ban": "Ban"
-    },
-    "cafes": "Café check-in codes"
-  },
-  "today": {
-    "submit": "Share my answer",
-    "caption": "Caption",
-    "captionPlaceholder": "Say something about this photo…",
-    "lateInfo": "This question is still open. Answering late is completely fine.",
-    "closed": "This question has closed. You can still read it, but new answers are no longer accepted.",
-    "noneTitle": "Your first question is on its way",
-    "noneBody": "Come back when Day 1 begins.",
-    "othersLocked": "Answer to unlock everyone else",
-    "everyone": "Your Circle's answers",
-    "heldForReview": "Your answer is shared and being checked by our team.",
-    "crisis": "If you're going through something hard, you're not alone — the Safety Center has people you can reach.",
-    "kind": {
-      "text": "Text",
-      "voice": "Voice",
-      "photo": "Photo"
-    },
-    "err": {
-      "contact_info_blocked": "Please keep phone numbers, handles and links out for now — they unlock later in your Circle.",
-      "prompt_closed": "This question has closed.",
-      "already_answered": "You've already answered this one.",
-      "kind_not_allowed": "That type of answer isn't available yet.",
-      "prompt_not_open": "This question hasn't dropped yet.",
-      "invalid_text": "Your answer needs 1–1,000 characters.",
-      "invalid_media": "We couldn't use that file. Please try again.",
-      "invalid_duration": "Voice answers can be up to 60 seconds.",
-      "account_restricted": "Your account can't post right now."
-    },
-    "host": {
-      "badge": "You're hosting Day {{n}}",
-      "drops": "drops in {{time}}",
-      "yours": "Written by you",
-      "suggested": "Suggested for your Circle",
-      "change": "Change the question",
-      "writeOwn": "Write your own",
-      "placeholder": "Ask something that gets people talking…",
-      "use": "Use my question",
-      "saved": "Question updated.",
-      "invalid": "Use 8–200 characters."
-    }
-  },
-  "thread": {
-    "chat": "Chat",
-    "notes": "Notes for you",
-    "emptyTitle": "Say hello",
-    "emptyBody": "This is your Circle's space. Start with something small.",
-    "deleted": "Message deleted",
-    "voiceNote": "Voice note",
-    "longPressHint": "Long press for options",
-    "failed": "Not sent. Tap to retry.",
-    "underReview": "Under review",
-    "replyingTo": "Replying to {{name}}",
-    "cancelReply": "Cancel reply",
-    "recordVoice": "Record a voice note",
-    "actions": "Message",
-    "reply": "Reply",
-    "deleteExpired": "Messages can only be deleted for 5 minutes."
-  },
-  "appreciation": {
-    "title": "Appreciate {{name}}",
-    "label": "Your note",
-    "send": "Send note",
-    "sent": "Your note is on its way to {{name}}.",
-    "emptyTitle": "No notes yet",
-    "emptyBody": "When someone appreciates one of your answers, it shows up here. Only you can see it.",
-    "new": "New",
-    "err": {
-      "already_sent": "You've already sent a note for this answer.",
-      "daily_limit": "You can send one note to each person per day.",
-      "contact_info_blocked": "Please keep phone numbers, handles and links out for now.",
-      "content_not_allowed": "Let's keep notes kind. Please reword that.",
-      "invalid_note": "Notes are 1–140 characters.",
-      "not_allowed": "You can't send a note on this answer.",
-      "cannot_appreciate_self": "You can't appreciate your own answer."
-    }
-  },
-  "safety": {
-    "report": "Report",
-    "reportTitle": "Report",
-    "pickReason": "Choose a reason.",
-    "reported": "Thanks. Our team will review it.",
-    "alsoBlock": "Also block this person",
-    "sendReport": "Send report",
-    "reason": {
-      "harassment": "Harassment",
-      "inappropriate": "Inappropriate content",
-      "spam_scam": "Spam or scam",
-      "fake_profile": "Fake profile",
-      "safety": "I feel unsafe",
-      "other": "Something else"
-    },
-    "center": "Safety Center",
-    "emergencyTitle": "Emergency numbers",
-    "emergency": {
-      "emergency": "Emergency services",
-      "police": "Police",
-      "ambulance": "Ambulance / rescue",
-      "crisis": "Crisis helpline"
-    },
-    "contacts": "Trusted contacts",
-    "contactsSub": "Up to {{n}}. Tap one to remove it.",
-    "noContacts": "Add someone you trust. They are only alerted if you press SOS.",
-    "addContact": "Add contact",
-    "contactSaved": "Contact saved.",
-    "removeContact": "Remove {{name}}?",
-    "tipsTitle": "Staying safe",
-    "tips": {
-      "public": "Meet only at the suggested public venue.",
-      "tell": "Tell someone you trust where you are going.",
-      "money": "Never send money or share bank details.",
-      "leave": "You can leave any meetup or Circle, any time.",
-      "report": "Report anything that feels off."
-    },
-    "blocked": "Blocked people",
-    "noBlocked": "You have not blocked anyone.",
-    "unblock": "Unblock",
-    "history": "Your reports",
-    "noReports": "No reports yet.",
-    "status": {
-      "open": "Under review",
-      "reviewing": "Under review",
-      "actioned": "Action taken",
-      "dismissed": "Closed"
-    },
-    "block": "Block",
-    "blockConfirm": "Block {{name}}?",
-    "blockBody": "You will no longer see each other. They are not told.",
-    "blockedToast": "{{name}} is blocked.",
-    "restrictedTitle": "Account restricted",
-    "suspendedBody": "Your account is paused for 7 days after a safety review.",
-    "bannedBody": "Your account was removed for breaking our community guidelines."
-  },
-  "push": {
-    "title": "Stay in the loop",
-    "heading": "Never miss your Circle",
-    "body": "We'll tell you when today's question drops, when someone answers, and when your Circle needs you. Quiet hours are always respected.",
-    "allow": "Turn on notifications",
-    "inbox": "Notifications",
-    "emptyTitle": "You're all caught up",
-    "emptyBody": "Updates from your Circle show up here."
-  },
-  "circle_membership": {
-    "title": "Your place in this Circle",
-    "pause": "Take a break",
-    "pauseBody": "Your seat is held. Your Circle sees that you are taking a short break.",
-    "days": "{{n}} days",
-    "resume": "I'm back",
-    "leave": "Step away",
-    "leaveConfirm": "Leave this Circle?",
-    "leaveBody": "Your Circle sees a short, kind note. You cannot rejoin.",
-    "paused": "You are on a break."
-  },
-  "season": {
-    "title": "Season",
-    "voteTitle": "Start a Season together?",
-    "voteBody": "Eight weekly café meetups, planned for you, with a table activity each week.",
-    "votes": "{{yes}} of {{needed}} yes votes",
-    "voteYes": "I'm in",
-    "votedYes": "You're in",
-    "voteNo": "Not now",
-    "votedNo": "You chose not now",
-    "lockedTitle": "Seasons open after Day 30",
-    "lockedBody": "Get to know your Circle first. Meetups unlock together with group video.",
-    "completed": "Season complete. You made it to eight weeks.",
-    "planning": "Your first meetup options arrive soon.",
-    "week": "Week {{n}} · {{theme}}",
-    "needsVote": "Vote for a time",
-    "cafes": "Café directory",
-    "noCafes": "No cafés in your city yet.",
-    "pickSlot": "Pick a time",
-    "pickSlotSub": "The most popular slot wins.",
-    "voteCount": "{{n}} votes",
-    "going": "{{n}} going",
-    "directions": "Get directions",
-    "rsvp": {
-      "going": "Going",
-      "maybe": "Maybe",
-      "no": "Can't"
-    },
-    "checkIn": "Check in",
-    "checkInLater": "Check-in opens 30 minutes before the meetup.",
-    "checkedIn": "You're checked in.",
-    "scan": "Scan the café QR",
-    "code": "Café code",
-    "codePlaceholder": "e.g. 4F9A21BC",
-    "cameraDenied": "Camera access is off. Type the café code instead.",
-    "checkInError": {
-      "wrong_code": "That code doesn't match this café.",
-      "too_far": "You seem to be too far from the café.",
-      "location_required": "Turn on location so we can confirm you are at the café. It is not stored.",
-      "check_in_closed": "Check-in is not open right now.",
-      "generic": "Check-in failed. Please try again."
-    },
-    "reflect": "How was it?",
-    "mood": "How did you feel? (1 low, 5 great)",
-    "safety": "How safe did you feel? (1 not safe, 5 very safe)",
-    "note": "Anything to add?",
-    "notePlaceholder": "Optional. Low safety ratings are reviewed by our team.",
-    "sendReflection": "Send",
-    "thanks": "Thanks for sharing.",
-    "deck": "Table activities",
-    "deckSub": "Swipe through. Turn the dial for deeper cards.",
-    "level": {
-      "easy": "Easy",
-      "medium": "Medium",
-      "deep": "Deep"
-    },
-    "type": {
-      "icebreaker": "Icebreaker",
-      "game": "Game",
-      "reflection": "Reflection",
-      "challenge": "Challenge"
-    },
-    "minutes": "{{n}} min"
-  },
-  "video": {
-    "join": "Join group video",
-    "joinAudio": "Join audio mini-call",
-    "lockedTitle": "Not open yet",
-    "lockedVideo": "Group video opens after 30 days together.",
-    "lockedAudio": "Audio mini-calls open on Day 25.",
-    "mock": "Practice room: live calling is not switched on in this build.",
-    "mute": "Mute",
-    "unmute": "Unmute",
-    "cameraOn": "Turn camera on",
-    "cameraOff": "Turn camera off",
-    "switch": "Switch camera",
-    "icebreakers": "Icebreakers",
-    "leave": "Leave call",
-    "allowCamera": "Allow camera",
-    "cards": {
-      "one": "What was the best part of your week?",
-      "two": "Which answer from the last month stayed with you?",
-      "three": "What would a perfect first meetup look like?"
-    }
-  },
-  "sos": {
-    "button": "SOS",
-    "confirm": "Send an SOS?",
-    "body": "We open a text to your trusted contacts with your location, and alert our safety team. In danger, call emergency services first.",
-    "message": "I need help. Please call me.",
-    "noContacts": "Add a trusted contact first.",
-    "failed": "Could not send. Call emergency services or a contact directly."
-  },
-  "pay": {
-    "title": "Plans",
-    "sandbox": "Sandbox mode: no money is charged.",
-    "season_pass": {
-      "title": "Season Pass",
-      "period": "per 8-week Season"
-    },
-    "plus_monthly": {
-      "title": "Circle Plus",
-      "period": "per month"
-    },
-    "perks": {
-      "concierge": "Weekly café meetups planned for you",
-      "host": "Table activities for every meetup",
-      "cafes": "Café partner offers",
-      "safety": "Check-in and safety follow-up",
-      "priority": "Priority matching",
-      "seasons": "Extra Seasons with your Circle"
-    },
-    "owned": "Active",
-    "buy": "Continue",
-    "afterVote": "Available after your Season vote",
-    "restore": "Restore purchases",
-    "restored": "Your purchases are up to date.",
-    "success": "You're all set.",
-    "unavailable": "Purchases are not available yet.",
-    "terms": "Safety features are always free.",
-    "lockedTitle": "Your Season is ready",
-    "lockedBody": "Get a Season Pass to choose times, check in and unlock table activities.",
-    "seePass": "See Season Pass",
-    "extraSeason": "Start another Season"
-  },
-  "memory": {
-    "title": "Memory Book",
-    "consent": "Include my appreciated answers",
-    "consentSub": "Only your Circle sees the book. Turn this off any time.",
-    "empty": "Your book fills up as you appreciate answers and meet.",
-    "best": "Answers you loved",
-    "jokes": "Inside jokes and photos",
-    "addJoke": "Add an inside joke",
-    "jokePlaceholder": "e.g. The great coffee incident",
-    "save": "Add to the book",
-    "photoConsent": "Adding a photo shares it with your Circle. Only add photos everyone in them is happy with.",
-    "photoBy": "Photo by {{name}}",
-    "meetups": "Meetups",
-    "export": "Share as PDF",
-    "graduated": "Permanent Circle",
-    "ritual": "This month's Ritual Pack",
-    "voteTitle": "Stay a Circle?",
-    "voteBody": "You finished your Season. Vote to keep going as a permanent Circle.",
-    "voteYes": "Keep our Circle",
-    "voteNo": "Not now"
-  },
-  "insights": {
-    "title": "Your Circle at a glance",
-    "streak": "Day streak",
-    "answers": "Your answers",
-    "notes": "Notes received",
-    "rate": "Circle participation",
-    "week": "Last 7 questions",
-    "weekHint": "How many answered. Pink bars are days you joined in.",
-    "dayShort": "D{{n}}",
-    "showingUp": "Who has been showing up",
-    "mine": "Your activity",
-    "consistency": "Consistency",
-    "consistencyHint": "Recent questions you answered.",
-    "today": "Today's answers",
-    "todayHint": "People in your Circle who have answered.",
-    "season": "Season progress",
-    "seasonHint": "Meetup weeks completed.",
-    "voteHint": "Yes votes needed to start a Season."
-  },
-  "theme": {
-    "title": "Appearance",
-    "hint": "The app restarts to apply it.",
-    "dark": "Dark",
-    "light": "Light",
-    "system": "Auto"
-  },
-  "ring": {
-    "answered": "Answered today",
-    "waiting": "Not yet",
-    "tapHint": "Tap a person to see what you share.",
-    "about": "This is your Circle: one seat for each person. A coloured ring means they have answered today.",
-    "joined": "Said yes",
-    "pending": "Waiting"
-  },
-  "interests": {
-    "coffee": "Coffee & cafés",
-    "cooking": "Cooking",
-    "baking": "Baking",
-    "street-food": "Street food",
-    "books": "Books",
-    "poetry": "Poetry",
-    "podcasts": "Podcasts",
-    "history": "History",
-    "philosophy": "Philosophy",
-    "movies": "Movies",
-    "tv": "TV series",
-    "music": "Music",
-    "gaming": "Gaming",
-    "board-games": "Board games",
-    "basketball": "Basketball",
-    "fitness": "Fitness",
-    "hiking": "Hiking",
-    "yoga": "Yoga",
-    "cycling": "Cycling",
-    "football": "Football",
-    "travel": "Travel",
-    "photography": "Photography",
-    "art": "Art",
-    "writing": "Writing",
-    "fashion": "Fashion",
-    "tech": "Tech",
-    "startups": "Startups",
-    "design": "Design",
-    "volunteering": "Volunteering",
-    "faith": "Faith & spirituality",
-    "gardening": "Gardening",
-    "pets": "Pets",
-    "nature": "Nature",
-    "languages": "Languages",
-    "family": "Family time"
+    "title": "UI kit",
+    "subtitle": "Every component in its states."
   }
 }

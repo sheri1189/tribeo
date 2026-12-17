@@ -3,7 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import * as Updates from 'expo-updates';
 
 export type ThemeChoice = 'dark' | 'light' | 'system';
-const KEY = 'cs.theme';
+const KEY = 'tb.theme';
 
 /** Read synchronously: styles are created while modules load, before any async storage could answer. */
 export function themeChoice(): ThemeChoice {

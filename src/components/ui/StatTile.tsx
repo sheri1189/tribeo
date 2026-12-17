@@ -5,7 +5,7 @@ import { radius, spacing } from '@/theme/spacing';
 import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
 
-export function StatTile({ icon, value, label, accent = 'pink' }: { icon: IconName; value: string; label: string; accent?: Accent }) {
+export function StatTile({ icon, value, label, accent = 'primary' }: { icon: IconName; value: string; label: string; accent?: Accent }) {
   return (
     <View style={styles.tile} accessible accessibilityLabel={`${label}: ${value}`}>
       <View style={[styles.icon, { backgroundColor: accents[accent].soft }]}>

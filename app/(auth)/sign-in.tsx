@@ -27,7 +27,9 @@ export default function SignIn() {
     setFormError(null);
     const r = await signInEmail(v);
     setBusy(false);
-    if (!r.ok) setFormError(r.message);
+    if (r.ok) return;
+    if (r.field === 'unconfirmed') router.push({ pathname: '/(auth)/verify-email', params: { email: v.email } });
+    else setFormError(r.message);
     // On success the auth listener updates the store and the root router redirects.
   }, chain.onInvalid);
 
@@ -40,7 +42,7 @@ export default function SignIn() {
     >
       {formError ? <Banner tone="error" message={formError} testID="login-error" /> : null}
       <FormField control={form.control} name="email" label={t('forms.email.label')} placeholder={t('forms.email.placeholder')} icon="email" keyboardType="email-address" autoCapitalize="none" autoComplete="email" textContentType="username" autoCorrect={false} normalize={(v) => v.trim().toLowerCase()} {...chain.props('email')} />
-      <FormField control={form.control} name="password" component={PasswordInput} mode="login" autoComplete="current-password" textContentType="password" {...chain.props('password')} />
+      <FormField control={form.control} name="password" component={PasswordInput} mode="login" autoComplete="current-password" textContentType="password" placeholder={t('forms.password.yours')} {...chain.props('password')} />
       <View style={{ alignItems: 'flex-end' }}>
         <Text variant="bodySmall" color="primary" onPress={() => router.push('/(auth)/forgot-password')} accessibilityRole="link" testID="link-forgot">
           {t('auth.forgot')}

@@ -7,9 +7,7 @@ import { colors } from '@/theme/colors';
 import { AppProviders } from '@/components/AppProviders';
 import { AuthGate } from '@/features/auth/AuthGate';
 import { useAuth } from '@/features/auth/useAuth';
-import { ReportSheet } from '@/features/safety/ReportSheet';
 import '@/i18n';
-import { identify } from '@/lib/analytics';
 import { initMonitoring, reportError } from '@/lib/monitoring';
 import { ErrorScreen } from '@/components/ErrorScreen';
 
@@ -31,14 +29,11 @@ export default function RootLayout() {
   }, [loaded, error]);
   const init = useAuth((s) => s.init);
   useEffect(() => init(), [init]);
-  const uid = useAuth((s) => s.session?.user.id);
-  useEffect(() => void identify(uid ?? null), [uid]);
   if (!loaded && !error) return null;
   return (
     <AppProviders>
       <AuthGate>
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'fade_from_bottom', animationDuration: 250 }} />
-      <ReportSheet />
       </AuthGate>
     </AppProviders>
   );

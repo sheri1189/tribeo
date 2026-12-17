@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surfaceRaised, borderRadius: radius.input, borderWidth: 1, borderColor: colors.border,
   },
   boxFilled: { borderColor: colors.borderStrong },
-  boxActive: { borderColor: colors.primary, shadowColor: colors.primary, shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, elevation: 3 },
+  boxActive: { borderColor: colors.primary, shadowColor: colors.primary, shadowOpacity: 0.45, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } },
   boxError: { borderColor: colors.danger },
   boxSuccess: { borderColor: colors.success },
   status: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },

@@ -4,14 +4,14 @@ import { colors, type ColorToken } from '@/theme/colors';
 import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
 
-export type BadgeProps = { label: string; tone?: 'primary' | 'success' | 'warning' | 'danger' | 'gold' | 'muted'; icon?: IconName; testID?: string };
+export type BadgeProps = { label: string; tone?: 'primary' | 'success' | 'warning' | 'danger' | 'accent' | 'muted'; icon?: IconName; testID?: string };
 
 const TONES: Record<NonNullable<BadgeProps['tone']>, { bg: string; fg: ColorToken }> = {
-  primary: { bg: colors.primarySoft, fg: 'petal' },
+  primary: { bg: colors.primarySoft, fg: 'primary' },
   success: { bg: colors.successSoft, fg: 'success' },
   warning: { bg: colors.warningSoft, fg: 'warning' },
   danger: { bg: colors.dangerSoft, fg: 'danger' },
-  gold: { bg: colors.goldSoft, fg: 'gold' },
+  accent: { bg: colors.accentSoft, fg: 'accent' },
   muted: { bg: colors.surfaceHigh, fg: 'textSecondary' },
 };
 

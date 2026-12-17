@@ -2,7 +2,7 @@ const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = [
   ...expoConfig,
-  { ignores: ['load/**', 'dist/*', 'node_modules/*', '.expo/*', 'supabase/functions/**', 'scripts/**', 'coverage/*'] },
+  { ignores: ['legacy/**', 'backups/**', '.local-db/**', 'dist/*', 'node_modules/*', '.expo/*', 'supabase/functions/**', 'scripts/**', 'coverage/*'] },
   {
     files: ['**/*.ts', '**/*.tsx'],
     rules: {

@@ -82,5 +82,5 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
   flex: { flex: 1 },
   padded: { paddingHorizontal: layout.screenPadding, paddingTop: 12, gap: layout.sectionGap },
-  footer: { paddingHorizontal: layout.screenPadding, paddingTop: 12, backgroundColor: colors.bgElevated, borderTopWidth: 1, borderTopColor: colors.border, gap: 8 },
+  footer: { paddingHorizontal: layout.screenPadding, paddingTop: 12, backgroundColor: colors.bgSoft, borderTopWidth: 1, borderTopColor: colors.border, gap: 8 },
 });

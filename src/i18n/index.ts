@@ -5,15 +5,12 @@ import { I18nManager } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { create } from 'zustand';
 import en from './en.json';
-import es from './es.json';
-import fr from './fr.json';
-import de from './de.json';
-import ar from './ar.json';
-import { LANGUAGES, type LanguageCode } from '@/lib/constants';
+import ur from './ur.json';
+import { APP_NAME, LANGUAGES, type LanguageCode } from '@/lib/constants';
 import { reloadApp } from '@/theme/mode';
 
-const STORAGE_KEY = 'cs.language';
-const RTL_LANGS: LanguageCode[] = ['ar'];
+const STORAGE_KEY = 'tb.language';
+const RTL_LANGS: LanguageCode[] = ['ur'];
 export const isRtlLanguage = (l: string): boolean => RTL_LANGS.includes(l as LanguageCode);
 const supported = (l: string | null | undefined): l is LanguageCode => LANGUAGES.some((x) => x.code === l);
 
@@ -35,10 +32,10 @@ function startLanguage(): LanguageCode {
 const initial = startLanguage();
 
 void i18n.use(initReactI18next).init({
-  resources: { en: { translation: en }, es: { translation: es }, fr: { translation: fr }, de: { translation: de }, ar: { translation: ar } },
+  resources: { en: { translation: en }, ur: { translation: ur } },
   lng: initial,
   fallbackLng: 'en',
-  interpolation: { escapeValue: false },
+  interpolation: { escapeValue: false, defaultVariables: { app: APP_NAME } },
   returnNull: false,
 });
 

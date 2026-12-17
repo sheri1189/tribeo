@@ -54,3 +54,6 @@ jest.mock('@/lib/supabase', () => {
     },
   };
 });
+
+// Sentry ships ESM that Jest can't load; monitoring is off in tests anyway.
+jest.mock('@sentry/react-native', () => ({ init: jest.fn(), captureException: jest.fn(), wrap: (c: unknown) => c }));

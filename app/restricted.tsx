@@ -13,6 +13,7 @@ export default function Restricted() {
   const refresh = useAuth((s) => s.refresh);
   const [busy, setBusy] = useState(false);
   const deactivated = status === 'deactivated' || status === 'pending_deletion';
+  const key = status === 'pending_deletion' ? 'deletion' : deactivated ? 'deactivated' : 'suspended';
 
   const reactivate = async () => {
     setBusy(true);
@@ -26,8 +27,8 @@ export default function Restricted() {
     <ScreenContainer testID="screen-restricted">
       <EmptyState
         icon="shield"
-        title={t(deactivated ? 'restricted.deactivatedTitle' : 'restricted.suspendedTitle')}
-        message={t(deactivated ? 'restricted.deactivatedBody' : 'restricted.suspendedBody')}
+        title={t(`restricted.${key}Title`)}
+        message={t(`restricted.${key}Body`)}
       />
       {deactivated ? <Button title={t('restricted.reactivate')} leadingIcon="retry" loading={busy} onPress={() => void reactivate()} /> : null}
       <Button title={t('buttons.logOut')} variant="secondary" leadingIcon="leave" onPress={() => void signOut()} />

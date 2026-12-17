@@ -371,6 +371,22 @@
       "afternoon": "Afternoon",
       "evening": "Evening",
       "night": "Night"
+    },
+    "language": {
+      "en": "English",
+      "ur": "Urdu",
+      "pa": "Punjabi",
+      "sd": "Sindhi",
+      "ps": "Pashto",
+      "ar": "Arabic",
+      "hi": "Hindi",
+      "bn": "Bengali",
+      "fa": "Persian",
+      "tr": "Turkish",
+      "fr": "French",
+      "es": "Spanish",
+      "de": "German",
+      "zh": "Chinese"
     }
   },
   "auth": {
@@ -431,7 +447,9 @@
       "title": "Your photos",
       "sub": "Add at least 2 clear photos of your face.",
       "count": "{{count}} of {{max}} photos",
-      "need": "Add {{n}} more photo to continue."
+      "need": "Add {{n}} more photo to continue.",
+      "tile": "Photo {{n}}",
+      "replace": "Replace photo"
     },
     "selfie": {
       "title": "Private verification selfie",
@@ -442,7 +460,9 @@
       "submit": "Submit for review",
       "pending": "Selfie under review",
       "approved": "You're verified",
-      "rejected": "Selfie not accepted. Please retake it."
+      "rejected": "Selfie not accepted. Please retake it.",
+      "optional": "Optional now. Needed for the Verified badge.",
+      "allow": "Allow camera"
     },
     "location": {
       "title": "Where are you?",
@@ -451,7 +471,8 @@
       "saved": "Location added (kept private).",
       "denied": "Location permission is off. Choosing your city is enough.",
       "pinTitle": "Adjust your pin",
-      "clear": "Remove precise location"
+      "clear": "Remove precise location",
+      "failed": "We couldn't get your location. Choose your city instead."
     },
     "interests": {
       "title": "Your interests",
@@ -471,6 +492,16 @@
       "sub": "This is how others will see you.",
       "missing": "Complete these first: {{items}}",
       "age": "{{age}} years"
+    },
+    "stepNamed": "Step {{n}}: {{name}}",
+    "steps": {
+      "basics": "Basics",
+      "photos": "Photos",
+      "location": "Location",
+      "interests": "Interests",
+      "lifestyle": "Lifestyle",
+      "preferences": "Privacy",
+      "review": "Review"
     }
   },
   "errors": {
@@ -481,7 +512,11 @@
     "under_18": "You must be 18 or older.",
     "not_signed_in": "Please log in again.",
     "consent_required": "Accept the terms to continue.",
-    "incomplete": "Some required details are still missing."
+    "incomplete": "Some required details are still missing.",
+    "required": "Choose at least one.",
+    "upload": "Upload failed.",
+    "account_inactive": "Your account isn't active.",
+    "not_found": "That item no longer exists."
   },
   "home": {
     "title": "Hi {{name}}",
@@ -490,14 +525,32 @@
   "account": {
     "title": "Account",
     "deactivate": "Deactivate account",
-    "delete": "Delete account"
+    "delete": "Delete account",
+    "changePassword": "Change password",
+    "passwordChanged": "Password changed.",
+    "changeEmail": "Change email",
+    "newEmail": "New email",
+    "emailSent": "Check your new inbox to confirm the change.",
+    "reason": "Why are you leaving?",
+    "note": "Anything else?",
+    "reasons": {
+      "break": "I need a break",
+      "privacy": "Privacy concerns",
+      "not_useful": "It isn't useful to me",
+      "safety": "I don't feel safe",
+      "other": "Something else"
+    },
+    "deactivateBody": "Your profile will be hidden until you reactivate it.",
+    "deleteBody": "Your account is hidden now and all data is erased after 30 days. Log in and reactivate before then to cancel."
   },
   "restricted": {
     "suspendedTitle": "Account restricted",
     "suspendedBody": "Your account can't be used right now. Contact support if you think this is a mistake.",
     "deactivatedTitle": "Account deactivated",
     "deactivatedBody": "Your profile is hidden. Reactivate to continue.",
-    "reactivate": "Reactivate account"
+    "reactivate": "Reactivate account",
+    "deletionTitle": "Deletion scheduled",
+    "deletionBody": "Your account will be erased 30 days after your request. Reactivate to keep it."
   },
   "legal": {
     "terms": {

@@ -7,7 +7,7 @@ Branch `v2-social`. Old CircleSync: tag `circlesync-final`.
 |---|---|
 | 1 Audit, documents, rebrand, design tokens | Done |
 | 2 Database rebuild | Done locally. Cloud waits for approval (`PRODUCTION_MIGRATION_RUNBOOK.md`) |
-| 3 Auth and onboarding | Partly: auth screens done; onboarding screens not built |
+| 3 Auth and onboarding | Built and unit-tested; not yet run on a device or against a real project |
 | 4 Profiles and Discover | Not started |
 | 5 Friends, follows, invitations | Not started |
 | 6 Tribes and messaging | Not started |
@@ -29,9 +29,23 @@ Phases 4 onwards have database tables and read rules, but no server functions or
 - **Commands:** `npm run test:db`, `npm run db:local`, `npm run db:schema`.
 - **Tests run (2026-12-17):** database 22/22, app 47/47, typecheck, lint and secret check clean.
 
+## Phase 3
+- **Screens:** `app/(onboarding)/` (basics, photos, location, interests, lifestyle, preferences, review) and `app/(main)/account.tsx`.
+- **Feature code:** `src/features/onboarding/`, `src/features/auth/account.ts`, `ProgressStepper`.
+- **Behaviour:** unsaved answers are kept on the device and restored; a failed submit scrolls to the first error; server errors appear on their field.
+- **Account:** log out, log out everywhere, change password, change email, deactivate, delete (type DELETE plus password).
+- **Migrations:** none new.
+- **Tests run (2026-12-17):** app 65/65, database 23/23, typecheck, lint, Android JavaScript bundle export.
+
 ## Known limitations
-- The app does not work against the current cloud project (old schema).
+- The app does not work against the current cloud project (old schema), so no screen has been tried end to end.
 - Migrations are untested on real Supabase; `pg_cron` could not be tested locally.
+- Onboarding has no map pin picker yet (needs a maps library, an API key and a development build). Location is GPS or city.
+- Photos are reordered from a menu (make main, move earlier, move later), not by dragging.
+- Upload progress moves in steps, not by bytes.
+- No session or device list yet (only "log out everywhere").
+- Interest and city names from the database are English only.
+- Google sign-in is untested until the provider is configured.
 - Account purge removes database rows but not yet the files in storage.
 - Demo people can be seeded into the local test database only. A cloud version is needed before Discover can be tried on a phone.
 - The legal pages are drafts.

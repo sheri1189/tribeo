@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { colors } from '@/theme/colors';
 import { radius, sizes } from '@/theme/spacing';
 import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
+import { useScrollIntoView } from './ScreenContainer';
+import type { ViewRef } from '@/lib/refs';
 
 export type BaseFieldProps = {
   label?: string;
@@ -21,8 +23,12 @@ export type BaseFieldProps = {
 export function FieldShell({
   label, helper, error, children, nativeID, testID,
 }: Pick<BaseFieldProps, 'label' | 'helper' | 'error' | 'testID'> & { children: React.ReactNode; nativeID?: string }) {
+  const ref = useRef<ViewRef>(null);
+  const { registerError } = useScrollIntoView();
+  const hasError = !!error;
+  useEffect(() => (hasError && ref.current ? registerError(ref.current) : undefined), [hasError, registerError]);
   return (
-    <View style={styles.shell} testID={testID ? `${testID}-shell` : undefined}>
+    <View ref={ref} collapsable={false} style={styles.shell} testID={testID ? `${testID}-shell` : undefined}>
       {label ? (
         <Text variant="label" color="textSecondary" nativeID={nativeID}>
           {label}

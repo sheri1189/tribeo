@@ -340,3 +340,50 @@ legal.guidelines.title	Community Guidelines	کمیونٹی گائیڈ لائنز
 legal.guidelines.body	Be yourself and be kind. No harassment, hate, sexual content, scams or fake profiles. Report anything that makes you feel unsafe. Meet first in public places.	جو ہیں وہی رہیں اور مہربان رہیں۔ ہراسانی، نفرت، جنسی مواد، دھوکہ دہی اور جعلی پروفائل ممنوع ہیں۔ جس چیز سے غیر محفوظ محسوس ہو اس کی رپورٹ کریں۔ پہلی ملاقات عوامی جگہ پر کریں۔
 uikit.title	UI kit	UI کٹ
 uikit.subtitle	Every component in its states.	ہر جز اپنی تمام حالتوں میں۔
+onboarding.stepNamed	Step {{n}}: {{name}}	مرحلہ {{n}}: {{name}}
+onboarding.steps.basics	Basics	بنیادی معلومات
+onboarding.steps.photos	Photos	تصاویر
+onboarding.steps.location	Location	مقام
+onboarding.steps.interests	Interests	دلچسپیاں
+onboarding.steps.lifestyle	Lifestyle	طرزِ زندگی
+onboarding.steps.preferences	Privacy	رازداری
+onboarding.steps.review	Review	جائزہ
+onboarding.photos.tile	Photo {{n}}	تصویر {{n}}
+onboarding.photos.replace	Replace photo	تصویر بدلیں
+onboarding.selfie.optional	Optional now. Needed for the Verified badge.	فی الحال اختیاری ہے۔ تصدیق شدہ بیج کے لیے ضروری ہے۔
+onboarding.selfie.allow	Allow camera	کیمرے کی اجازت دیں
+onboarding.location.failed	We couldn't get your location. Choose your city instead.	آپ کا مقام معلوم نہیں ہو سکا۔ اس کی جگہ اپنا شہر منتخب کریں۔
+options.language.en	English	انگریزی
+options.language.ur	Urdu	اردو
+options.language.pa	Punjabi	پنجابی
+options.language.sd	Sindhi	سندھی
+options.language.ps	Pashto	پشتو
+options.language.ar	Arabic	عربی
+options.language.hi	Hindi	ہندی
+options.language.bn	Bengali	بنگالی
+options.language.fa	Persian	فارسی
+options.language.tr	Turkish	ترکی
+options.language.fr	French	فرانسیسی
+options.language.es	Spanish	ہسپانوی
+options.language.de	German	جرمن
+options.language.zh	Chinese	چینی
+errors.required	Choose at least one.	کم از کم ایک منتخب کریں۔
+errors.upload	Upload failed.	اپ لوڈ ناکام ہو گیا۔
+errors.account_inactive	Your account isn't active.	آپ کا اکاؤنٹ فعال نہیں ہے۔
+errors.not_found	That item no longer exists.	یہ چیز اب موجود نہیں۔
+account.changePassword	Change password	پاس ورڈ تبدیل کریں
+account.passwordChanged	Password changed.	پاس ورڈ تبدیل ہو گیا۔
+account.changeEmail	Change email	ای میل تبدیل کریں
+account.newEmail	New email	نئی ای میل
+account.emailSent	Check your new inbox to confirm the change.	تبدیلی کی تصدیق کے لیے نئی ای میل دیکھیں۔
+account.reason	Why are you leaving?	آپ کیوں جا رہے ہیں؟
+account.note	Anything else?	کچھ اور؟
+account.reasons.break	I need a break	مجھے وقفہ چاہیے
+account.reasons.privacy	Privacy concerns	رازداری کے خدشات
+account.reasons.not_useful	It isn't useful to me	میرے لیے مفید نہیں
+account.reasons.safety	I don't feel safe	میں خود کو محفوظ محسوس نہیں کرتا
+account.reasons.other	Something else	کوئی اور وجہ
+account.deactivateBody	Your profile will be hidden until you reactivate it.	دوبارہ فعال کرنے تک آپ کی پروفائل چھپی رہے گی۔
+account.deleteBody	Your account is hidden now and all data is erased after 30 days. Log in and reactivate before then to cancel.	آپ کا اکاؤنٹ ابھی چھپا دیا جائے گا اور 30 دن بعد تمام ڈیٹا مٹا دیا جائے گا۔ منسوخ کرنے کے لیے اس سے پہلے لاگ اِن کر کے دوبارہ فعال کریں۔
+restricted.deletionTitle	Deletion scheduled	اکاؤنٹ حذف ہونے والا ہے
+restricted.deletionBody	Your account will be erased 30 days after your request. Reactivate to keep it.	آپ کی درخواست کے 30 دن بعد اکاؤنٹ مٹا دیا جائے گا۔ رکھنے کے لیے دوبارہ فعال کریں۔

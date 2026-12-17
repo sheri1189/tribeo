@@ -9,10 +9,12 @@ Older CircleSync decisions are in `legacy/DECISIONS.md`.
 4. **Languages:** English and Urdu (Section 21). This replaces the five languages the old app shipped.
 5. **Muted text, light theme:** `#666B85` instead of the table's `#7A7F96`, which fails the 4.5:1 rule written beside it.
 6. **Dark theme buttons:** filled buttons use a deeper indigo than `#8B7BFF` so white labels stay readable.
-7. **Keyboard:** forms never move focus to another field by themselves (kept from a reported Android problem). The 6-digit code boxes are the exception.
+7. **Keyboard:** forms never move focus while you type or press the keyboard's done key (kept from a reported Android problem). Only a failed submit focuses and scrolls to the first invalid field (Section 5.2). The 6-digit code boxes are the other exception.
 8. **Fonts:** Sora for headings, Inter for body.
 9. **Sessions:** Supabase Auth sessions are the session list; no separate `user_sessions` or `connected_accounts` tables (they live in `auth`).
 10. **Writes:** clients never insert, update or delete. Every write is a `security definer` function that validates and returns a stable error code with the field.
 11. **Location:** exact coordinates are owner-only; a copy rounded to two decimals (about 1 km) is kept for distance ranking.
 12. **Reports:** one `safety_reports` table covers user, message, event, Table Talk, tribe and post reports.
 13. **Deletion:** data is erased 30 days after the request; reactivating before then cancels it.
+14. **Photo order:** menu actions instead of drag and drop for now; they also work with a screen reader.
+15. **Map pin:** deferred until a maps key and development build exist; nothing pretends to be a map.

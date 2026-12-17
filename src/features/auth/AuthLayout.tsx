@@ -10,7 +10,7 @@ import { t } from '@/i18n';
 import { spacing } from '@/theme/spacing';
 import { colors } from '@/theme/colors';
 
-export type AuthLayoutProps = Pick<ScreenContainerProps, 'footer' | 'scroll'> & {
+export type AuthLayoutProps = Pick<ScreenContainerProps, 'footer' | 'scroll' | 'errorSignal'> & {
   title: string;
   subtitle?: string;
   icon?: IconName;
@@ -22,10 +22,10 @@ export type AuthLayoutProps = Pick<ScreenContainerProps, 'footer' | 'scroll'> & 
 };
 
 /** Shared frame for auth/onboarding screens: back button, optional icon, title + subtitle, sticky footer. */
-export function AuthLayout({ title, subtitle, icon, back = true, onBack, right, children, footer, scroll = true, testID }: AuthLayoutProps) {
+export function AuthLayout({ title, subtitle, icon, back = true, onBack, right, children, footer, scroll = true, testID, errorSignal }: AuthLayoutProps) {
   const router = useRouter();
   return (
-    <ScreenContainer footer={footer} scroll={scroll} testID={testID}>
+    <ScreenContainer footer={footer} scroll={scroll} testID={testID} errorSignal={errorSignal}>
       <OfflineBanner />
       <View style={styles.top}>
         {back ? (

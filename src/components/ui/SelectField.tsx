@@ -13,12 +13,12 @@ import { Text } from './Text';
 import type { FieldComponentProps } from './TextField';
 
 export type SelectOption = { value: string; label: string; hint?: string };
-export type SelectFieldProps = FieldComponentProps<string> & { options: SelectOption[]; searchPlaceholder?: string; sheetTitle?: string };
+export type SelectFieldProps = FieldComponentProps<string> & { options: SelectOption[]; searchPlaceholder?: string; sheetTitle?: string; searchable?: boolean };
 
 /** Opens a bottom sheet with search + checkmark list (Section 8.6-G). */
 export function SelectField({
   label, helper, error, success, disabled, readOnly, icon = 'city', placeholder, testID = 'select-field', value, onChangeValue, onBlur,
-  options, searchPlaceholder, sheetTitle,
+  options, searchPlaceholder, sheetTitle, searchable = true,
 }: SelectFieldProps) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState('');
@@ -56,7 +56,7 @@ export function SelectField({
         </Pressable>
       </FieldShell>
       <BottomSheet visible={open} onClose={close} title={sheetTitle ?? label} maxHeight={0.8}>
-        <SearchField placeholder={searchPlaceholder ?? t('forms.city.placeholder')} onSearch={setQ} />
+        {searchable ? <SearchField placeholder={searchPlaceholder ?? t('common.search')} onSearch={setQ} /> : null}
         <FlatList
           style={styles.list}
           data={filtered}

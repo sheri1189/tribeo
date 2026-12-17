@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useMemo, useRef } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import {
   Keyboard, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, StyleSheet, View, type StyleProp, type ViewStyle,
 } from 'react-native';
@@ -8,8 +8,12 @@ import { colors, isDark } from '@/theme/colors';
 import type { ScrollViewRef, ViewRef } from '@/lib/refs';
 import { layout } from '@/theme/spacing';
 
-type ScrollCtx = { ensureVisible: (node: ViewRef | null) => void };
-const ScrollContext = createContext<ScrollCtx>({ ensureVisible: () => undefined });
+type ScrollCtx = {
+  ensureVisible: (node: ViewRef | null) => void;
+  /** Fields that currently show an error; returns the un-register function. */
+  registerError: (node: ViewRef) => () => void;
+};
+const ScrollContext = createContext<ScrollCtx>({ ensureVisible: () => undefined, registerError: () => () => undefined });
 export const useScrollIntoView = () => useContext(ScrollContext);
 
 export type ScreenContainerProps = {
@@ -23,10 +27,12 @@ export type ScreenContainerProps = {
   contentStyle?: StyleProp<ViewStyle>;
   edges?: { top?: boolean; bottom?: boolean };
   testID?: string;
+  /** Increment after a failed submit to scroll to the first field showing an error. */
+  errorSignal?: number;
 };
 
 export function ScreenContainer({
-  children, scroll = true, padded = true, refreshing, onRefresh, footer, contentStyle, edges, testID,
+  children, scroll = true, padded = true, refreshing, onRefresh, footer, contentStyle, edges, testID, errorSignal,
 }: ScreenContainerProps) {
   const insets = useSafeAreaInsets();
   const scrollRef = useRef<ScrollViewRef>(null);
@@ -45,7 +51,36 @@ export function ScreenContainer({
       /* measuring is best-effort */
     }
   }, []);
-  const ctx = useMemo(() => ({ ensureVisible }), [ensureVisible]);
+  const errors = useRef(new Set<ViewRef>());
+  const registerError = useCallback((node: ViewRef) => {
+    const set = errors.current;
+    set.add(node);
+    return () => void set.delete(node);
+  }, []);
+  useEffect(() => {
+    if (!errorSignal) return undefined;
+    // Wait a moment so the error texts from this submit are on screen.
+    const id = setTimeout(() => {
+      const sv = scrollRef.current;
+      const inner = sv?.getInnerViewRef?.();
+      if (!sv || !inner) return;
+      let top = Infinity;
+      for (const node of errors.current) {
+        try {
+          node.measureLayout(inner as never, (_x: number, y: number) => {
+            if (y < top) {
+              top = y;
+              sv.scrollTo({ y: Math.max(0, y - 24), animated: true });
+            }
+          }, () => undefined);
+        } catch {
+          /* measuring is best-effort */
+        }
+      }
+    }, 120);
+    return () => clearTimeout(id);
+  }, [errorSignal]);
+  const ctx = useMemo(() => ({ ensureVisible, registerError }), [ensureVisible, registerError]);
 
   const body = scroll ? (
     <ScrollView

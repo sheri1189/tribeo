@@ -237,3 +237,29 @@ describe('demo data', () => {
     assert.equal(after.n, before.n);
   });
 });
+
+describe('the exact payloads the onboarding screens send', () => {
+  it('are accepted and read back unchanged', async () => {
+    const p = await person(local);
+    await p.rpc('save_basics', { ...basics(), pronouns: '', bio: '', occupation: '', education: '', relationship_status: '', show_relationship: false, hometown: '' });
+    const city = await one<{ id: string; country_code: string }>("select id, country_code from cities where name = 'Lahore'");
+    await p.rpc('save_location', { country_code: city.country_code, city_id: city.id, area: '', address: '', latitude: null, longitude: null, max_distance_km: 40 });
+    const ids = (await all<{ id: string }>('select id from interests order by slug limit 3')).map((r) => r.id);
+    await p.rpc('save_interests', ids, ['Restoring cameras']);
+    const lifestyle = {
+      activities: ['board_games'], indoor_outdoor: 'both', weekend: ['friends'], weekend_text: '', meetup_types: ['coffee'], availability: { mon: ['evening'] },
+      professional: ['ai'], professional_text: '', social_energy: 50, smoking: '', drinking: '', languages: [{ code: 'ur', proficiency: 'native' }],
+    };
+    await p.rpc('save_lifestyle', lifestyle);
+    type Saved = { preferences: Record<string, unknown>; lifestyle: Record<string, unknown>; location: { latitude: number | null } };
+    const before = await p.rpc<Saved>('get_my_onboarding');
+    await p.rpc('save_preferences', { ...before.preferences, preferred_interest_ids: ids.slice(0, 1), age_min: 18, age_max: 65 });
+    const after = await p.rpc<Saved>('get_my_onboarding');
+    assert.equal(after.preferences.max_distance_km, 40);
+    assert.equal(after.preferences.age_max, 65);
+    assert.deepEqual(after.preferences.preferred_interest_ids, ids.slice(0, 1));
+    assert.deepEqual(after.lifestyle.availability, { mon: ['evening'] });
+    assert.deepEqual(after.lifestyle.activities, ['board_games']);
+    assert.equal(after.location.latitude, null);
+  });
+});

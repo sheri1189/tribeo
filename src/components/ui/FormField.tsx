@@ -1,5 +1,6 @@
 import React from 'react';
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
+import type { TextInputRef } from '@/lib/refs';
 import { TextField, type FieldComponentProps, type TextFieldProps } from './TextField';
 
 export type TextFieldExtra = Omit<TextFieldProps, keyof FieldComponentProps<string>>;
@@ -23,13 +24,18 @@ export function FormField<T extends FieldValues, V = string, E extends object = 
     <Controller
       control={control}
       name={name}
-      render={({ field: { value, onChange, onBlur }, fieldState: { error, isTouched, isDirty } }) => (
+      render={({ field: { value, onChange, onBlur, ref }, fieldState: { error, isTouched, isDirty } }) => (
         <Cmp
           {...(rest as unknown as FieldComponentProps<V> & E)}
           testID={(rest as { testID?: string }).testID ?? `field-${name}`}
           value={value as V}
           onChangeValue={onChange as (v: V) => void}
           onBlur={onBlur}
+          // Lets a failed submit focus the first invalid text field. TextField keeps its own ref stable.
+          inputRef={(el: TextInputRef | null) => {
+            ref(el);
+            (rest as { inputRef?: (r: TextInputRef | null) => void }).inputRef?.(el);
+          }}
           error={error?.message}
           success={showSuccess ? !error && (isTouched || isDirty) && !!value : undefined}
         />

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Modal, Pressable, StyleSheet, View, useWindowDimensions, type ViewStyle, type StyleProp } from 'react-native';
+import { KeyboardAvoidingView, Modal, Pressable, StyleSheet, View, useWindowDimensions, type ViewStyle, type StyleProp } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
@@ -63,7 +63,8 @@ export function BottomSheet({ visible, onClose, title, children, maxHeight = 0.8
   if (!mounted) return null;
   return (
     <Modal transparent visible animationType="none" onRequestClose={onClose} statusBarTranslucent>
-      <GestureHandlerRootView style={styles.root}>
+      <GestureHandlerRootView style={styles.fill}>
+        <KeyboardAvoidingView behavior="padding" style={styles.root}>
         <Animated.View style={[StyleSheet.absoluteFill, styles.scrim, scrimStyle]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t('a11y.close')} accessibilityRole="button" />
         </Animated.View>
@@ -85,12 +86,14 @@ export function BottomSheet({ visible, onClose, title, children, maxHeight = 0.8
             <View style={[styles.content, contentStyle]}>{children}</View>
           </Animated.View>
         </GestureDetector>
+        </KeyboardAvoidingView>
       </GestureHandlerRootView>
     </Modal>
   );
 }
 
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
   root: { flex: 1, justifyContent: 'flex-end' },
   scrim: { backgroundColor: colors.overlay },
   sheet: {

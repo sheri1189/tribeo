@@ -1,14 +1,21 @@
 import React, { useEffect } from 'react';
 import { AppState } from 'react-native';
-import { Tabs } from 'expo-router';
+import { Tabs, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon, type IconName } from '@/components/ui/Icon';
-import { call } from '@/lib/rpc';
+import { takeInvite } from '@/features/social/invite';
+import { call, useRpc } from '@/lib/rpc';
 import { colors } from '@/theme/colors';
 import { t } from '@/i18n';
 
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const requests = useRpc<{ incoming: unknown[] }>('my_friend_requests', undefined, { refetchInterval: 60_000 });
+  // An invitation opened before signing up is shown now.
+  useEffect(() => {
+    void takeInvite().then((token) => token && router.push(`/invite/${token}` as never));
+  }, [router]);
   // "Active recently" comes from this.
   useEffect(() => {
     void call('touch_activity');
@@ -32,6 +39,7 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="index" options={tab(t('tabs.discover'), 'compass')} />
+      <Tabs.Screen name="friends" options={{ ...tab(t('tabs.friends'), 'users'), tabBarBadge: requests.data?.incoming.length || undefined }} />
     </Tabs>
   );
 }

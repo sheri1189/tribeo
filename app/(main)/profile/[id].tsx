@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { Badge } from '@/components/ui/Badge';
@@ -9,6 +9,8 @@ import { Chip } from '@/components/ui/Chip';
 import { ListItem } from '@/components/ui/ListItem';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
+import { useAuth } from '@/features/auth/useAuth';
+import { RelationActions } from '@/features/social/RelationActions';
 import type { Profile } from '@/features/discover/model';
 import { ProfilePhoto, placeLine } from '@/features/discover/ProfileCard';
 import { useRpc } from '@/lib/rpc';
@@ -34,6 +36,9 @@ function Chips({ title, items, highlight = [] }: { title: string; items: string[
 function Body({ p }: { p: Profile }) {
   const { width } = useWindowDimensions();
   const units = useUnits((s) => s.units);
+  const router = useRouter();
+  const own = useAuth((s) => s.session?.user.id) === p.user_id;
+  const follows = (kind: string) => router.push({ pathname: '/(main)/follows/[id]', params: { id: p.user_id, kind } } as never);
   const photoWidth = width - layout.screenPadding * 2;
   const facts = [
     p.pronouns && { icon: 'smile' as const, title: p.pronouns },
@@ -68,6 +73,8 @@ function Body({ p }: { p: Profile }) {
           {[t('profile.friends', { n: p.friends }), t('profile.followers', { n: p.followers }), p.mutual_friends ? t('discover.mutual', { n: p.mutual_friends }) : null].filter(Boolean).join(' · ')}
         </Text>
       </View>
+      {own ? null : <RelationActions person={p} />}
+      <ListItem icon="users" title={t('social.followsTitle')} chevron onPress={() => follows('followers')} testID="btn-follows" />
       {p.bio ? (
         <Card>
           <Text variant="body">{p.bio}</Text>

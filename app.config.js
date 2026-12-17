@@ -49,6 +49,7 @@ module.exports = {
       ['expo-notifications', { color: PRIMARY }],
       '@sentry/react-native',
       'expo-asset',
+      ['expo-contacts', { contactsPermission: `${APP_NAME} checks your contacts only when you ask, to find friends already here. Your address book is never stored.` }],
     ],
     experiments: { typedRoutes: true },
     runtimeVersion: { policy: 'fingerprint' },

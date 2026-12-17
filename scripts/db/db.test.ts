@@ -33,7 +33,8 @@ describe('locked down by default', () => {
   it('lets anonymous users run no function of ours, and signed-in users no maintenance function', async () => {
     const anon = await all(`select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') and p.prolang <> (select oid from pg_language where lanname = 'c')`);
-    assert.deepEqual(anon, []);
+    // The one exception: an invitation link can be previewed before signing up.
+    assert.deepEqual(anon.map((r) => (r as { proname: string }).proname), ['invitation_preview']);
     const r = await one<{ a: boolean; b: boolean }>(`select has_function_privilege('authenticated', 'private.purge_deleted_accounts()', 'execute') a,
       has_function_privilege('authenticated', 'private.advance(uuid,int)', 'execute') b`);
     assert.deepEqual(r, { a: false, b: false });

@@ -455,3 +455,107 @@ profile.friends	{{n}} friends	{{n}} دوست
 profile.followers	{{n}} followers	{{n}} فالوورز
 profile.interests	Interests	دلچسپیاں
 profile.activities	Activities	سرگرمیاں
+tabs.friends	Friends	دوست
+forms.image.choose	Choose a picture	تصویر منتخب کریں
+forms.image.replace	Replace picture	تصویر بدلیں
+forms.requestMessage.label	Message	پیغام
+forms.requestMessage.placeholder	Say hi — e.g. We both love hiking!	سلام کہیں — مثلاً ہم دونوں کو ہائیکنگ پسند ہے!
+social.requestTitle	Add {{name}}	{{name}} کو شامل کریں
+social.sendRequest	Send request	درخواست بھیجیں
+social.requestSent	Friend request sent.	دوستی کی درخواست بھیج دی گئی۔
+social.addFriend	Send friend request	دوستی کی درخواست بھیجیں
+social.cancelRequest	Cancel request	درخواست واپس لیں
+social.accept	Accept	قبول کریں
+social.decline	Decline	مسترد کریں
+social.removeFriend	Remove friend	دوست ہٹائیں
+social.removeTitle	Remove {{name}} from your friends?	{{name}} کو دوستوں سے ہٹائیں؟
+social.follow	Follow	فالو کریں
+social.unfollow	Unfollow	فالو ختم کریں
+social.followPending	Follow requested	فالو کی درخواست بھیجی گئی
+social.block	Block	بلاک کریں
+social.unblock	Unblock	ان بلاک
+social.blockTitle	Block {{name}}?	{{name}} کو بلاک کریں؟
+social.blockMessage	You won't see each other, and any friendship or follow ends.	آپ ایک دوسرے کو نہیں دیکھ سکیں گے اور دوستی یا فالو ختم ہو جائے گا۔
+social.blocked	{{name}} is blocked.	{{name}} کو بلاک کر دیا گیا۔
+social.blockedTitle	Blocked people	بلاک کیے گئے لوگ
+social.noBlocked	You haven't blocked anyone	آپ نے کسی کو بلاک نہیں کیا
+social.friends	Friends	دوست
+social.requests	Requests	درخواستیں
+social.requestsCount	Requests ({{n}})	درخواستیں ({{n}})
+social.sent	Sent	بھیجی گئی
+social.searchFriends	Search friends	دوست تلاش کریں
+social.noFriends	No friends yet	ابھی کوئی دوست نہیں
+social.noFriendsMessage	Say hi to someone on Discover, or invite people you know.	Discover میں کسی کو سلام کریں یا جاننے والوں کو بلائیں۔
+social.noIncoming	No new requests	کوئی نئی درخواست نہیں
+social.noOutgoing	No pending requests	کوئی زیرِ التوا درخواست نہیں
+social.followsTitle	Followers and following	فالوورز اور فالوونگ
+social.kind.followers	Followers	فالوورز
+social.kind.following	Following	فالوونگ
+social.kind.requests	Requests	درخواستیں
+social.noFollows	Nobody here yet	ابھی کوئی نہیں
+report.title	Report	رپورٹ کریں
+report.helper	Our team reviews every report.	ہماری ٹیم ہر رپورٹ دیکھتی ہے۔
+report.reason	Reason	وجہ
+report.details	Details	تفصیل
+report.detailsPlaceholder	What happened?	کیا ہوا؟
+report.screenshot	Screenshot	اسکرین شاٹ
+report.alsoBlock	Also block this person	اس شخص کو بلاک بھی کریں
+report.submit	Send report	رپورٹ بھیجیں
+report.sent	Thank you. Your report was sent.	شکریہ۔ آپ کی رپورٹ بھیج دی گئی۔
+options.reportReason.fake_profile	Fake profile	جعلی پروفائل
+options.reportReason.harassment	Harassment	ہراسانی
+options.reportReason.inappropriate	Inappropriate content	نامناسب مواد
+options.reportReason.spam	Spam	اسپیم
+options.reportReason.unsafe_event	Unsafe event	غیر محفوظ ایونٹ
+options.reportReason.underage	Underage	کم عمر
+options.reportReason.other	Other	دیگر
+options.channel.whatsapp	WhatsApp	واٹس ایپ
+options.channel.sms	Text message	ایس ایم ایس
+options.channel.email	Email	ای میل
+options.channel.link	Copy link	لنک کاپی کریں
+options.channel.share	Share…	شیئر کریں…
+invite.title	Invite friends	دوستوں کو بلائیں
+invite.channel	Send with	کس ذریعے بھیجیں
+invite.recipientName	Their name	ان کا نام
+invite.recipientNamePlaceholder	e.g. Sara	مثلاً Sara
+invite.recipientHint	Email or phone number	ای میل یا فون نمبر
+invite.recipientHintPlaceholder	(555) 123-4567 or emily@example.com	(555) 123-4567 یا emily@example.com
+invite.needEmail	Enter their email address.	ان کا ای میل لکھیں۔
+invite.message	Message	پیغام
+invite.prefill	Join me on {{app}} so we can meet up. — {{name}}	{{app}} پر آئیں تاکہ ہم ملیں۔ — {{name}}
+invite.subject	Join me on {{app}}	{{app}} پر میرے ساتھ شامل ہوں
+invite.send	Send invitation	دعوت بھیجیں
+invite.copied	Link copied.	لنک کاپی ہو گیا۔
+invite.cannotOpen	Couldn't open that app. The link was copied instead.	وہ ایپ نہیں کھلی۔ لنک کاپی کر دیا گیا ہے۔
+invite.socialNote	Facebook and Instagram don't let apps message your contacts. Share your link there yourself.	Facebook اور Instagram ایپس کو آپ کے رابطوں کو پیغام بھیجنے نہیں دیتے۔ اپنا لنک وہاں خود شیئر کریں۔
+invite.history	Your invitations	آپ کی دعوتیں
+invite.none	You haven't invited anyone yet.	آپ نے ابھی کسی کو نہیں بلایا۔
+invite.revoke	Cancel invitation	دعوت منسوخ کریں
+invite.status.created	Sent	بھیجی گئی
+invite.status.opened	Opened	کھولی گئی
+invite.status.registered	Signed up	سائن اپ ہوا
+invite.status.accepted	Accepted	قبول ہوئی
+invite.status.declined	Declined	مسترد ہوئی
+invite.status.revoked	Cancelled	منسوخ
+invite.status.expired	Expired	میعاد ختم
+invite.invitation	Invitation	دعوت
+invite.from	{{name}} invited you to {{app}}	{{name}} نے آپ کو {{app}} پر بلایا ہے
+invite.join	Create your account	اپنا اکاؤنٹ بنائیں
+invite.accepted	You're now friends.	اب آپ دوست ہیں۔
+invite.own	This is your own invitation link.	یہ آپ کا اپنا دعوتی لنک ہے۔
+invite.state.used	This invitation was already used.	یہ دعوت پہلے استعمال ہو چکی ہے۔
+invite.state.expired	This invitation has expired.	اس دعوت کی میعاد ختم ہو گئی ہے۔
+invite.state.revoked	This invitation was cancelled.	یہ دعوت منسوخ کر دی گئی ہے۔
+contacts.title	Find friends from contacts	رابطوں سے دوست تلاش کریں
+contacts.consent	If you allow it, your phone turns contact emails into one-way codes and checks which belong to members. Names and numbers are not uploaded. You can delete the codes at any time.	اجازت دینے پر آپ کا فون رابطوں کے ای میل کو یک طرفہ کوڈز میں بدل کر دیکھتا ہے کہ کون ممبر ہے۔ نام اور نمبر اپ لوڈ نہیں ہوتے۔ کوڈز کبھی بھی حذف کر سکتے ہیں۔
+contacts.allow	Allow	اجازت دیں
+contacts.notNow	Not now	ابھی نہیں
+contacts.denied	Contact access is off. You can turn it on in your phone's settings.	رابطوں تک رسائی بند ہے۔ فون کی سیٹنگز سے آن کر سکتے ہیں۔
+contacts.none	No members found in your contacts	آپ کے رابطوں میں کوئی ممبر نہیں ملا
+contacts.delete	Delete imported contacts	درآمد شدہ رابطے حذف کریں
+contacts.deleted	Imported contacts deleted.	درآمد شدہ رابطے حذف ہو گئے۔
+errors.already_friends	You're already friends.	آپ پہلے ہی دوست ہیں۔
+errors.request_exists	There's already a request between you.	آپ کے درمیان پہلے سے ایک درخواست موجود ہے۔
+errors.not_allowed	This person's settings don't allow that.	اس شخص کی سیٹنگز اس کی اجازت نہیں دیتیں۔
+errors.rate_limited	You've done that a lot today. Try again tomorrow.	آج یہ بہت بار ہو چکا ہے۔ کل دوبارہ کوشش کریں۔
+errors.expired	This has expired.	اس کی میعاد ختم ہو چکی ہے۔

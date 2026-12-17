@@ -38,7 +38,8 @@ const SIGNED_OUT_SCREENS = ['welcome', 'sign-in', 'sign-up', 'verify-email', 'fo
 export function guardRedirect(target: string, segments: readonly string[], recovering: boolean, signedIn: boolean): string | null {
   const [group, screen] = segments;
   if (target === '/loading') return null;
-  if (group === 'legal') return null;
+  // Invitation links work signed in or out.
+  if (group === 'legal' || group === 'invite') return null;
   if (recovering && group === '(auth)' && screen === 'reset-password') return null;
   if (!signedIn) {
     if (group === 'dev') return null;

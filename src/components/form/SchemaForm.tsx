@@ -12,13 +12,18 @@ import type { CallResult } from '@/lib/rpc';
 import { t } from '@/i18n';
 import { WhenField } from './WhenField';
 import { PlaceField, type Place } from './PlaceField';
+import { ImageField } from './ImageField';
+import type { Bucket } from '@/lib/storage';
 
 export type Option = { value: string; label: string };
 
 export type Field = {
   name: string;
   label: string;
-  type?: 'text' | 'area' | 'number' | 'select' | 'chips' | 'switch' | 'date' | 'time' | 'place';
+  type?: 'text' | 'area' | 'number' | 'select' | 'chips' | 'switch' | 'date' | 'time' | 'place' | 'image';
+  /** Where an image field uploads to. */
+  bucket?: Bucket;
+  aspect?: [number, number];
   placeholder?: string;
   helper?: string;
   icon?: IconName;
@@ -120,6 +125,8 @@ export function SchemaForm({ fields, initial, submitLabel, submitIcon = 'check',
         return <WhenField {...shared} mode={f.type} placeholder={f.placeholder} value={text} onChangeValue={(v) => set(f.name, v)} />;
       case 'place':
         return <PlaceField {...shared} value={values[f.name] as Place} onChangeValue={(v) => set(f.name, v)} />;
+      case 'image':
+        return <ImageField {...shared} bucket={f.bucket ?? 'photos'} aspect={f.aspect} value={text} onChangeValue={(v) => set(f.name, v)} />;
       default:
         return (
           <TextField {...shared} icon={f.icon ?? 'edit'} placeholder={f.placeholder} helper={f.helper} keyboardType={f.type === 'number' ? 'decimal-pad' : 'default'}

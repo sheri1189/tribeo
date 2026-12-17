@@ -54,3 +54,27 @@ A failed call returns a stable code in `message` and, where it applies, the form
 | `saved_people` / `remove_saved` | `p_target` | People saved for later |
 | `save_discovery_filters` | `p` (filter object) | |
 | `touch_activity` | | Marks the caller active now |
+
+## Friends, follows and safety
+| Function | Arguments | Result |
+|---|---|---|
+| `send_friend_request` | `p_user`, `p_message?` (200) | request id; `already_friends`, `request_exists`, `not_allowed`, `rate_limited` |
+| `respond_friend_request` | `p_id`, `p_accept` | |
+| `cancel_friend_request` / `remove_friend` | id | |
+| `my_friends` | `p_search?`, `p_mutual_with?` | people with `mutual_friends` |
+| `my_friend_requests` | | `{incoming, outgoing}` |
+| `follow_user` / `unfollow_user` | `p_user` | `active` or `pending` |
+| `respond_follow` | `p_follower`, `p_accept` (false also removes a follower) | |
+| `follow_list` | `p_user`, `p_kind` (`followers`, `following`, `requests`) | people |
+| `block_user` / `unblock_user` / `blocked_list` | `p_user` | |
+| `submit_report` | `p`: `target_type`, `target_id`, `target_user_id?`, `reason`, `details?`, `screenshot_path?` (in `reports/<uid>/`), `also_block?` | report id |
+
+## Invitations and contacts
+| Function | Arguments | Result |
+|---|---|---|
+| `create_invitation` | `p`: `channel`, `recipient_name?`, `recipient_hint?`, `message?` | `{id, token, expires_at}`; the token is not stored |
+| `my_invitations` / `revoke_invitation` | `p_id` | |
+| `invitation_preview` | `p_token` (works signed out) | `{inviter_name, message, state, own}` |
+| `respond_invitation` | `p_token`, `p_accept` | accepting makes you friends; `expired` |
+| `match_contacts` | `p_hashes` (SHA-256 of lower-case emails, at most 2000) | members who allow contact discovery |
+| `delete_contacts` | | |

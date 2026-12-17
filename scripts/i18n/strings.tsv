@@ -728,3 +728,50 @@ options.cancelReason.not_well	Not feeling well	Not feeling well
 options.cancelReason.other	Other	Other
 errors.registration_closed	Registration is closed.	Registration is closed.
 errors.event_full	This event is full.	This event is full.
+tabs.tableTalk	Table Talk	Table Talk
+talk.create	Start a Table Talk	Start a Table Talk
+talk.live	Live now	Live now
+talk.mine	Mine	Mine
+talk.none	Nothing live right now	Nothing live right now
+talk.left	{{n}} min left	{{n}} min left
+talk.status.active	Live	Live
+talk.status.ended	Ended	Ended
+talk.status.expired	Expired	Expired
+talk.status.cancelled	Cancelled	Cancelled
+talk.from	From	From
+talk.until	Until	Until
+talk.message	Message	Message
+talk.messagePlaceholder	I'll be at the corner table — come say hi!	I'll be at the corner table — come say hi!
+talk.audience	Who should know	Who should know
+talk.radius.mi	Radius (miles)	Radius (miles)
+talk.radius.km	Radius (km)	Radius (km)
+talk.capacity	Capacity	Capacity
+talk.approval	Approve people before they join	Approve people before they join
+talk.estimate	Estimate reach	Estimate reach
+talk.reach	About {{n}} people will be told.	About {{n}} people will be told.
+talk.broadcast	Broadcast now	Broadcast now
+talk.join	Join	Join
+talk.interested	I'm interested	I'm interested
+talk.interestedDone	Marked as interested	Marked as interested
+talk.requested	Waiting for the host to approve you.	Waiting for the host to approve you.
+talk.leave	Can't make it	Can't make it
+talk.contact	Message host	Message host
+talk.hide	Hide this	Hide this
+talk.endNow	End now	End now
+talk.joinedCount	{{n}} joined	{{n}} joined
+talk.state.interested	Interested	Interested
+talk.state.requested	Asked to join	Asked to join
+talk.state.joined	Joined	Joined
+talk.stats.total	Total	Total
+talk.stats.active	Active	Active
+talk.stats.completed	Completed	Completed
+talk.stats.expired	Expired	Expired
+talk.stats.reached	Reached	Reached
+talk.stats.views	Views	Views
+talk.stats.interested	Interested	Interested
+talk.stats.joined	Confirmed	Confirmed
+options.audience.all	Everyone within 60 miles	Everyone within 60 miles
+options.audience.nearby	Nearby	Nearby
+options.audience.tribe	Tribes	Tribes
+options.audience.community	Communities	Communities
+options.audience.interest	Shared interests	Shared interests

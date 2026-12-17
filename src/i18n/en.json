@@ -321,7 +321,12 @@
       "tribes": "Tribe members",
       "hidden": "Hidden",
       "nobody": "Nobody",
-      "approval": "Approval required"
+      "approval": "Approval required",
+      "all": "Everyone within 60 miles",
+      "nearby": "Nearby",
+      "tribe": "Tribes",
+      "community": "Communities",
+      "interest": "Shared interests"
     },
     "activity": {
       "hiking": "Hiking",
@@ -653,7 +658,8 @@
     "discover": "Discover",
     "friends": "Friends",
     "messages": "Messages",
-    "events": "Events"
+    "events": "Events",
+    "tableTalk": "Table Talk"
   },
   "menu": {
     "title": "Menu",
@@ -984,5 +990,56 @@
     "referredBy": "Suggested by {{name}}",
     "inviteFriends": "Invite friends",
     "attendees": "Going"
+  },
+  "talk": {
+    "create": "Start a Table Talk",
+    "live": "Live now",
+    "mine": "Mine",
+    "none": "Nothing live right now",
+    "left": "{{n}} min left",
+    "status": {
+      "active": "Live",
+      "ended": "Ended",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "from": "From",
+    "until": "Until",
+    "message": "Message",
+    "messagePlaceholder": "I'll be at the corner table — come say hi!",
+    "audience": "Who should know",
+    "radius": {
+      "mi": "Radius (miles)",
+      "km": "Radius (km)"
+    },
+    "capacity": "Capacity",
+    "approval": "Approve people before they join",
+    "estimate": "Estimate reach",
+    "reach": "About {{n}} people will be told.",
+    "broadcast": "Broadcast now",
+    "join": "Join",
+    "interested": "I'm interested",
+    "interestedDone": "Marked as interested",
+    "requested": "Waiting for the host to approve you.",
+    "leave": "Can't make it",
+    "contact": "Message host",
+    "hide": "Hide this",
+    "endNow": "End now",
+    "joinedCount": "{{n}} joined",
+    "state": {
+      "interested": "Interested",
+      "requested": "Asked to join",
+      "joined": "Joined"
+    },
+    "stats": {
+      "total": "Total",
+      "active": "Active",
+      "completed": "Completed",
+      "expired": "Expired",
+      "reached": "Reached",
+      "views": "Views",
+      "interested": "Interested",
+      "joined": "Confirmed"
+    }
   }
 }

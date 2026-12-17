@@ -1,6 +1,6 @@
 # Production migration runbook
 
-**Status: waiting for your approval. Nothing on the cloud project has been changed.**
+**Status: do not run yet. The new cloud project is created; migrations run after the whole project is complete. Nothing on the cloud has been changed.**
 
 The current cloud project still holds the old CircleSync schema. The Tribeo app cannot work against it. There are two ways forward.
 
@@ -15,7 +15,7 @@ The migrations have been tested from an empty database on local PostgreSQL 17 wi
 ## A. New project
 1. Create a project on supabase.com.
 2. SQL Editor: run these one at a time, in order, stopping at the first error:
-   `supabase/migrations/0001_foundation.sql` to `0010_onboarding.sql`, then `supabase/seed.sql`.
+   every file in `supabase/migrations/` in name order (`0001_foundation.sql` first), then `supabase/seed.sql`.
 3. Put the new URL, publishable key, project ref and database password in `.env.local`, and the secret key in `.env.secrets`.
 4. Configure authentication (below) and run the checks.
 

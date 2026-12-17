@@ -45,7 +45,8 @@ export function guardRedirect(target: string, segments: readonly string[], recov
     return group === '(auth)' && SIGNED_OUT_SCREENS.includes(screen ?? '') ? null : target;
   }
   if (target === '/restricted') return group === 'restricted' ? null : target;
-  if (target === '/(main)') return group === undefined || group === 'restricted' || group === '(auth)' || group === '(onboarding)' ? target : null;
+  // Onboarding screens stay reachable afterwards: they double as the profile editor.
+  if (target === '/(main)') return group === undefined || group === 'restricted' || group === '(auth)' ? target : null;
   if (target.startsWith('/(onboarding)')) return group === '(onboarding)' ? null : target;
   return `/${group}/${screen}` === target ? null : target;
 }

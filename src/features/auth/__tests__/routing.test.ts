@@ -27,5 +27,6 @@ describe('guardRedirect', () => {
   });
   it('lets a user go back to an earlier onboarding step', () => expect(guardRedirect('/(onboarding)/interests', ['(onboarding)', 'basics'], false, true)).toBeNull());
   it('keeps unfinished users inside onboarding', () => expect(guardRedirect('/(onboarding)/photos', ['(main)'], false, true)).toBe('/(onboarding)/photos'));
+  it('lets finished users open onboarding screens to edit their profile', () => expect(guardRedirect('/(main)', ['(onboarding)', 'basics'], false, true)).toBeNull());
   it('moves finished users out of the auth screens', () => expect(guardRedirect('/(main)', ['(auth)', 'sign-in'], false, true)).toBe('/(main)'));
 });

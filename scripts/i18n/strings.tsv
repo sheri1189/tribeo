@@ -396,3 +396,62 @@ units.km	{{value}} km	{{value}} کلومیٹر
 units.label	Distance units	فاصلے کی اکائی
 units.miles	Miles	میل
 units.kilometers	Kilometers	کلومیٹر
+forms.range	Enter a number from {{min}} to {{max}}.	{{min}} سے {{max}} تک عدد لکھیں۔
+forms.place.current	Using your current position.	آپ کا موجودہ مقام استعمال ہو رہا ہے۔
+forms.place.orCity	Or choose a city	یا شہر منتخب کریں
+tabs.discover	Discover	دریافت کریں
+menu.title	Menu	مینو
+menu.myProfile	My profile	میرا پروفائل
+menu.edit	Edit profile	پروفائل میں ترمیم
+menu.step.basics	About you	آپ کے بارے میں
+menu.step.photos	Photos	تصاویر
+menu.step.location	Location	مقام
+menu.step.interests	Interests	دلچسپیاں
+menu.step.lifestyle	Lifestyle and languages	طرزِ زندگی اور زبانیں
+menu.step.preferences	Preferences and privacy	ترجیحات اور رازداری
+discover.section.recommended	Recommended	تجویز کردہ
+discover.section.nearby	People nearby	قریبی لوگ
+discover.section.interests	Similar interests	ملتی جلتی دلچسپیاں
+discover.section.mutual	Mutual connections	مشترکہ رابطے
+discover.section.new	New members	نئے ممبرز
+discover.section.active	Active people	فعال لوگ
+discover.section.community	Community members	کمیونٹی ممبرز
+discover.skip	Skip	چھوڑیں
+discover.save	Interested	دلچسپی ہے
+discover.undo	Undo last skip	آخری چھوڑا ہوا واپس لائیں
+discover.nothingToUndo	There's no skip to undo.	واپس لانے کو کچھ نہیں۔
+discover.away	{{distance}} away	{{distance}} دور
+discover.verified	Verified	تصدیق شدہ
+discover.mutual	{{n}} mutual friends	{{n}} مشترکہ دوست
+discover.photoOf	Photo of {{name}}	{{name}} کی تصویر
+discover.prevPhoto	Previous photo	پچھلی تصویر
+discover.nextPhoto	Next photo	اگلی تصویر
+discover.openProfile	Open {{name}}'s profile	{{name}} کا پروفائل کھولیں
+discover.empty.title	You're all caught up	فی الحال اتنے ہی لوگ ہیں
+discover.empty.message	Widen your filters or check back later.	فلٹرز وسیع کریں یا بعد میں دیکھیں۔
+saved.title	Saved people	محفوظ لوگ
+saved.empty.title	Nobody saved yet	ابھی کوئی محفوظ نہیں
+saved.empty.message	Swipe right on Discover to keep someone for later.	کسی کو بعد کے لیے رکھنے کو دائیں سوائپ کریں۔
+filters.title	Filters	فلٹرز
+filters.any	Any	کوئی بھی
+filters.ageMin	Minimum age	کم از کم عمر
+filters.ageMax	Maximum age	زیادہ سے زیادہ عمر
+filters.ageOrder	Must be at least the minimum age.	کم از کم عمر سے کم نہیں ہو سکتی۔
+filters.distance	Maximum distance ({{unit}})	زیادہ سے زیادہ فاصلہ ({{unit}})
+filters.availability	Available on	دستیاب دن
+filters.verifiedOnly	Verified people only	صرف تصدیق شدہ لوگ
+filters.active	Recently active	حال ہی میں فعال
+filters.day	Last 24 hours	پچھلے 24 گھنٹے
+filters.week	Last 7 days	پچھلے 7 دن
+filters.apply	Apply filters	فلٹرز لگائیں
+filters.saveDefault	Save as default	ڈیفالٹ محفوظ کریں
+filters.clear	Clear all	سب صاف کریں
+filters.saved	Saved as your default.	ڈیفالٹ محفوظ ہو گیا۔
+units.miShort	mi	میل
+units.kmShort	km	کلومیٹر
+profile.title	Profile	پروفائل
+profile.from	From {{place}}	{{place}} سے
+profile.friends	{{n}} friends	{{n}} دوست
+profile.followers	{{n}} followers	{{n}} فالوورز
+profile.interests	Interests	دلچسپیاں
+profile.activities	Activities	سرگرمیاں

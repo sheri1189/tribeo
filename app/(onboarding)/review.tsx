@@ -109,12 +109,15 @@ function Preview({ data }: { data: MyOnboarding }) {
 
 export default function Review() {
   const [busy, setBusy] = useState(false);
+  const router = useRouter();
   const finish = async () => {
     setBusy(true);
     const r = await call('complete_onboarding');
     // Once the account is marked complete the router leaves onboarding by itself.
-    if (r.ok) await refreshOnboarding();
-    else toast.error(r.message);
+    if (r.ok) {
+      await refreshOnboarding();
+      router.replace('/(main)' as never);
+    } else toast.error(r.message);
     setBusy(false);
   };
   return (

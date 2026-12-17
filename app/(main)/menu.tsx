@@ -1,0 +1,48 @@
+import React from 'react';
+import { View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Screen } from '@/components/Screen';
+import { LanguageRow } from '@/components/LanguagePicker';
+import { Button } from '@/components/ui/Button';
+import type { IconName } from '@/components/ui/Icon';
+import { ListItem } from '@/components/ui/ListItem';
+import { Text } from '@/components/ui/Text';
+import { signOut } from '@/features/auth/api';
+import { useAuth } from '@/features/auth/useAuth';
+import { t } from '@/i18n';
+
+const EDIT: { step: string; icon: IconName }[] = [
+  { step: 'basics', icon: 'name' },
+  { step: 'photos', icon: 'camera' },
+  { step: 'location', icon: 'city' },
+  { step: 'interests', icon: 'sparkles' },
+  { step: 'lifestyle', icon: 'compass' },
+  { step: 'preferences', icon: 'safety' },
+];
+
+export default function Menu() {
+  const router = useRouter();
+  const account = useAuth((s) => s.account);
+  const session = useAuth((s) => s.session);
+  const go = (path: string) => router.push(path as never);
+
+  return (
+    <Screen title={t('menu.title')} testID="screen-menu">
+      <View>
+        <ListItem icon="face" title={t('menu.myProfile')} subtitle={account?.first_name ?? undefined} chevron testID="menu-profile"
+          onPress={() => router.push({ pathname: '/(main)/profile/[id]', params: { id: session?.user.id } } as never)} />
+        <ListItem icon="heart" title={t('saved.title')} chevron testID="menu-saved" onPress={() => go('/(main)/saved')} />
+        <ListItem icon="settings" title={t('account.title')} chevron testID="menu-account" onPress={() => go('/(main)/account')} />
+      </View>
+      <View>
+        <Text variant="h3">{t('menu.edit')}</Text>
+        {EDIT.map((e) => (
+          <ListItem key={e.step} icon={e.icon} title={t(`menu.step.${e.step}`)} chevron testID={`edit-${e.step}`}
+            onPress={() => router.push({ pathname: `/(onboarding)/${e.step}`, params: { from: 'edit' } } as never)} />
+        ))}
+      </View>
+      <LanguageRow />
+      <Button title={t('buttons.logOut')} variant="secondary" leadingIcon="leave" onPress={() => void signOut()} />
+    </Screen>
+  );
+}

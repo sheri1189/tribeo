@@ -57,3 +57,10 @@ jest.mock('@/lib/supabase', () => {
 
 // Sentry ships ESM that Jest can't load; monitoring is off in tests anyway.
 jest.mock('@sentry/react-native', () => ({ init: jest.fn(), captureException: jest.fn(), wrap: (c: unknown) => c }));
+
+// Gestures need the native runtime; tests press the buttons that do the same thing.
+jest.mock('react-native-gesture-handler', () => {
+  const { View } = jest.requireActual('react-native');
+  const gesture: object = new Proxy({}, { get: () => () => gesture });
+  return { Gesture: { Pan: () => gesture, Tap: () => gesture }, GestureDetector: ({ children }: { children: unknown }) => children, GestureHandlerRootView: View };
+});

@@ -16,7 +16,7 @@ A failed call returns a stable code in `message` and, where it applies, the form
 | `min_photos` / `max_photos` | 2 to 6 photos |
 | `min_interests` | At least 3 interests |
 | `incomplete` | Onboarding cannot finish; `details` lists the missing steps |
-| `not_found` | Nothing with that id belongs to you |
+| `not_found` | Nothing with that id, or you may not see it |
 
 ## Account
 | Function | Arguments | Result |
@@ -43,3 +43,14 @@ A failed call returns a stable code in `message` and, where it applies, the form
 | `save_lifestyle` | `p`: `languages` `[{code, proficiency}]`, `activities`, `indoor_outdoor`, `weekend`, `weekend_text`, `meetup_types`, `availability`, `professional`, `professional_text`, `social_energy`, `smoking`, `drinking` | |
 | `save_preferences` | `p`: `age_min`, `age_max`, `max_distance_km`, `show_me`, `preferred_interest_ids`, `who_can_request`, `discoverable`, `distance_visibility`, `profile_visibility`, `who_can_message`, `who_can_follow`, `show_online`, `show_last_seen` | |
 | `complete_onboarding` | | |
+
+## Profiles and Discover
+| Function | Arguments | Result |
+|---|---|---|
+| `get_profile` | `p_user` | Public profile as the caller may see it |
+| `discover` | `p_filters` (`section`, `age_min`, `age_max`, `max_distance_km`, `gender`, `country_code`, `city_id`, `verified_only`, `active_within_hours`, `interest_ids`, `activities`, `languages`, `days`), `p_limit` (1-20), `p_exclude` | Scored profile cards |
+| `record_interaction` | `p_target`, `p_action` (`shown`, `skipped`, `saved`, `not_interested`), `p_reason?` | |
+| `undo_skip` | | The restored card, or null |
+| `saved_people` / `remove_saved` | `p_target` | People saved for later |
+| `save_discovery_filters` | `p` (filter object) | |
+| `touch_activity` | | Marks the caller active now |

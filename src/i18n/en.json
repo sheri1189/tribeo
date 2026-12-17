@@ -269,6 +269,11 @@
     },
     "lastSeen": {
       "label": "Show last seen"
+    },
+    "range": "Enter a number from {{min}} to {{max}}.",
+    "place": {
+      "current": "Using your current position.",
+      "orCity": "Or choose a city"
     }
   },
   "options": {
@@ -579,6 +584,82 @@
     "km": "{{value}} km",
     "label": "Distance units",
     "miles": "Miles",
-    "kilometers": "Kilometers"
+    "kilometers": "Kilometers",
+    "miShort": "mi",
+    "kmShort": "km"
+  },
+  "tabs": {
+    "discover": "Discover"
+  },
+  "menu": {
+    "title": "Menu",
+    "myProfile": "My profile",
+    "edit": "Edit profile",
+    "step": {
+      "basics": "About you",
+      "photos": "Photos",
+      "location": "Location",
+      "interests": "Interests",
+      "lifestyle": "Lifestyle and languages",
+      "preferences": "Preferences and privacy"
+    }
+  },
+  "discover": {
+    "section": {
+      "recommended": "Recommended",
+      "nearby": "People nearby",
+      "interests": "Similar interests",
+      "mutual": "Mutual connections",
+      "new": "New members",
+      "active": "Active people",
+      "community": "Community members"
+    },
+    "skip": "Skip",
+    "save": "Interested",
+    "undo": "Undo last skip",
+    "nothingToUndo": "There's no skip to undo.",
+    "away": "{{distance}} away",
+    "verified": "Verified",
+    "mutual": "{{n}} mutual friends",
+    "photoOf": "Photo of {{name}}",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "openProfile": "Open {{name}}'s profile",
+    "empty": {
+      "title": "You're all caught up",
+      "message": "Widen your filters or check back later."
+    }
+  },
+  "saved": {
+    "title": "Saved people",
+    "empty": {
+      "title": "Nobody saved yet",
+      "message": "Swipe right on Discover to keep someone for later."
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "any": "Any",
+    "ageMin": "Minimum age",
+    "ageMax": "Maximum age",
+    "ageOrder": "Must be at least the minimum age.",
+    "distance": "Maximum distance ({{unit}})",
+    "availability": "Available on",
+    "verifiedOnly": "Verified people only",
+    "active": "Recently active",
+    "day": "Last 24 hours",
+    "week": "Last 7 days",
+    "apply": "Apply filters",
+    "saveDefault": "Save as default",
+    "clear": "Clear all",
+    "saved": "Saved as your default."
+  },
+  "profile": {
+    "title": "Profile",
+    "from": "From {{place}}",
+    "friends": "{{n}} friends",
+    "followers": "{{n}} followers",
+    "interests": "Interests",
+    "activities": "Activities"
   }
 }

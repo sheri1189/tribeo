@@ -15,12 +15,15 @@ const href = (step: OnboardingStep) => `/(onboarding)/${step}` as never;
 /** Where "back" and "continue" lead. A step opened from the review screen returns there. */
 export function useStepNav(step: OnboardingStep) {
   const router = useRouter();
-  const fromReview = useLocalSearchParams<{ from?: string }>().from === 'review';
+  const from = useLocalSearchParams<{ from?: string }>().from;
+  const fromReview = from === 'review';
+  const editing = from === 'edit';
   const i = ONBOARDING_STEPS.indexOf(step);
   const go = (to: number) => router.replace(href(ONBOARDING_STEPS[to] as OnboardingStep));
   return {
-    next: () => go(fromReview ? ONBOARDING_STEPS.length - 1 : i + 1),
-    back: i === 0 ? undefined : () => go(fromReview ? ONBOARDING_STEPS.length - 1 : i - 1),
+    next: () => (editing ? router.back() : go(fromReview ? ONBOARDING_STEPS.length - 1 : i + 1)),
+    back: editing ? () => router.back() : i === 0 ? undefined : () => go(fromReview ? ONBOARDING_STEPS.length - 1 : i - 1),
+    editing,
     jump: go,
     index: i,
   };
@@ -48,15 +51,17 @@ export function OnboardingLayout({ step, title, subtitle, footer, errorSignal, c
       onBack={nav.back}
       errorSignal={errorSignal}
       testID={`screen-onboarding-${step}`}
-      right={<IconButton icon="leave" label={t('buttons.logOut')} onPress={() => void signOut()} testID="btn-logout" />}
+      right={nav.editing ? undefined : <IconButton icon="leave" label={t('buttons.logOut')} onPress={() => void signOut()} testID="btn-logout" />}
       footer={data ? footer?.(data) : undefined}
     >
+      {nav.editing ? null : (
       <ProgressStepper
-        steps={ONBOARDING_STEPS.map((s) => t(`onboarding.steps.${s}`))}
-        current={nav.index}
-        reached={data?.profile.onboarding_step ?? nav.index}
-        onSelect={nav.jump}
-      />
+          steps={ONBOARDING_STEPS.map((s) => t(`onboarding.steps.${s}`))}
+          current={nav.index}
+          reached={data?.profile.onboarding_step ?? nav.index}
+          onSelect={nav.jump}
+        />
+      )}
       <StateView loading={query.isPending} error={query.error} onRetry={() => void query.refetch()} skeleton={<SkeletonList />}>
         {data ? children(data) : null}
       </StateView>

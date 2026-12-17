@@ -1,7 +1,7 @@
 # Tribeo progress (branch v2-social; old app: tag circlesync-final)
 
 Done: 1 docs/rebrand · 2 database · 3 auth/onboarding · 4 discover · 5 friends/invites
-Phase 6: server done (0013, 0014); app screens next.
+Done: 6 tribes and messaging
 Phases 6+ app/server code is written without running typecheck, lint or tests (testing comes later, see TESTING_CHECKLIST.md).
 Cloud database: not touched; see PRODUCTION_MIGRATION_RUNBOOK.md.
 

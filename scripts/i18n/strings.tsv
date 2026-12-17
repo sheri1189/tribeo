@@ -559,3 +559,107 @@ errors.request_exists	There's already a request between you.	آپ کے درمی�
 errors.not_allowed	This person's settings don't allow that.	اس شخص کی سیٹنگز اس کی اجازت نہیں دیتیں۔
 errors.rate_limited	You've done that a lot today. Try again tomorrow.	آج یہ بہت بار ہو چکا ہے۔ کل دوبارہ کوشش کریں۔
 errors.expired	This has expired.	اس کی میعاد ختم ہو چکی ہے۔
+tabs.messages	Messages	Messages
+chat.title	Chat	Chat
+chat.message	Message	Message
+chat.info	Chat info	Chat info
+chat.placeholder	Write a message	Write a message
+chat.recording	Recording… tap stop to send	Recording… tap stop to send
+chat.voice	Voice message	Voice message
+chat.playVoice	Play voice message	Play voice message
+chat.photo	Photo	Photo
+chat.file	Attachment	Attachment
+chat.attach	Add attachment	Add attachment
+chat.camera	Camera	Camera
+chat.gallery	Photos and videos	Photos and videos
+chat.emoji	Emoji	Emoji
+chat.micDenied	Microphone access is off.	Microphone access is off.
+chat.editingLabel	Editing message	Editing message
+chat.replyingTo	Replying to	Replying to
+chat.reply	Reply	Reply
+chat.actions	Actions	Actions
+chat.deleted	Message deleted	Message deleted
+chat.deleteForMe	Delete for me	Delete for me
+chat.deleteForEveryone	Delete for everyone	Delete for everyone
+chat.automated	Automated reply	Automated reply
+chat.edited	Edited	Edited
+chat.status.sent	Sent	Sent
+chat.status.delivered	Delivered	Delivered
+chat.status.read	Read	Read
+chat.typing	Typing…	Typing…
+chat.online	Online	Online
+chat.lastSeen	Last seen {{at}}	Last seen {{at}}
+chat.members	{{n}} members	{{n}} members
+chat.empty	Say hello	Say hello
+chat.cannotSend	You can't send messages here.	You can't send messages here.
+chat.mute	Mute	Mute
+chat.unmute	Unmute	Unmute
+chat.admin	Admin	Admin
+chat.toggleAdmin	Change admin	Change admin
+chat.addMembers	Add friends	Add friends
+chat.leave	Leave group	Leave group
+chat.newGroup	New group	New group
+chat.noChats	No conversations yet	No conversations yet
+chat.noChatsMessage	Message a friend from their profile.	Message a friend from their profile.
+chat.you	You:	You:
+chat.kind.text	Message	Message
+chat.kind.image	Photo	Photo
+chat.kind.video	Video	Video
+chat.kind.voice	Voice message	Voice message
+chat.kind.file	File	File
+chat.kind.system	Update	Update
+chat.groupName	Group name	Group name
+chat.groupNamePlaceholder	e.g. Weekend plans	e.g. Weekend plans
+chat.groupPicture	Group picture	Group picture
+chat.members_label	Members (at least 2)	Members (at least 2)
+chat.groupDescription	Description	Description
+chat.create	Create group	Create group
+errors.min_members	Pick at least 2 friends.	Pick at least 2 friends.
+errors.too_late	It's too late to change that message.	It's too late to change that message.
+errors.owner_cannot_leave	Make someone else the owner first.	Make someone else the owner first.
+calls.voice	Voice call	Voice call
+calls.video	Video call	Video call
+tribes.title	Tribes	Tribes
+tribes.open	Open Tribe	Open Tribe
+tribes.create	Create a Tribe	Create a Tribe
+tribes.edit	Edit Tribe	Edit Tribe
+tribes.picture	Picture	Picture
+tribes.name	Name	Name
+tribes.namePlaceholder	e.g. Austin Hikers	e.g. Austin Hikers
+tribes.description	Description	Description
+tribes.privacy	Privacy	Privacy
+tribes.category	Category	Category
+tribes.rules	Rules	Rules
+tribes.addFriends	Invite friends	Invite friends
+tribes.invite	Send invitations	Send invitations
+tribes.joinApproval	Approve people before they join	Approve people before they join
+tribes.whoPost	Who can post	Who can post
+tribes.whoInvite	Who can invite	Who can invite
+tribes.membersCount	{{n}} members	{{n}} members
+tribes.invitedBy	{{name}} invited you	{{name}} invited you
+tribes.mine	Your Tribes	Your Tribes
+tribes.none	You're not in a Tribe yet	You're not in a Tribe yet
+tribes.discover	Public Tribes	Public Tribes
+tribes.chat	Tribe chat	Tribe chat
+tribes.join	Join	Join
+tribes.requested	Request sent	Request sent
+tribes.wantsToJoin	Wants to join	Wants to join
+tribes.leave	Leave Tribe	Leave Tribe
+tribes.delete	Delete Tribe	Delete Tribe
+invite.sendDone	Invitations sent.	Invitations sent.
+options.privacy.public	Public	Public
+options.privacy.private	Private	Private
+options.role.members	All members	All members
+options.role.moderators	Moderators and above	Moderators and above
+options.role.admins	Admins only	Admins only
+options.memberRole.owner	Owner	Owner
+options.memberRole.admin	Admin	Admin
+options.memberRole.moderator	Moderator	Moderator
+options.memberRole.member	Member	Member
+communities.title	Communities	Communities
+communities.create	Create community	Create community
+communities.joined	Joined	Joined
+communities.none	No communities yet	No communities yet
+communities.leave	Leave community	Leave community
+communities.post	Write a post	Write a post
+communities.publish	Post	Post

@@ -4,6 +4,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { Badge } from '@/components/ui/Badge';
+import { Button } from '@/components/ui/Button';
+import { toast } from '@/components/ui/Toast';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { ListItem } from '@/components/ui/ListItem';
@@ -13,7 +15,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { RelationActions } from '@/features/social/RelationActions';
 import type { Profile } from '@/features/discover/model';
 import { ProfilePhoto, placeLine } from '@/features/discover/ProfileCard';
-import { useRpc } from '@/lib/rpc';
+import { call, useRpc } from '@/lib/rpc';
 import { useUnits } from '@/lib/units';
 import { colors } from '@/theme/colors';
 import { layout, radius } from '@/theme/spacing';
@@ -74,6 +76,11 @@ function Body({ p }: { p: Profile }) {
         </Text>
       </View>
       {own ? null : <RelationActions person={p} />}
+      {own ? null : <Button title={t('chat.message')} leadingIcon="tabThread" size="md" testID="btn-message" onPress={async () => {
+        const r = await call<string>('open_direct', { p_user: p.user_id });
+        if (r.ok) router.push({ pathname: '/(main)/chat/[id]', params: { id: r.data } } as never);
+        else toast.error(r.message);
+      }} />}
       <ListItem icon="users" title={t('social.followsTitle')} chevron onPress={() => follows('followers')} testID="btn-follows" />
       {p.bio ? (
         <Card>

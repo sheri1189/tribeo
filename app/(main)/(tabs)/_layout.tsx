@@ -12,6 +12,8 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const requests = useRpc<{ incoming: unknown[] }>('my_friend_requests', undefined, { refetchInterval: 60_000 });
+  const chats = useRpc<{ unread: number }[]>('my_conversations', { p_search: '' }, { refetchInterval: 30_000 });
+  const unread = chats.data?.reduce((n, c) => n + c.unread, 0);
   // An invitation opened before signing up is shown now.
   useEffect(() => {
     void takeInvite().then((token) => token && router.push(`/invite/${token}` as never));
@@ -40,6 +42,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={tab(t('tabs.discover'), 'compass')} />
       <Tabs.Screen name="friends" options={{ ...tab(t('tabs.friends'), 'users'), tabBarBadge: requests.data?.incoming.length || undefined }} />
+      <Tabs.Screen name="messages" options={{ ...tab(t('tabs.messages'), 'tabThread'), tabBarBadge: unread || undefined }} />
     </Tabs>
   );
 }

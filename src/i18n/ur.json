@@ -420,6 +420,21 @@
       "email": "ای میل",
       "link": "لنک کاپی کریں",
       "share": "شیئر کریں…"
+    },
+    "privacy": {
+      "public": "Public",
+      "private": "Private"
+    },
+    "role": {
+      "members": "All members",
+      "moderators": "Moderators and above",
+      "admins": "Admins only"
+    },
+    "memberRole": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "moderator": "Moderator",
+      "member": "Member"
     }
   },
   "auth": {
@@ -554,7 +569,10 @@
     "request_exists": "آپ کے درمیان پہلے سے ایک درخواست موجود ہے۔",
     "not_allowed": "اس شخص کی سیٹنگز اس کی اجازت نہیں دیتیں۔",
     "rate_limited": "آج یہ بہت بار ہو چکا ہے۔ کل دوبارہ کوشش کریں۔",
-    "expired": "اس کی میعاد ختم ہو چکی ہے۔"
+    "expired": "اس کی میعاد ختم ہو چکی ہے۔",
+    "min_members": "Pick at least 2 friends.",
+    "too_late": "It's too late to change that message.",
+    "owner_cannot_leave": "Make someone else the owner first."
   },
   "home": {
     "title": "ہیلو {{name}}",
@@ -619,7 +637,8 @@
   },
   "tabs": {
     "discover": "دریافت کریں",
-    "friends": "دوست"
+    "friends": "دوست",
+    "messages": "Messages"
   },
   "menu": {
     "title": "مینو",
@@ -776,7 +795,8 @@
       "used": "یہ دعوت پہلے استعمال ہو چکی ہے۔",
       "expired": "اس دعوت کی میعاد ختم ہو گئی ہے۔",
       "revoked": "یہ دعوت منسوخ کر دی گئی ہے۔"
-    }
+    },
+    "sendDone": "Invitations sent."
   },
   "contacts": {
     "title": "رابطوں سے دوست تلاش کریں",
@@ -787,5 +807,107 @@
     "none": "آپ کے رابطوں میں کوئی ممبر نہیں ملا",
     "delete": "درآمد شدہ رابطے حذف کریں",
     "deleted": "درآمد شدہ رابطے حذف ہو گئے۔"
+  },
+  "chat": {
+    "title": "Chat",
+    "message": "Message",
+    "info": "Chat info",
+    "placeholder": "Write a message",
+    "recording": "Recording… tap stop to send",
+    "voice": "Voice message",
+    "playVoice": "Play voice message",
+    "photo": "Photo",
+    "file": "Attachment",
+    "attach": "Add attachment",
+    "camera": "Camera",
+    "gallery": "Photos and videos",
+    "emoji": "Emoji",
+    "micDenied": "Microphone access is off.",
+    "editingLabel": "Editing message",
+    "replyingTo": "Replying to",
+    "reply": "Reply",
+    "actions": "Actions",
+    "deleted": "Message deleted",
+    "deleteForMe": "Delete for me",
+    "deleteForEveryone": "Delete for everyone",
+    "automated": "Automated reply",
+    "edited": "Edited",
+    "status": {
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "read": "Read"
+    },
+    "typing": "Typing…",
+    "online": "Online",
+    "lastSeen": "Last seen {{at}}",
+    "members": "{{n}} members",
+    "empty": "Say hello",
+    "cannotSend": "You can't send messages here.",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "admin": "Admin",
+    "toggleAdmin": "Change admin",
+    "addMembers": "Add friends",
+    "leave": "Leave group",
+    "newGroup": "New group",
+    "noChats": "No conversations yet",
+    "noChatsMessage": "Message a friend from their profile.",
+    "you": "You:",
+    "kind": {
+      "text": "Message",
+      "image": "Photo",
+      "video": "Video",
+      "voice": "Voice message",
+      "file": "File",
+      "system": "Update"
+    },
+    "groupName": "Group name",
+    "groupNamePlaceholder": "e.g. Weekend plans",
+    "groupPicture": "Group picture",
+    "members_label": "Members (at least 2)",
+    "groupDescription": "Description",
+    "create": "Create group"
+  },
+  "calls": {
+    "voice": "Voice call",
+    "video": "Video call"
+  },
+  "tribes": {
+    "title": "Tribes",
+    "open": "Open Tribe",
+    "create": "Create a Tribe",
+    "edit": "Edit Tribe",
+    "picture": "Picture",
+    "name": "Name",
+    "namePlaceholder": "e.g. Austin Hikers",
+    "description": "Description",
+    "privacy": "Privacy",
+    "category": "Category",
+    "rules": "Rules",
+    "addFriends": "Invite friends",
+    "invite": "Send invitations",
+    "joinApproval": "Approve people before they join",
+    "whoPost": "Who can post",
+    "whoInvite": "Who can invite",
+    "membersCount": "{{n}} members",
+    "invitedBy": "{{name}} invited you",
+    "mine": "Your Tribes",
+    "none": "You're not in a Tribe yet",
+    "discover": "Public Tribes",
+    "chat": "Tribe chat",
+    "join": "Join",
+    "requested": "Request sent",
+    "wantsToJoin": "Wants to join",
+    "leave": "Leave Tribe",
+    "delete": "Delete Tribe"
+  },
+  "communities": {
+    "title": "Communities",
+    "create": "Create community",
+    "joined": "Joined",
+    "none": "No communities yet",
+    "leave": "Leave community",
+    "post": "Write a post",
+    "publish": "Post"
   }
 }

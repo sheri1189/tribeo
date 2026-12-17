@@ -1,7 +1,7 @@
 import * as Crypto from 'expo-crypto';
 import { supabase } from './supabase';
 
-export type Bucket = 'photos' | 'selfies' | 'reports';
+export type Bucket = 'photos' | 'selfies' | 'reports' | 'media' | 'chat';
 
 /** Uploads a local file to a private bucket under the given folder. Returns the storage path, never a public URL. */
 export async function uploadFile(bucket: Bucket, folder: string, uri: string, ext: string, contentType: string): Promise<string> {

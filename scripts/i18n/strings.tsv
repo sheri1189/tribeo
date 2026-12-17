@@ -663,3 +663,68 @@ communities.none	No communities yet	No communities yet
 communities.leave	Leave community	Leave community
 communities.post	Write a post	Write a post
 communities.publish	Post	Post
+tabs.events	Events	Events
+discover.directions	Directions	Directions
+events.create	Create event	Create event
+events.edit	Edit event	Edit event
+events.none	No events here yet	No events here yet
+events.tab.discover	Discover	Discover
+events.tab.going	Going	Going
+events.tab.hosting	Hosting	Hosting
+events.tab.invites	Invites	Invites
+events.tab.past	Past	Past
+events.seats	{{n}}/{{total}} seats	{{n}}/{{total}} seats
+events.free	Free	Free
+events.cover	Cover picture	Cover picture
+events.title	Title	Title
+events.titlePlaceholder	e.g. Saturday morning hike	e.g. Saturday morning hike
+events.date	Date	Date
+events.start	Start time	Start time
+events.end	End time	End time
+events.closesDate	Registration closes (date)	Registration closes (date)
+events.closesTime	Registration closes (time)	Registration closes (time)
+events.closes	Registration closes {{at}}	Registration closes {{at}}
+events.venue	Venue	Venue
+events.address	Address	Address
+events.place	Map location	Map location
+events.totalSeats	Total seats	Total seats
+events.waitlist	Waiting list	Waiting list
+events.visibility	Who can see it	Who can see it
+events.shareWith	Share with Tribes	Share with Tribes
+events.cost	Cost (USD)	Cost (USD)
+events.instructions	Instructions	Instructions
+events.allowReferrals	Let guests bring a friend	Let guests bring a friend
+events.publish	Publish	Publish
+events.saveDraft	Save draft	Save draft
+events.status.draft	Draft	Draft
+events.status.active	Open	Open
+events.status.full	Full	Full
+events.status.completed	Completed	Completed
+events.status.cancelled	Cancelled	Cancelled
+events.status.expired	Expired	Expired
+events.join	Join event	Join event
+events.joinWaitlist	Join waiting list	Join waiting list
+events.full	Event is full	Event is full
+events.youreGoing	You're going.	You're going.
+events.leaveWaitlist	Leave waiting list (position {{n}})	Leave waiting list (position {{n}})
+events.cancelAttendance	Cancel attendance	Cancel attendance
+events.note	Note	Note
+events.notePlaceholder	Tell the host why you can't make it	Tell the host why you can't make it
+events.bringFriend	Bring a friend	Bring a friend
+events.friend	Friend	Friend
+events.referPlaceholder	Why would they enjoy this?	Why would they enjoy this?
+events.cancelEvent	Cancel event	Cancel event
+events.host	Host	Host
+events.referredBy	Suggested by {{name}}	Suggested by {{name}}
+events.inviteFriends	Invite friends	Invite friends
+events.attendees	Going	Going
+options.eventVisibility.public	Public	Public
+options.eventVisibility.friends	Friends	Friends
+options.eventVisibility.tribes	Tribes only	Tribes only
+options.eventVisibility.invite	Invite only	Invite only
+options.cancelReason.schedule_conflict	Schedule conflict	Schedule conflict
+options.cancelReason.emergency	Emergency	Emergency
+options.cancelReason.not_well	Not feeling well	Not feeling well
+options.cancelReason.other	Other	Other
+errors.registration_closed	Registration is closed.	Registration is closed.
+errors.event_full	This event is full.	This event is full.

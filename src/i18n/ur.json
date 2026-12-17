@@ -435,6 +435,18 @@
       "admin": "Admin",
       "moderator": "Moderator",
       "member": "Member"
+    },
+    "eventVisibility": {
+      "public": "Public",
+      "friends": "Friends",
+      "tribes": "Tribes only",
+      "invite": "Invite only"
+    },
+    "cancelReason": {
+      "schedule_conflict": "Schedule conflict",
+      "emergency": "Emergency",
+      "not_well": "Not feeling well",
+      "other": "Other"
     }
   },
   "auth": {
@@ -572,7 +584,9 @@
     "expired": "اس کی میعاد ختم ہو چکی ہے۔",
     "min_members": "Pick at least 2 friends.",
     "too_late": "It's too late to change that message.",
-    "owner_cannot_leave": "Make someone else the owner first."
+    "owner_cannot_leave": "Make someone else the owner first.",
+    "registration_closed": "Registration is closed.",
+    "event_full": "This event is full."
   },
   "home": {
     "title": "ہیلو {{name}}",
@@ -638,7 +652,8 @@
   "tabs": {
     "discover": "دریافت کریں",
     "friends": "دوست",
-    "messages": "Messages"
+    "messages": "Messages",
+    "events": "Events"
   },
   "menu": {
     "title": "مینو",
@@ -677,7 +692,8 @@
     "empty": {
       "title": "فی الحال اتنے ہی لوگ ہیں",
       "message": "فلٹرز وسیع کریں یا بعد میں دیکھیں۔"
-    }
+    },
+    "directions": "Directions"
   },
   "saved": {
     "title": "محفوظ لوگ",
@@ -909,5 +925,64 @@
     "leave": "Leave community",
     "post": "Write a post",
     "publish": "Post"
+  },
+  "events": {
+    "create": "Create event",
+    "edit": "Edit event",
+    "none": "No events here yet",
+    "tab": {
+      "discover": "Discover",
+      "going": "Going",
+      "hosting": "Hosting",
+      "invites": "Invites",
+      "past": "Past"
+    },
+    "seats": "{{n}}/{{total}} seats",
+    "free": "Free",
+    "cover": "Cover picture",
+    "title": "Title",
+    "titlePlaceholder": "e.g. Saturday morning hike",
+    "date": "Date",
+    "start": "Start time",
+    "end": "End time",
+    "closesDate": "Registration closes (date)",
+    "closesTime": "Registration closes (time)",
+    "closes": "Registration closes {{at}}",
+    "venue": "Venue",
+    "address": "Address",
+    "place": "Map location",
+    "totalSeats": "Total seats",
+    "waitlist": "Waiting list",
+    "visibility": "Who can see it",
+    "shareWith": "Share with Tribes",
+    "cost": "Cost (USD)",
+    "instructions": "Instructions",
+    "allowReferrals": "Let guests bring a friend",
+    "publish": "Publish",
+    "saveDraft": "Save draft",
+    "status": {
+      "draft": "Draft",
+      "active": "Open",
+      "full": "Full",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "expired": "Expired"
+    },
+    "join": "Join event",
+    "joinWaitlist": "Join waiting list",
+    "full": "Event is full",
+    "youreGoing": "You're going.",
+    "leaveWaitlist": "Leave waiting list (position {{n}})",
+    "cancelAttendance": "Cancel attendance",
+    "note": "Note",
+    "notePlaceholder": "Tell the host why you can't make it",
+    "bringFriend": "Bring a friend",
+    "friend": "Friend",
+    "referPlaceholder": "Why would they enjoy this?",
+    "cancelEvent": "Cancel event",
+    "host": "Host",
+    "referredBy": "Suggested by {{name}}",
+    "inviteFriends": "Invite friends",
+    "attendees": "Going"
   }
 }

@@ -1,0 +1,37 @@
+import React, { useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Screen } from '@/components/Screen';
+import { List } from '@/components/List';
+import { Chip } from '@/components/ui/Chip';
+import { IconButton } from '@/components/ui/IconButton';
+import { ListItem } from '@/components/ui/ListItem';
+import { SearchField } from '@/components/ui/SearchField';
+import { eventLine, type EventCard } from '@/features/events/model';
+import { useRpc } from '@/lib/rpc';
+import { t } from '@/i18n';
+
+const TABS = ['discover', 'going', 'hosting', 'invites', 'past'];
+
+export default function Events() {
+  const router = useRouter();
+  const [tab, setTab] = useState('discover');
+  const [search, setSearch] = useState('');
+  const events = useRpc<EventCard[]>('events_list', { p_tab: tab, p_search: search });
+  return (
+    <Screen title={t('tabs.events')} back={false} scroll={false} edges={{ bottom: false }} testID="screen-events"
+      right={<IconButton icon="plus" label={t('events.create')} onPress={() => router.push('/(main)/events/form' as never)} testID="btn-new-event" />}>
+      <View>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+          {TABS.map((x) => <Chip key={x} testID={`events-${x}`} label={t(`events.tab.${x}`)} selected={x === tab} onPress={() => setTab(x)} />)}
+        </ScrollView>
+      </View>
+      <SearchField onSearch={setSearch} />
+      <List query={events} keyOf={(e) => e.id} empty={{ icon: 'calendar', title: t('events.none') }}
+        render={(e) => (
+          <ListItem icon="calendar" title={e.title} subtitle={eventLine(e)} chevron
+            onPress={() => router.push({ pathname: '/(main)/events/[id]', params: { id: e.id } } as never)} />
+        )} />
+    </Screen>
+  );
+}

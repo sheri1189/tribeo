@@ -33,3 +33,5 @@ dist-check/
 
 expo-env.d.ts
 # @end expo-cli
+# local database backups (personal data)
+backups/

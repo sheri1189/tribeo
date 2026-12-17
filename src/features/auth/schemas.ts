@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { evaluatePassword } from '@/lib/password';
-import { isValidPhone, type PhoneValue } from '@/lib/phone';
 import { ageFromDob } from '@/components/ui/DatePickerField';
 import { t } from '@/i18n';
 
@@ -61,10 +60,6 @@ export const changePasswordSchema = z
   .refine((v) => v.password !== v.currentPassword, { path: ['password'], error: () => t('auth.samePassword'), when: () => true });
 export type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
 
-export const phoneSchema = z.object({
-  phone: z.custom<PhoneValue>((v) => !!v && typeof v === 'object' && isValidPhone(v as PhoneValue), { error: () => t('forms.phone.invalid') }),
-});
-export type PhoneFormValues = z.infer<typeof phoneSchema>;
 
 export const dobSchema = z.object({
   dob: z

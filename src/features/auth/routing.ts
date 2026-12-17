@@ -33,7 +33,7 @@ export function nextRoute(s: RoutingInput): string {
   return '/(main)';
 }
 
-const SIGNED_OUT_SCREENS = ['welcome', 'sign-in', 'sign-up', 'forgot-password', 'reset-password', 'phone', 'otp'];
+const SIGNED_OUT_SCREENS = ['welcome', 'sign-in', 'sign-up', 'forgot-password', 'reset-password'];
 
 /**
  * Decides whether the user must be redirected from where they currently are (expo-router segments).

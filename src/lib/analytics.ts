@@ -4,7 +4,7 @@ import { env } from './env';
 
 /** The event list from blueprint Section 18; see docs/analytics.md. */
 export type AnalyticsEvent =
-  | 'signup_started' | 'otp_verified' | 'selfie_submitted' | 'onboarding_step_completed' | 'onboarding_completed' | 'pool_joined'
+  | 'signup_started' | 'selfie_submitted' | 'onboarding_step_completed' | 'onboarding_completed' | 'pool_joined'
   | 'circle_invite_viewed' | 'circle_accepted' | 'prompt_viewed' | 'response_submitted' | 'reveal_viewed' | 'appreciation_sent'
   | 'thread_message_sent' | 'nudge_received' | 'circle_paused' | 'report_submitted' | 'video_unlocked' | 'video_joined'
   | 'season_vote_cast' | 'season_paywall_viewed' | 'season_purchased' | 'meetup_voted' | 'meetup_checkin'
@@ -35,7 +35,6 @@ export function eventForRequest(url: string, body: Record<string, unknown>): [An
   const rpc = /\/rest\/v1\/rpc\/(\w+)/.exec(url)?.[1];
   if (!rpc) {
     if (url.includes('/auth/v1/signup')) return [['signup_started']];
-    if (url.includes('/auth/v1/verify') && body.type === 'sms') return [['otp_verified']];
     return [];
   }
   switch (rpc) {

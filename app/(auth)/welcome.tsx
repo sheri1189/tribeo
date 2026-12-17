@@ -52,8 +52,7 @@ export default function Welcome() {
         ))}
       </View>
       <View style={styles.actions}>
-        <Button title={t('auth.continuePhone')} leadingIcon="phone" onPress={() => router.push('/(auth)/phone')} testID="btn-phone" />
-        <Button title={t('auth.continueEmail')} variant="secondary" leadingIcon="email" onPress={() => router.push('/(auth)/sign-up')} testID="btn-email" />
+        <Button title={t('auth.continueEmail')} leadingIcon="email" onPress={() => router.push('/(auth)/sign-up')} testID="btn-email" />
         <Divider label={t('common.or')} />
         <SocialButtons />
         <Button title={t('auth.haveAccount')} variant="ghost" leadingIcon="key" onPress={() => router.push('/(auth)/sign-in')} testID="btn-login" />

@@ -96,7 +96,10 @@
     "check:secrets": "node scripts/check-secrets.js",
     "prepare": "husky",
     "db:backup": "tsx scripts/backup-db.ts",
-    "i18n:build": "node scripts/i18n/build.js"
+    "i18n:build": "node scripts/i18n/build.js",
+    "db:local": "tsx scripts/db/local.ts",
+    "test:db": "tsx --test scripts/db/*.test.ts",
+    "db:schema": "tsx scripts/db/describe.ts"
   },
   "private": true,
   "jest": {

@@ -12,3 +12,7 @@ Older CircleSync decisions are in `legacy/DECISIONS.md`.
 7. **Keyboard:** forms never move focus to another field by themselves (kept from a reported Android problem). The 6-digit code boxes are the exception.
 8. **Fonts:** Sora for headings, Inter for body.
 9. **Sessions:** Supabase Auth sessions are the session list; no separate `user_sessions` or `connected_accounts` tables (they live in `auth`).
+10. **Writes:** clients never insert, update or delete. Every write is a `security definer` function that validates and returns a stable error code with the field.
+11. **Location:** exact coordinates are owner-only; a copy rounded to two decimals (about 1 km) is kept for distance ranking.
+12. **Reports:** one `safety_reports` table covers user, message, event, Table Talk, tribe and post reports.
+13. **Deletion:** data is erased 30 days after the request; reactivating before then cancels it.

@@ -22,7 +22,9 @@
     "optional": "{{label}} (optional)",
     "required": "{{label}} *",
     "add": "Add",
-    "remove": "Remove"
+    "remove": "Remove",
+    "notFound": "Not found",
+    "noResults": "No results"
   },
   "a11y": {
     "back": "Go back",
@@ -269,6 +271,15 @@
     },
     "lastSeen": {
       "label": "Show last seen"
+    },
+    "addGroups": {
+      "label": "Who can add me to groups"
+    },
+    "readReceipts": {
+      "label": "Show read receipts"
+    },
+    "typingIndicator": {
+      "label": "Show typing indicator"
     },
     "range": "Enter a number from {{min}} to {{max}}.",
     "place": {
@@ -926,11 +937,21 @@
     "groupPicture": "Group picture",
     "members_label": "Members (at least 2)",
     "groupDescription": "Description",
-    "create": "Create group"
+    "create": "Create group",
+    "document": "Document",
+    "documentUnsupported": "Document upload requires a native file picker build or web browser.",
+    "cameraDenied": "Allow camera access in Settings.",
+    "fileTooLarge": "File is too large (max 25 MB).",
+    "badFileType": "Only PDF, TXT, ZIP, DOC, and DOCX files are supported.",
+    "typingUser": "{{name}} is typing…",
+    "editGroup": "Edit group",
+    "needTwoFriends": "Add at least 2 friends first to create a group.",
+    "minMembersError": "Pick at least 2 friends."
   },
   "calls": {
     "voice": "Voice call",
-    "video": "Video call"
+    "video": "Video call",
+    "unavailable": "Voice and video calls require the calling setup."
   },
   "tribes": {
     "title": "Tribes",
@@ -959,13 +980,18 @@
     "requested": "Request sent",
     "wantsToJoin": "Wants to join",
     "leave": "Leave Tribe",
-    "delete": "Delete Tribe"
+    "delete": "Delete Tribe",
+    "shareToTribe": "Share to Tribe",
+    "sharedDone": "Shared with the Tribe.",
+    "nothingToShare": "No active events or Table Talks to share yet."
   },
   "communities": {
     "title": "Communities",
     "create": "Create community",
+    "namePlaceholder": "e.g. Austin Coffee Lovers",
     "joined": "Joined",
     "none": "No communities yet",
+    "noPosts": "No posts yet",
     "leave": "Leave community",
     "post": "Write a post",
     "publish": "Post"

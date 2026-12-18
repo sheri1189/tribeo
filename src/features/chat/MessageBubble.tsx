@@ -1,50 +1,55 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
-import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Icon } from '@/components/ui/Icon';
 import { Text } from '@/components/ui/Text';
+import { toast } from '@/components/ui/Toast';
+import { VoicePlayer, formatSeconds } from '@/components/ui/VoicePlayer';
 import { formatTime } from '@/lib/format';
-import { signedUrl } from '@/lib/storage';
 import { useSignedUrl } from '@/features/onboarding/photos';
 import { colors } from '@/theme/colors';
 import { t } from '@/i18n';
 import type { Attachment, Message } from './types';
 
-function Voice({ path }: { path: string }) {
-  const [url, setUrl] = useState<string | null>(null);
-  const player = useAudioPlayer(url);
-  const status = useAudioPlayerStatus(player);
-  const toggle = async () => {
-    if (!url) {
-      const u = await signedUrl('chat', path);
-      setUrl(u);
-      if (u) player.replace(u);
-      player.play();
-    } else if (status.playing) player.pause();
-    else {
-      if (status.didJustFinish) void player.seekTo(0);
-      player.play();
-    }
-  };
-  return (
-    <Pressable onPress={() => void toggle()} style={styles.file} accessibilityRole="button" accessibilityLabel={t('chat.playVoice')}>
-      <Icon name={status.playing ? 'pause' : 'play'} color="primary" />
-      <Text variant="bodySmall">{t('chat.voice')}</Text>
-    </Pressable>
-  );
+function formatBytes(bytes: number): string {
+  if (bytes >= 1_048_576) return `${(bytes / 1_048_576).toFixed(1)} MB`;
+  if (bytes >= 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${bytes} B`;
 }
 
 function FileView({ a }: { a: Attachment }) {
   const uri = useSignedUrl('chat', a.path);
+  const open = async () => {
+    if (!uri) return;
+    try {
+      await Linking.openURL(uri);
+    } catch {
+      toast.error(t('common.genericError'));
+    }
+  };
   if (a.mime_type.startsWith('image/')) {
     return <Image source={uri ? { uri } : null} style={styles.image} contentFit="cover" accessibilityLabel={t('chat.photo')} />;
   }
-  if (a.mime_type.startsWith('audio/')) return <Voice path={a.path} />;
+  if (a.mime_type.startsWith('audio/')) {
+    return uri ? (
+      <VoicePlayer uri={uri} durationSec={a.duration_seconds ?? undefined} />
+    ) : (
+      <View style={styles.file}>
+        <Icon name="play" color="primary" />
+        <Text variant="bodySmall">{t('chat.voice')}</Text>
+      </View>
+    );
+  }
+  const meta = a.mime_type.startsWith('video/')
+    ? [a.duration_seconds ? formatSeconds(a.duration_seconds) : null, formatBytes(a.size_bytes)].filter(Boolean).join(' · ')
+    : formatBytes(a.size_bytes);
   return (
-    <Pressable onPress={() => uri && void Linking.openURL(uri)} style={styles.file} accessibilityRole="link">
+    <Pressable onPress={() => void open()} style={styles.file} accessibilityRole="link">
       <Icon name={a.mime_type.startsWith('video/') ? 'video' : 'document'} color="primary" />
-      <Text variant="bodySmall" numberOfLines={1}>{a.file_name ?? t('chat.file')}</Text>
+      <View style={styles.fileMeta}>
+        <Text variant="bodySmall" numberOfLines={1}>{a.file_name ?? (a.mime_type.startsWith('video/') ? t('chat.kind.video') : t('chat.file'))}</Text>
+        <Text variant="caption" color="textMuted">{meta}</Text>
+      </View>
     </Pressable>
   );
 }
@@ -83,9 +88,10 @@ const styles = StyleSheet.create({
   mine: { alignItems: 'flex-end' },
   bubble: { maxWidth: '82%', padding: 10, gap: 4, borderRadius: 16, backgroundColor: colors.surfaceRaised },
   bubbleMine: { backgroundColor: colors.primarySoft },
-  reply: { borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 8 },
+  reply: { borderStartWidth: 3, borderStartColor: colors.primary, paddingStart: 8 },
   image: { width: 220, height: 220, borderRadius: 12, backgroundColor: colors.surfaceHigh },
-  file: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40 },
-  reactions: { flexDirection: 'row', gap: 4 },
+  file: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 40, minWidth: 180 },
+  fileMeta: { flex: 1, gap: 2 },
+  reactions: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
   reaction: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
 });

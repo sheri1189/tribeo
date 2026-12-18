@@ -15,6 +15,8 @@ export type ConversationDetail = Conversation & {
   description: string | null;
   tribe_id: string | null;
   can_send: boolean;
+  can_remove_messages?: boolean;
+  can_edit_group?: boolean;
   show_typing: boolean;
   online?: boolean;
   last_seen?: string | null;

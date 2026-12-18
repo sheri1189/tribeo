@@ -14,7 +14,7 @@ import { DistanceSlider } from '@/components/DistanceSlider';
 import { t } from '@/i18n';
 
 type Values = MyOnboarding['preferences'];
-type Choice = 'show_me' | 'who_can_request' | 'distance_visibility' | 'profile_visibility' | 'who_can_message' | 'who_can_follow';
+type Choice = 'show_me' | 'who_can_request' | 'distance_visibility' | 'profile_visibility' | 'who_can_message' | 'who_can_follow' | 'who_can_add_groups';
 
 const CHOICES: { key: Choice; label: string; group: string; values: string[] }[] = [
   { key: 'who_can_request', label: 'forms.requests.label', group: 'audience', values: ['everyone', 'friends_of_friends', 'nobody'] },
@@ -22,6 +22,7 @@ const CHOICES: { key: Choice; label: string; group: string; values: string[] }[]
   { key: 'profile_visibility', label: 'forms.profileVisibility.label', group: 'audience', values: ['everyone', 'friends', 'tribes'] },
   { key: 'who_can_message', label: 'forms.messages.label', group: 'audience', values: ['everyone', 'friends', 'nobody'] },
   { key: 'who_can_follow', label: 'forms.followers.label', group: 'audience', values: ['everyone', 'approval', 'nobody'] },
+  { key: 'who_can_add_groups', label: 'forms.addGroups.label', group: 'audience', values: ['everyone', 'friends', 'nobody'] },
 ];
 
 function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
@@ -44,7 +45,7 @@ function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
   });
 
   const select = (key: Choice, label: string, group: string, list: string[]) => (
-    <SelectField key={key} testID={`field-${key}`} searchable={false} icon={key === 'show_me' ? 'users' : 'safety'} label={t(label)} options={optionsFor(group, list)} value={values[key]} onChangeValue={(v) => set({ [key]: v })} />
+    <SelectField key={key} testID={`field-${key}`} searchable={false} icon={key === 'show_me' ? 'users' : 'safety'} label={t(label)} options={optionsFor(group, list)} value={values[key] ?? 'friends'} onChangeValue={(v) => set({ [key]: v })} />
   );
 
   return (
@@ -57,6 +58,8 @@ function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
       {CHOICES.map((c) => select(c.key, c.label, c.group, c.values))}
       <Switch testID="switch-online" label={t('forms.online.label')} value={values.show_online} onChange={(show_online) => set({ show_online })} />
       <Switch testID="switch-last-seen" label={t('forms.lastSeen.label')} value={values.show_last_seen} onChange={(show_last_seen) => set({ show_last_seen })} />
+      <Switch testID="switch-read-receipts" label={t('forms.readReceipts.label')} value={values.show_read_receipts ?? true} onChange={(show_read_receipts) => set({ show_read_receipts })} />
+      <Switch testID="switch-typing" label={t('forms.typingIndicator.label')} value={values.show_typing ?? true} onChange={(show_typing) => set({ show_typing })} />
     </>
   );
 }

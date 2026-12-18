@@ -260,6 +260,7 @@ Read: `(user_id = auth.uid())`
 | profile_visibility | text | yes |
 | who_can_message | text | yes |
 | who_can_follow | text | yes |
+| who_can_add_groups | text | yes |
 | show_online | boolean | yes |
 | show_last_seen | boolean | yes |
 | show_read_receipts | boolean | yes |
@@ -278,6 +279,7 @@ Read: `(user_id = auth.uid())`
 - `CHECK ((profile_visibility = ANY (ARRAY['everyone'::text, 'friends'::text, 'tribes'::text])))`
 - `CHECK ((show_me = ANY (ARRAY['everyone'::text, 'man'::text, 'woman'::text, 'non_binary'::text])))`
 - `CHECK ((who_can_follow = ANY (ARRAY['everyone'::text, 'approval'::text, 'nobody'::text])))`
+- `CHECK ((who_can_add_groups = ANY (ARRAY['everyone'::text, 'friends'::text, 'nobody'::text])))`
 - `CHECK ((who_can_message = ANY (ARRAY['everyone'::text, 'friends'::text, 'nobody'::text])))`
 - `CHECK ((who_can_request = ANY (ARRAY['everyone'::text, 'friends_of_friends'::text, 'nobody'::text])))`
 

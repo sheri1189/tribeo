@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Screen } from '@/components/Screen';
@@ -8,6 +8,7 @@ import { confirm } from '@/components/ui/Dialog';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { IconButton } from '@/components/ui/IconButton';
 import { ListItem } from '@/components/ui/ListItem';
+import { Loader } from '@/components/ui/Loader';
 import { SearchField } from '@/components/ui/SearchField';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
@@ -22,20 +23,34 @@ import { supabase } from '@/lib/supabase';
 import { useLive } from '@/lib/useLive';
 import { t } from '@/i18n';
 
+const PAGE_SIZE = 40;
+
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const userId = useAuth((s) => s.session?.user.id) as string;
-  const [limit, setLimit] = useState(40);
+  const firstName = useAuth((s) => s.account?.first_name) ?? '';
+  const [older, setOlder] = useState<Message[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [search, setSearch] = useState<string | null>(null);
   const [selected, setSelected] = useState<Message | null>(null);
   const [replyTo, setReplyTo] = useState<Message | null>(null);
   const [editing, setEditing] = useState<Message | null>(null);
-  const [typing, setTyping] = useState(false);
+  const [typingBy, setTypingBy] = useState<string | null>(null);
   const info = useRpc<ConversationDetail>('get_conversation', { p_id: id }, { refetchInterval: 30_000 });
-  const messages = useRpc<Message[]>('list_messages', { p_id: id, p_before: null, p_limit: limit }, { refetchInterval: 15_000 });
+  const messages = useRpc<Message[]>('list_messages', { p_id: id, p_before: null, p_limit: PAGE_SIZE }, { refetchInterval: 15_000 });
+  const trimmedSearch = search?.trim() ?? '';
+  const searchResults = useRpc<Message[]>('search_messages', { p_id: id, p_query: trimmedSearch, p_limit: 50 }, { enabled: Boolean(trimmedSearch) });
   useLive('messages', ['list_messages', 'my_conversations'], `conversation_id=eq.${id}`);
   useLive('message_reactions', ['list_messages']);
+  useLive('conversation_members', ['get_conversation', 'list_messages'], `conversation_id=eq.${id}`);
+
+  useEffect(() => {
+    setOlder([]);
+    setHasMore(true);
+    setLoadingMore(false);
+  }, [id]);
 
   const channel = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const lastTyped = useRef(0);
@@ -43,10 +58,12 @@ export default function Chat() {
     let timer: ReturnType<typeof setTimeout>;
     const c = supabase
       .channel(`typing:${id}`)
-      .on('broadcast', { event: 'typing' }, () => {
-        setTyping(true);
+      .on('broadcast', { event: 'typing' }, (msg) => {
+        const payload = msg.payload as { userId?: string; name?: string } | undefined;
+        if (payload?.userId === userId) return;
+        setTypingBy(payload?.name || '');
         clearTimeout(timer);
-        timer = setTimeout(() => setTyping(false), 3000);
+        timer = setTimeout(() => setTypingBy(null), 3000);
       })
       .subscribe();
     channel.current = c;
@@ -54,11 +71,12 @@ export default function Chat() {
       clearTimeout(timer);
       void supabase.removeChannel(c);
     };
-  }, [id]);
+  }, [id, userId]);
+
   const onTyping = () => {
     if (!info.data?.show_typing || Date.now() - lastTyped.current < 2000) return;
     lastTyped.current = Date.now();
-    void channel.current?.send({ type: 'broadcast', event: 'typing', payload: {} });
+    void channel.current?.send({ type: 'broadcast', event: 'typing', payload: { userId, name: firstName } });
   };
 
   const newest = messages.data?.[0]?.id;
@@ -66,20 +84,60 @@ export default function Chat() {
     if (newest) void call('mark_read', { p_id: id }).then(() => refresh('my_conversations'));
   }, [id, newest]);
 
+  const combined = useMemo(() => {
+    const head = messages.data ?? [];
+    if (!older.length) return head;
+    const seen = new Set(head.map((m) => m.id));
+    return [...head, ...older.filter((m) => !seen.has(m.id))];
+  }, [messages.data, older]);
+
+  useEffect(() => {
+    if (messages.data && !older.length && messages.data.length < PAGE_SIZE) setHasMore(false);
+  }, [messages.data, older.length]);
+
+  const loadMore = async () => {
+    if (trimmedSearch || loadingMore || !hasMore || !combined.length) return;
+    const oldest = combined[combined.length - 1];
+    if (!oldest) return;
+    setLoadingMore(true);
+    const r = await call<Message[]>('list_messages', { p_id: id, p_before: oldest.created_at, p_limit: PAGE_SIZE });
+    if (r.ok) {
+      if (r.data.length < PAGE_SIZE) setHasMore(false);
+      setOlder((prev) => {
+        const seen = new Set(prev.map((m) => m.id));
+        return [...prev, ...r.data.filter((m) => !seen.has(m.id))];
+      });
+    } else toast.error(r.message);
+    setLoadingMore(false);
+  };
+
   const run = async (fn: string, args: Record<string, unknown>) => {
     setSelected(null);
     const r = await call(fn, args);
     if (!r.ok) toast.error(r.message);
-    await refresh('list_messages');
+    setOlder([]);
+    setHasMore(true);
+    await refresh('list_messages', 'my_conversations');
   };
+
   const c = info.data;
-  const subtitle = typing
-    ? t('chat.typing')
+  const subtitle = typingBy !== null && c?.show_typing
+    ? (c.kind !== 'direct' && typingBy ? t('chat.typingUser', { name: typingBy }) : t('chat.typing'))
     : c?.kind === 'direct'
       ? c.online ? t('chat.online') : c.last_seen ? t('chat.lastSeen', { at: formatDateTime(c.last_seen) }) : ''
       : c ? t('chat.members', { n: c.members.length }) : '';
-  const shown = search ? messages.data?.filter((m) => m.body?.toLowerCase().includes(search.toLowerCase())) : messages.data;
-  const startCall = (kind: 'voice' | 'video') => router.push({ pathname: '/(main)/call', params: { conversation: id, kind } } as never);
+  const shown = trimmedSearch ? searchResults.data : combined;
+  const listLoading = trimmedSearch ? searchResults.isPending : messages.isPending;
+  const listError = trimmedSearch ? searchResults.error : messages.data ? null : messages.error;
+  const retryList = () => void (trimmedSearch ? searchResults.refetch() : messages.refetch());
+  const startCall = (_kind: 'voice' | 'video') => toast.error(t('calls.unavailable'));
+
+  const canEditSelected = Boolean(
+    selected?.mine && selected.kind === 'text' && Date.now() - new Date(selected.created_at).getTime() < 900_000,
+  );
+  const canDeleteSelectedForEveryone = Boolean(
+    selected && ((selected.mine && Date.now() - new Date(selected.created_at).getTime() < 3_600_000) || c?.can_remove_messages),
+  );
 
   return (
     <Screen
@@ -95,10 +153,10 @@ export default function Chat() {
         </>
       }
     >
-      <Text variant="caption" color="textMuted">{subtitle}</Text>
+      {subtitle ? <Text variant="caption" color="textMuted">{subtitle}</Text> : null}
       {search !== null ? <SearchField onSearch={setSearch} /> : null}
       <View style={{ flex: 1 }}>
-        <StateView loading={messages.isPending} error={messages.data ? null : messages.error} onRetry={() => void messages.refetch()} skeleton={<SkeletonList />}>
+        <StateView loading={listLoading} error={listError} onRetry={retryList} skeleton={<SkeletonList />}>
           {shown?.length ? (
             <FlatList
               inverted
@@ -106,13 +164,15 @@ export default function Chat() {
               keyExtractor={(m) => m.id}
               contentContainerStyle={{ gap: 8, paddingVertical: 8 }}
               keyboardShouldPersistTaps="handled"
-              onEndReached={() => (messages.data?.length ?? 0) >= limit && limit < 100 && setLimit(100)}
+              onEndReached={() => void loadMore()}
+              onEndReachedThreshold={0.4}
+              ListFooterComponent={loadingMore ? <Loader /> : undefined}
               renderItem={({ item }) => (
                 <MessageBubble m={item} showSender={c?.kind !== 'direct'} onLongPress={() => setSelected(item)} onReact={(e) => void run('react_to_message', { p_id: item.id, p_emoji: e })} />
               )}
             />
           ) : (
-            <EmptyState icon="chat" title={t('chat.empty')} />
+            <EmptyState icon="chat" title={trimmedSearch ? t('common.noResults') : t('chat.empty')} />
           )}
         </StateView>
       </View>
@@ -130,9 +190,9 @@ export default function Chat() {
           ))}
         </View>
         <ListItem icon="reply" title={t('chat.reply')} onPress={() => { setReplyTo(selected); setEditing(null); setSelected(null); }} />
-        {selected?.mine && selected.kind === 'text' ? <ListItem icon="edit" title={t('common.edit')} onPress={() => { setEditing(selected); setReplyTo(null); setSelected(null); }} /> : null}
+        {canEditSelected ? <ListItem icon="edit" title={t('common.edit')} onPress={() => { setEditing(selected); setReplyTo(null); setSelected(null); }} /> : null}
         <ListItem icon="trash" title={t('chat.deleteForMe')} onPress={() => selected && void run('delete_message', { p_id: selected.id, p_for_everyone: false })} />
-        {selected?.mine || c?.kind === 'tribe' ? (
+        {canDeleteSelectedForEveryone ? (
           <ListItem icon="trash" destructive title={t('chat.deleteForEveryone')} onPress={async () => {
             const m = selected;
             setSelected(null);

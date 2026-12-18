@@ -22,7 +22,7 @@ External services, keys, and manual console steps required before production lau
 
 ## 5. Push Notifications & Mobile Builds
 - Configure FCM (Android `google-services.json` / service account `FCM_SERVICE_ACCOUNT_JSON`) and APNs (`APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_PRIVATE_KEY`) in Expo/EAS and Supabase.
-- Create an EAS project ID (`eas init`), configure Apple Developer and Google Play Console accounts, and build a development client (`eas build --profile development`) to test push notifications, WebRTC calls, and native modules.
+- Create an EAS project ID (`eas init`), configure Apple Developer and Google Play Console accounts, and build a development client (`eas build --profile development`) to test push notifications, WebRTC calls, and native modules (including adding `expo-document-picker` if native file picking for PDFs/docs outside web is enabled).
 
 ## 6. AI & Calls (Later Phases)
 - Set `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `AI_PROVIDER_ORDER`, `GEMINI_MODEL`, and `OPENROUTER_MODEL` in server secrets.

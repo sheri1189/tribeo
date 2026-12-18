@@ -859,3 +859,23 @@ discover.notInterestedReasons.inactive	Looks inactive	غیر فعال لگتا �
 discover.notInterestedReasons.other	Other reason	کوئی اور وجہ
 filters.hobbies	Hobbies	مشاغل
 filters.hobbiesPlaceholder	e.g. vintage cameras, coffee	مثلاً پرانے کیمرے، کافی
+common.notFound	Not found	نہیں ملا
+common.noResults	No results	کوئی نتائج نہیں
+forms.addGroups.label	Who can add me to groups	مجھے گروپس میں کون شامل کر سکتا ہے
+forms.readReceipts.label	Show read receipts	پڑھے جانے کی رسیدیں دکھائیں
+forms.typingIndicator.label	Show typing indicator	ٹائپنگ کا اشارہ دکھائیں
+chat.document	Document	دستاویز
+chat.documentUnsupported	Document upload requires a native file picker build or web browser.	موبائل ایپ میں دستاویز بھیجنے کے لیے فائل پکر بلڈ یا ویب براؤزر درکار ہے۔
+chat.cameraDenied	Allow camera access in Settings.	سیٹنگز میں کیمرہ کی اجازت دیں۔
+chat.fileTooLarge	File is too large (max 25 MB).	فائل بہت بڑی ہے (زیادہ سے زیادہ 25 MB)۔
+chat.badFileType	Only PDF, TXT, ZIP, DOC, and DOCX files are supported.	صرف PDF، TXT، ZIP، DOC اور DOCX فائلیں قابلِ قبول ہیں۔
+chat.typingUser	{{name}} is typing…	{{name}} ٹائپ کر رہے ہیں…
+chat.editGroup	Edit group	گروپ میں ترمیم
+chat.needTwoFriends	Add at least 2 friends first to create a group.	گروپ بنانے کے لیے پہلے کم از کم 2 دوست شامل کریں۔
+chat.minMembersError	Pick at least 2 friends.	کم از کم 2 دوست منتخب کریں۔
+calls.unavailable	Voice and video calls require the calling setup.	صوتی اور ویڈیو کالز کے لیے کالنگ سیٹ اپ درکار ہے۔
+tribes.shareToTribe	Share to Tribe	قبیلے میں شیئر کریں
+tribes.sharedDone	Shared with the Tribe.	قبیلے کے ساتھ شیئر ہو گیا۔
+tribes.nothingToShare	No active events or Table Talks to share yet.	ابھی شیئر کرنے کے لیے کوئی فعال ایونٹ یا Table Talk نہیں۔
+communities.namePlaceholder	e.g. Austin Coffee Lovers	مثلاً Austin Coffee Lovers
+communities.noPosts	No posts yet	ابھی کوئی پوسٹس نہیں

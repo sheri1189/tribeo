@@ -17,7 +17,7 @@ jest.mock('expo-router', () => ({
 const blank = {
   profile: { username: null, first_name: null, last_name: null, gender: null, pronouns: null, bio: null, occupation: null, education: null, relationship_status: null, show_relationship: false, hometown: null, onboarding_step: 0, onboarding_completed_at: null },
   date_of_birth: null, age: null, location: null, photos: [], interest_ids: [], custom_interests: [], lifestyle: null, languages: [],
-  preferences: { age_min: 21, age_max: 40, max_distance_km: 25, show_me: 'everyone', preferred_interest_ids: [], who_can_request: 'everyone', discoverable: true, distance_visibility: 'everyone', profile_visibility: 'everyone', who_can_message: 'friends', who_can_follow: 'everyone', show_online: true, show_last_seen: true },
+  preferences: { age_min: 21, age_max: 40, max_distance_km: 25, show_me: 'everyone', preferred_interest_ids: [], who_can_request: 'everyone', discoverable: true, distance_visibility: 'everyone', profile_visibility: 'everyone', who_can_message: 'friends', who_can_follow: 'everyone', who_can_add_groups: 'friends', show_online: true, show_last_seen: true, show_read_receipts: true, show_typing: true },
   verification: 'none',
 };
 

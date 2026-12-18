@@ -28,7 +28,7 @@ export type MyOnboarding = {
   preferences: {
     age_min: number; age_max: number; max_distance_km: number; show_me: string; preferred_interest_ids: string[]; who_can_request: string;
     discoverable: boolean; distance_visibility: string; profile_visibility: string; who_can_message: string; who_can_follow: string;
-    show_online: boolean; show_last_seen: boolean;
+    who_can_add_groups: string; show_online: boolean; show_last_seen: boolean; show_read_receipts: boolean; show_typing: boolean;
   };
   verification: 'none' | 'pending' | 'approved' | 'rejected';
 };

@@ -9,17 +9,24 @@ import { Badge } from '@/components/ui/Badge';
 import { IconButton } from '@/components/ui/IconButton';
 import { ListItem } from '@/components/ui/ListItem';
 import { SearchField } from '@/components/ui/SearchField';
+import { useSignedUrl } from '@/features/onboarding/photos';
 import type { Conversation } from '@/features/chat/types';
 import { formatTime } from '@/lib/format';
 import { useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
 import { t } from '@/i18n';
 
+function GroupAvatar({ picture, title }: { picture: string | null; title: string | null }) {
+  const uri = useSignedUrl('media', picture ?? undefined);
+  return <Avatar uri={uri} name={title} />;
+}
+
 export default function Messages() {
   const router = useRouter();
   const [search, setSearch] = useState('');
   const chats = useRpc<Conversation[]>('my_conversations', { p_search: search }, { refetchInterval: 30_000 });
   useLive('messages', ['my_conversations']);
+  useLive('conversation_members', ['my_conversations']);
 
   return (
     <Screen title={t('tabs.messages')} back={false} scroll={false} edges={{ bottom: false }} testID="screen-messages"
@@ -31,7 +38,7 @@ export default function Messages() {
         empty={{ icon: 'chat', title: t('chat.noChats'), message: t('chat.noChatsMessage') }}
         render={(c) => (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            {c.other ? <PersonAvatar person={c.other} /> : <Avatar name={c.title} />}
+            {c.other ? <PersonAvatar person={c.other} /> : <GroupAvatar picture={c.picture} title={c.title} />}
             <View style={{ flex: 1 }}>
               <ListItem
                 testID={`chat-${c.id}`}

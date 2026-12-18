@@ -10,6 +10,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { ListItem } from '@/components/ui/ListItem';
 import { SearchField } from '@/components/ui/SearchField';
 import { useSignedUrl } from '@/features/onboarding/photos';
+import { NotificationBell } from '@/features/notifications/NotificationBell';
 import type { Conversation } from '@/features/chat/types';
 import { formatTime } from '@/lib/format';
 import { useRpc } from '@/lib/rpc';
@@ -30,7 +31,13 @@ export default function Messages() {
 
   return (
     <Screen title={t('tabs.messages')} back={false} scroll={false} edges={{ bottom: false }} testID="screen-messages"
-      right={<IconButton icon="plus" label={t('chat.newGroup')} onPress={() => router.push('/(main)/chat/new-group' as never)} testID="btn-new-group" />}>
+      right={
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <NotificationBell />
+          <IconButton icon="phone" label={t('calls.historyTitle')} onPress={() => router.push('/(main)/calls' as never)} testID="btn-call-history" />
+          <IconButton icon="plus" label={t('chat.newGroup')} onPress={() => router.push('/(main)/chat/new-group' as never)} testID="btn-new-group" />
+        </View>
+      }>
       <SearchField onSearch={setSearch} />
       <List
         query={chats}

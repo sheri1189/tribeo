@@ -1386,6 +1386,7 @@ Read: `(user_id = auth.uid())`
 | type | text | yes |
 | data | jsonb | yes |
 | dedupe_key | text |  |
+| in_app_visible | boolean | yes |
 | read_at | timestamp with time zone |  |
 | created_at | timestamp with time zone | yes |
 

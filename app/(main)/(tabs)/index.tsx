@@ -15,6 +15,7 @@ import { SECTIONS, type Card } from '@/features/discover/model';
 import { SwipeDeck } from '@/features/discover/SwipeDeck';
 import { loadSavedFilters, useDeck, useFilters } from '@/features/discover/useDeck';
 import { FriendRequestSheet } from '@/features/social/RelationActions';
+import { NotificationBell } from '@/features/notifications/NotificationBell';
 import { call } from '@/lib/rpc';
 import { t } from '@/i18n';
 
@@ -63,6 +64,7 @@ export default function Discover() {
       testID="screen-discover"
       right={
         <>
+          <NotificationBell />
           <IconButton icon="heart" label={t('saved.title')} onPress={() => go('/(main)/saved')} testID="btn-saved" />
           <IconButton icon="search" label={t('filters.title')} onPress={() => go('/(main)/filters')} testID="btn-filters" />
           <IconButton icon="name" label={t('menu.title')} onPress={() => go('/(main)/menu')} testID="btn-menu" />

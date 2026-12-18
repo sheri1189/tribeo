@@ -32,10 +32,13 @@ export default function Menu() {
         <ListItem icon="face" title={t('menu.myProfile')} subtitle={account?.first_name ?? undefined} chevron testID="menu-profile"
           onPress={() => router.push({ pathname: '/(main)/profile/[id]', params: { id: session?.user.id } } as never)} />
         <ListItem icon="users" title={t('tribes.title')} chevron testID="menu-tribes" onPress={() => go('/(main)/tribes')} />
+        <ListItem icon="bell" title={t('notifications.title')} chevron testID="menu-notifications" onPress={() => go('/(main)/notifications')} />
+        <ListItem icon="phone" title={t('calls.historyTitle')} chevron testID="menu-calls" onPress={() => go('/(main)/calls')} />
         <ListItem icon="contacts" title={t('contacts.title')} chevron testID="menu-contacts" onPress={() => go('/(main)/contacts')} />
         <ListItem icon="share" title={t('invite.title')} chevron testID="menu-invite" onPress={() => go('/(main)/invite-friends')} />
         <ListItem icon="heart" title={t('saved.title')} chevron testID="menu-saved" onPress={() => go('/(main)/saved')} />
         <ListItem icon="block" title={t('social.blockedTitle')} chevron testID="menu-blocked" onPress={() => go('/(main)/blocked')} />
+        <ListItem icon="bellRing" title={t('notifications.settingsTitle')} chevron testID="menu-notif-settings" onPress={() => go('/(main)/notification-settings')} />
         <ListItem icon="settings" title={t('account.title')} chevron testID="menu-account" onPress={() => go('/(main)/account')} />
       </View>
       <View>

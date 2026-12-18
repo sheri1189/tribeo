@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { supabase } from '@/lib/supabase';
 import { t } from '@/i18n';
 import { TERMS_VERSION } from '@/lib/constants';
+import { unregisterPushDevice } from '@/features/notifications/push';
 import { parseAuthUrl } from './authUrl';
 
 export type ApiResult<T = void> = { ok: true; data: T } | { ok: false; message: string; field?: string };
@@ -123,4 +124,7 @@ export async function signInWithGoogle(): Promise<ApiResult> {
   }
 }
 
-export const signOut = (scope: 'local' | 'global' = 'local') => supabase.auth.signOut({ scope });
+export const signOut = async (scope: 'local' | 'global' = 'local') => {
+  await unregisterPushDevice();
+  return supabase.auth.signOut({ scope });
+};

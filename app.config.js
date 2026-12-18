@@ -28,6 +28,7 @@ module.exports = {
     },
     android: {
       package: brand.BUNDLE_ID,
+      permissions: ['android.permission.USE_FULL_SCREEN_INTENT'],
       adaptiveIcon: {
         backgroundColor: PRIMARY,
         foregroundImage: './assets/images/android-icon-foreground.png',
@@ -47,6 +48,13 @@ module.exports = {
       'expo-font',
       'expo-sharing',
       ['expo-notifications', { color: PRIMARY }],
+      [
+        '@config-plugins/react-native-webrtc',
+        {
+          cameraPermission: `${APP_NAME} uses the camera for video calls.`,
+          microphonePermission: `${APP_NAME} uses the microphone for voice and video calls.`,
+        },
+      ],
       '@sentry/react-native',
       'expo-asset',
       ['expo-contacts', { contactsPermission: `${APP_NAME} checks your contacts only when you ask, to find friends already here. Your address book is never stored.` }],

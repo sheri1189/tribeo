@@ -130,7 +130,9 @@ export default function Chat() {
   const listLoading = trimmedSearch ? searchResults.isPending : messages.isPending;
   const listError = trimmedSearch ? searchResults.error : messages.data ? null : messages.error;
   const retryList = () => void (trimmedSearch ? searchResults.refetch() : messages.refetch());
-  const startCall = (_kind: 'voice' | 'video') => toast.error(t('calls.unavailable'));
+  const startCall = (kind: 'voice' | 'video') => {
+    router.push({ pathname: '/(main)/call', params: { conversation: id, kind } } as never);
+  };
 
   const canEditSelected = Boolean(
     selected?.mine && selected.kind === 'text' && Date.now() - new Date(selected.created_at).getTime() < 900_000,

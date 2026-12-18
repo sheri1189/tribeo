@@ -521,6 +521,7 @@ invite.recipientNamePlaceholder	e.g. Sara	مثلاً Sara
 invite.recipientHint	Email or phone number	ای میل یا فون نمبر
 invite.recipientHintPlaceholder	(555) 123-4567 or emily@example.com	(555) 123-4567 یا emily@example.com
 invite.needEmail	Enter their email address.	ان کا ای میل لکھیں۔
+invite.needPhone	Enter a valid phone number.	درست فون نمبر درج کریں۔
 invite.message	Message	پیغام
 invite.prefill	Join me on {{app}} so we can meet up. — {{name}}	{{app}} پر آئیں تاکہ ہم ملیں۔ — {{name}}
 invite.subject	Join me on {{app}}	{{app}} پر میرے ساتھ شامل ہوں
@@ -547,13 +548,27 @@ invite.state.used	This invitation was already used.	یہ دعوت پہلے اس�
 invite.state.expired	This invitation has expired.	اس دعوت کی میعاد ختم ہو گئی ہے۔
 invite.state.revoked	This invitation was cancelled.	یہ دعوت منسوخ کر دی گئی ہے۔
 contacts.title	Find friends from contacts	رابطوں سے دوست تلاش کریں
+contacts.phoneTitle	Phone contacts	فون کے رابطے
 contacts.consent	If you allow it, your phone turns contact emails into one-way codes and checks which belong to members. Names and numbers are not uploaded. You can delete the codes at any time.	اجازت دینے پر آپ کا فون رابطوں کے ای میل کو یک طرفہ کوڈز میں بدل کر دیکھتا ہے کہ کون ممبر ہے۔ نام اور نمبر اپ لوڈ نہیں ہوتے۔ کوڈز کبھی بھی حذف کر سکتے ہیں۔
 contacts.allow	Allow	اجازت دیں
 contacts.notNow	Not now	ابھی نہیں
+contacts.allowedBadge	Allowed	اجازت یافتہ
+contacts.declinedSource	Skipped for now. Nothing was imported.	ابھی چھوڑ دیا گیا۔ کوئی ڈیٹا درآمد نہیں ہوا۔
 contacts.denied	Contact access is off. You can turn it on in your phone's settings.	رابطوں تک رسائی بند ہے۔ فون کی سیٹنگز سے آن کر سکتے ہیں۔
 contacts.none	No members found in your contacts	آپ کے رابطوں میں کوئی ممبر نہیں ملا
 contacts.delete	Delete imported contacts	درآمد شدہ رابطے حذف کریں
 contacts.deleted	Imported contacts deleted.	درآمد شدہ رابطے حذف ہو گئے۔
+contacts.meta.facebookTitle	Facebook friends	Facebook دوست
+contacts.meta.facebookConsent	Connect Facebook via official OAuth to check which of your Facebook friends already use {{app}} and allow discovery.	سرکاری OAuth کے ذریعے Facebook جوڑیں تاکہ معلوم ہو سکے کہ آپ کے کون سے دوست {{app}} استعمال کرتے ہیں۔
+contacts.meta.facebookLimitation	Meta limits third-party apps: only Facebook friends who also use {{app}} and grant permission can appear.	Meta کی پابندیوں کے مطابق صرف وہی Facebook دوست نظر آ سکتے ہیں جو {{app}} استعمال کرتے اور اجازت دیتے ہیں۔
+contacts.meta.instagramTitle	Instagram	Instagram
+contacts.meta.instagramConsent	Connect your Instagram account via official OAuth to link your profile.	اپنی پروفائل منسلک کرنے کے لیے سرکاری OAuth کے ذریعے Instagram جوڑیں۔
+contacts.meta.instagramLimitation	Instagram's official API does not expose follower or following lists. Use external invite links or phone contacts instead.	Instagram کی سرکاری API فالوورز یا فالوونگ فہرست فراہم نہیں کرتی۔ دوستوں کو بلانے کے لیے دعوتی لنک یا فون رابطے استعمال کریں۔
+contacts.meta.connected	Connected	منسلک
+contacts.meta.connectedAt	Connected on {{date}}	{{date}} کو منسلک ہوا
+contacts.meta.disconnect	Disconnect	منقطع کریں
+contacts.meta.disconnected	Disconnected and imported data deleted.	اکاؤنٹ منقطع اور درآمد شدہ ڈیٹا حذف ہو گیا۔
+social.mutualTitle	Mutual friends	مشترکہ دوست
 errors.already_friends	You're already friends.	آپ پہلے ہی دوست ہیں۔
 errors.request_exists	There's already a request between you.	آپ کے درمیان پہلے سے ایک درخواست موجود ہے۔
 errors.not_allowed	This person's settings don't allow that.	اس شخص کی سیٹنگز اس کی اجازت نہیں دیتیں۔

@@ -16,7 +16,11 @@ export default function TabsLayout() {
   const unread = chats.data?.reduce((n, c) => n + c.unread, 0);
   // An invitation opened before signing up is shown now.
   useEffect(() => {
-    void takeInvite().then((token) => token && router.push(`/invite/${token}` as never));
+    void takeInvite().then(async (token) => {
+      if (!token) return;
+      await call('mark_invitation_registered', { p_token: token });
+      router.push(`/invite/${token}` as never);
+    });
   }, [router]);
   // "Active recently" comes from this.
   useEffect(() => {

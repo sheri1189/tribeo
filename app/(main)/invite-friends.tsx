@@ -20,7 +20,7 @@ import { call, refresh, useRpc } from '@/lib/rpc';
 import { APP_NAME } from '@/lib/constants';
 import { t } from '@/i18n';
 
-type Invite = { id: string; channel: Channel; recipient_name: string | null; recipient_hint: string | null; status: string; created_at: string };
+type Invite = { id: string; channel: Channel; recipient_name: string | null; recipient_hint: string | null; status: string; created_at: string; expires_at: string };
 const CHANNELS: Channel[] = ['whatsapp', 'sms', 'email', 'link', 'share'];
 
 export default function InviteFriends() {
@@ -43,7 +43,13 @@ export default function InviteFriends() {
           { name: 'message', type: 'area', label: t('invite.message'), max: 200 },
         ]}
         initial={{ channel: 'share', message: t('invite.prefill', { app: APP_NAME, name }) }}
-        check={(v): Record<string, string | undefined> => (v.channel === 'email' && !/^\S+@\S+\.\S+$/.test(String(v.recipient_hint).trim()) ? { recipient_hint: t('invite.needEmail') } : {})}
+        check={(v): Record<string, string | undefined> => {
+          const ch = String(v.channel);
+          const hint = String(v.recipient_hint ?? '').trim();
+          if (ch === 'email' && !/^\S+@\S+\.\S+$/.test(hint)) return { recipient_hint: t('invite.needEmail') };
+          if ((ch === 'whatsapp' || ch === 'sms') && hint.replace(/\D/g, '').length < 7) return { recipient_hint: t('invite.needPhone') };
+          return {};
+        }}
         submitLabel={t('invite.send')}
         submitIcon="send"
         onInvalid={() => setErrorSignal((n) => n + 1)}

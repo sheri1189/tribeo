@@ -106,3 +106,25 @@ Comprehensive audit against `MASTER_PROJECT_PROMPT.md`, `DECISIONS.md`, and `DAT
 - Enhanced `app/(main)/profile/[id].tsx`: added empty/`not_found` fallback in `StateView` and an Edit shortcut button for the user's own profile.
 - Updated `scripts/i18n/strings.tsv`, `src/i18n/en.json`, and `src/i18n/ur.json` (including translating `discover.directions` in Urdu).
 
+---
+
+## Phase 5 — Friends, Follows, Contacts, and Invitations
+
+| Item | Status | Files checked |
+|---|---|---|
+| Friend requests (form 6.15), transactional accept/decline/cancel/remove, mutual friends list, real-time updates & notifications | complete | `app/(main)/(tabs)/friends.tsx`, `src/features/social/RelationActions.tsx`, `app/(main)/profile/[id].tsx`, `supabase/migrations/0012_friends.sql`, `supabase/migrations/0018_phase2_database_hardening.sql`, `supabase/migrations/0023_phase5_social_import.sql` |
+| Follows (follow/unfollow, followers/following/requests lists, approval-required mode, privacy settings) | complete | `app/(main)/follows/[id].tsx`, `src/features/social/RelationActions.tsx`, `supabase/migrations/0012_friends.sql` |
+| Block / unblock & Report form (6.22): reason, optional details, screenshot upload, "Also block this person" switch | complete | `app/(main)/blocked.tsx`, `app/(main)/report.tsx`, `src/components/form/ImageField.tsx`, `supabase/migrations/0012_friends.sql` |
+| Contact discovery (form 6.26): explicit consent per source, device-side SHA-256 hashing, `social_import_logs` + `consents` tracking, delete imported data | complete | `app/(main)/contacts.tsx`, `supabase/migrations/0012_friends.sql`, `supabase/migrations/0023_phase5_social_import.sql` |
+| Facebook & Instagram official OAuth adapters (form 6.26): consent screen, `meta-oauth` Edge Function, honest API limitation messages, disconnect + delete imported data | complete | `app/(main)/contacts.tsx`, `supabase/functions/meta-oauth/index.ts`, `supabase/migrations/0023_phase5_social_import.sql`, `FOUNDER_TODO.md` |
+| External invitations (form 6.16), `/invite/{token}` landing page & in-app route, post-signup attribution (`registered` -> accept/decline), revoke, `invitation_events` | complete | `app/(main)/invite-friends.tsx`, `app/invite/[token].tsx`, `app/(main)/(tabs)/_layout.tsx`, `src/features/social/invite.ts`, `supabase/functions/invite-page/index.ts`, `supabase/migrations/0012_friends.sql`, `supabase/migrations/0023_phase5_social_import.sql` |
+| Profile menu links, loading/empty/error/offline states, themes, English + Urdu i18n | complete | `app/(main)/menu.tsx`, `app/(main)/contacts.tsx`, `app/(main)/invite-friends.tsx`, `src/i18n/en.json`, `src/i18n/ur.json`, `scripts/i18n/strings.tsv`, `src/features/social/__tests__/social.test.tsx`, `scripts/db/friends.test.ts` |
+
+### Phase 5 Notes
+- Added `supabase/migrations/0023_phase5_social_import.sql`: `record_social_consent`, `social_connections`, `disconnect_social_account`, `save_social_connection` (service-role), `mark_invitation_registered`, updated `match_contacts` / `delete_contacts` to log imports and manage consents, and added `friend_requests`, `friendships`, `user_follows` to `supabase_realtime`.
+- Added `supabase/functions/meta-oauth/index.ts` (official Facebook/Instagram OAuth adapter with honest limitation messages and zero fabricated data) and `supabase/functions/invite-page/index.ts` (dynamic `/invite/{token}` landing page).
+- Upgraded `app/(main)/contacts.tsx` with separate consent cards for Phone Contacts, Facebook, and Instagram (Allow / Not now, limitation banners, OAuth connect/disconnect, matched people with FriendRequestSheet).
+- Wired `mark_invitation_registered` on post-signup deep-link attribution in `app/(main)/(tabs)/_layout.tsx`, phone validation in `app/(main)/invite-friends.tsx`, mutual friends sheet in `app/(main)/profile/[id].tsx`, real-time `useLive` in `app/(main)/(tabs)/friends.tsx`, and menu links in `app/(main)/menu.tsx`.
+- Fixed `ImageField.tsx` error i18n key (`photo.${bad}` instead of `forms.photos.${bad}`).
+- Meta OAuth runtime requires `META_APP_ID` / `META_APP_SECRET` in Edge Function secrets (`FOUNDER_TODO.md`).
+

@@ -789,14 +789,15 @@
       "following": "Following",
       "requests": "Requests"
     },
-    "noFollows": "Nobody here yet"
+    "noFollows": "Nobody here yet",
+    "mutualTitle": "Mutual friends"
   },
   "report": {
     "title": "Report",
     "helper": "Our team reviews every report.",
     "reason": "Reason",
     "details": "Details",
-    "detailsPlaceholder": "What happened?",
+    "detailsPlaceholder": "Tell us what happened (optional)",
     "screenshot": "Screenshot",
     "alsoBlock": "Also block this person",
     "submit": "Send report",
@@ -810,6 +811,7 @@
     "recipientHint": "Email or phone number",
     "recipientHintPlaceholder": "(555) 123-4567 or emily@example.com",
     "needEmail": "Enter their email address.",
+    "needPhone": "Enter a valid phone number.",
     "message": "Message",
     "prefill": "Join me on {{app}} so we can meet up. — {{name}}",
     "subject": "Join me on {{app}}",
@@ -843,13 +845,28 @@
   },
   "contacts": {
     "title": "Find friends from contacts",
+    "phoneTitle": "Phone contacts",
     "consent": "If you allow it, your phone turns contact emails into one-way codes and checks which belong to members. Names and numbers are not uploaded. You can delete the codes at any time.",
     "allow": "Allow",
     "notNow": "Not now",
+    "allowedBadge": "Allowed",
+    "declinedSource": "Skipped for now. Nothing was imported.",
     "denied": "Contact access is off. You can turn it on in your phone's settings.",
     "none": "No members found in your contacts",
     "delete": "Delete imported contacts",
-    "deleted": "Imported contacts deleted."
+    "deleted": "Imported contacts deleted.",
+    "meta": {
+      "facebookTitle": "Facebook friends",
+      "facebookConsent": "Connect Facebook via official OAuth to check which of your Facebook friends already use {{app}} and allow discovery.",
+      "facebookLimitation": "Meta limits third-party apps: only Facebook friends who also use {{app}} and grant permission can appear.",
+      "instagramTitle": "Instagram",
+      "instagramConsent": "Connect your Instagram account via official OAuth to link your profile.",
+      "instagramLimitation": "Instagram's official API does not expose follower or following lists. Use external invite links or phone contacts instead.",
+      "connected": "Connected",
+      "connectedAt": "Connected on {{date}}",
+      "disconnect": "Disconnect",
+      "disconnected": "Disconnected and imported data deleted."
+    }
   },
   "chat": {
     "title": "Chat",

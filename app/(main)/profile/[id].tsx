@@ -1,9 +1,11 @@
-import React from 'react';
-import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { PersonRow, type PersonSummary } from '@/components/PersonRow';
 import { Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
 import { Badge } from '@/components/ui/Badge';
+import { BottomSheet } from '@/components/ui/BottomSheet';
 import { Button } from '@/components/ui/Button';
 import { toast } from '@/components/ui/Toast';
 import { Card } from '@/components/ui/Card';
@@ -41,6 +43,8 @@ function Body({ p }: { p: Profile }) {
   const units = useUnits((s) => s.units);
   const router = useRouter();
   const own = useAuth((s) => s.session?.user.id) === p.user_id;
+  const [mutualOpen, setMutualOpen] = useState(false);
+  const mutualList = useRpc<PersonSummary[]>('my_friends', { p_mutual_with: p.user_id }, { enabled: mutualOpen && !own });
   const follows = (kind: string) => router.push({ pathname: '/(main)/follows/[id]', params: { id: p.user_id, kind } } as never);
   const photoWidth = width - layout.screenPadding * 2;
   const facts = [
@@ -72,9 +76,18 @@ function Body({ p }: { p: Profile }) {
           {placeLine(p, units)}
         </Text>
         {p.verified ? <Badge label={t('discover.verified')} icon="verified" tone="accent" /> : null}
-        <Text variant="bodySmall" color="textMuted">
-          {[t('profile.friends', { n: p.friends }), t('profile.followers', { n: p.followers }), p.mutual_friends ? t('discover.mutual', { n: p.mutual_friends }) : null].filter(Boolean).join(' · ')}
-        </Text>
+        <View style={styles.statsRow}>
+          <Text variant="bodySmall" color="textMuted">
+            {[t('profile.friends', { n: p.friends }), t('profile.followers', { n: p.followers })].join(' · ')}
+          </Text>
+          {!own && p.mutual_friends ? (
+            <Pressable accessibilityRole="button" onPress={() => setMutualOpen(true)} testID="btn-mutual-friends">
+              <Text variant="bodySmall" color="primary">
+                {`· ${t('discover.mutual', { n: p.mutual_friends })}`}
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
       </View>
       {own ? null : <RelationActions person={p} />}
       {own ? null : <Button title={t('chat.message')} leadingIcon="chat" size="md" testID="btn-message" onPress={async () => {
@@ -83,6 +96,23 @@ function Body({ p }: { p: Profile }) {
         else toast.error(r.message);
       }} />}
       <ListItem icon="users" title={t('social.followsTitle')} chevron onPress={() => follows('followers')} testID="btn-follows" />
+      <BottomSheet visible={mutualOpen} onClose={() => setMutualOpen(false)} title={t('social.mutualTitle')} testID="sheet-mutual">
+        <StateView
+          loading={mutualList.isPending}
+          error={mutualList.error}
+          empty={!mutualList.isPending && !(mutualList.data?.length ?? 0)}
+          emptyProps={{ icon: 'users', title: t('social.noFriends') }}
+          onRetry={() => void mutualList.refetch()}
+          skeleton={<SkeletonList count={2} />}
+        >
+          {(mutualList.data ?? []).map((m) => (
+            <PersonRow key={m.user_id} person={m} onPress={() => {
+              setMutualOpen(false);
+              router.push({ pathname: '/(main)/profile/[id]', params: { id: m.user_id } } as never);
+            }} />
+          ))}
+        </StateView>
+      </BottomSheet>
       {p.bio ? (
         <Card>
           <Text variant="body">{p.bio}</Text>
@@ -131,5 +161,6 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   photos: { borderRadius: radius.card, backgroundColor: colors.surfaceHigh, flexGrow: 0 },
   block: { gap: 6 },
+  statsRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
 });

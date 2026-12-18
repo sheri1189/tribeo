@@ -789,14 +789,15 @@
       "following": "فالوونگ",
       "requests": "درخواستیں"
     },
-    "noFollows": "ابھی کوئی نہیں"
+    "noFollows": "ابھی کوئی نہیں",
+    "mutualTitle": "مشترکہ دوست"
   },
   "report": {
     "title": "رپورٹ کریں",
     "helper": "ہماری ٹیم ہر رپورٹ دیکھتی ہے۔",
     "reason": "وجہ",
     "details": "تفصیل",
-    "detailsPlaceholder": "کیا ہوا؟",
+    "detailsPlaceholder": "بتائیں کیا ہوا (اختیاری)",
     "screenshot": "اسکرین شاٹ",
     "alsoBlock": "اس شخص کو بلاک بھی کریں",
     "submit": "رپورٹ بھیجیں",
@@ -810,6 +811,7 @@
     "recipientHint": "ای میل یا فون نمبر",
     "recipientHintPlaceholder": "(555) 123-4567 یا emily@example.com",
     "needEmail": "ان کا ای میل لکھیں۔",
+    "needPhone": "درست فون نمبر درج کریں۔",
     "message": "پیغام",
     "prefill": "{{app}} پر آئیں تاکہ ہم ملیں۔ — {{name}}",
     "subject": "{{app}} پر میرے ساتھ شامل ہوں",
@@ -839,17 +841,32 @@
       "expired": "اس دعوت کی میعاد ختم ہو گئی ہے۔",
       "revoked": "یہ دعوت منسوخ کر دی گئی ہے۔"
     },
-    "sendDone": "Invitations sent."
+    "sendDone": "دعوتیں بھیج دی گئیں۔"
   },
   "contacts": {
     "title": "رابطوں سے دوست تلاش کریں",
+    "phoneTitle": "فون کے رابطے",
     "consent": "اجازت دینے پر آپ کا فون رابطوں کے ای میل کو یک طرفہ کوڈز میں بدل کر دیکھتا ہے کہ کون ممبر ہے۔ نام اور نمبر اپ لوڈ نہیں ہوتے۔ کوڈز کبھی بھی حذف کر سکتے ہیں۔",
     "allow": "اجازت دیں",
     "notNow": "ابھی نہیں",
+    "allowedBadge": "اجازت یافتہ",
+    "declinedSource": "ابھی چھوڑ دیا گیا۔ کوئی ڈیٹا درآمد نہیں ہوا۔",
     "denied": "رابطوں تک رسائی بند ہے۔ فون کی سیٹنگز سے آن کر سکتے ہیں۔",
     "none": "آپ کے رابطوں میں کوئی ممبر نہیں ملا",
     "delete": "درآمد شدہ رابطے حذف کریں",
-    "deleted": "درآمد شدہ رابطے حذف ہو گئے۔"
+    "deleted": "درآمد شدہ رابطے حذف ہو گئے۔",
+    "meta": {
+      "facebookTitle": "Facebook دوست",
+      "facebookConsent": "سرکاری OAuth کے ذریعے Facebook جوڑیں تاکہ معلوم ہو سکے کہ آپ کے کون سے دوست {{app}} استعمال کرتے ہیں۔",
+      "facebookLimitation": "Meta کی پابندیوں کے مطابق صرف وہی Facebook دوست نظر آ سکتے ہیں جو {{app}} استعمال کرتے اور اجازت دیتے ہیں۔",
+      "instagramTitle": "Instagram",
+      "instagramConsent": "اپنی پروفائل منسلک کرنے کے لیے سرکاری OAuth کے ذریعے Instagram جوڑیں۔",
+      "instagramLimitation": "Instagram کی سرکاری API فالوورز یا فالوونگ فہرست فراہم نہیں کرتی۔ دوستوں کو بلانے کے لیے دعوتی لنک یا فون رابطے استعمال کریں۔",
+      "connected": "منسلک",
+      "connectedAt": "{{date}} کو منسلک ہوا",
+      "disconnect": "منقطع کریں",
+      "disconnected": "اکاؤنٹ منقطع اور درآمد شدہ ڈیٹا حذف ہو گیا۔"
+    }
   },
   "chat": {
     "title": "Chat",

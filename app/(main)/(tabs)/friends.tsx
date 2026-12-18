@@ -11,6 +11,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Text } from '@/components/ui/Text';
 import { act } from '@/features/social/RelationActions';
 import { useRpc } from '@/lib/rpc';
+import { useLive } from '@/lib/useLive';
 import { t } from '@/i18n';
 
 type Friend = PersonSummary & { mutual_friends: number };
@@ -24,6 +25,9 @@ export default function Friends() {
   const [search, setSearch] = useState('');
   const friends = useRpc<Friend[]>('my_friends', { p_search: search }, { enabled: tab === 'friends' });
   const requests = useRpc<Requests>('my_friend_requests');
+  useLive('friend_requests', ['my_friend_requests', 'my_friends']);
+  useLive('friendships', ['my_friends', 'my_friend_requests']);
+  useLive('notifications', ['my_friend_requests', 'my_friends']);
   const side = tab === 'outgoing' ? 'outgoing' : 'incoming';
   const list = { ...requests, data: requests.data?.[side], refetch: () => requests.refetch() };
   const count = requests.data?.incoming.length ?? 0;

@@ -47,7 +47,7 @@ export function ImageField({ label, value, onChangeValue, bucket, aspect = [1, 1
     const asset = result.canceled ? null : result.assets[0];
     if (!asset) return;
     const bad = photoProblem(asset);
-    if (bad) return setProblem(t(`forms.photos.${bad}`));
+    if (bad) return setProblem(t(`photo.${bad}`));
     setPicked(asset);
     await upload(asset);
   };

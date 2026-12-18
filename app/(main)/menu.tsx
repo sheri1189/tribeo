@@ -38,8 +38,11 @@ export default function Menu() {
         <ListItem icon="share" title={t('invite.title')} chevron testID="menu-invite" onPress={() => go('/(main)/invite-friends')} />
         <ListItem icon="heart" title={t('saved.title')} chevron testID="menu-saved" onPress={() => go('/(main)/saved')} />
         <ListItem icon="block" title={t('social.blockedTitle')} chevron testID="menu-blocked" onPress={() => go('/(main)/blocked')} />
+        <ListItem icon="calendar" title={t('planner.title')} chevron testID="menu-planner" onPress={() => go('/(main)/planner')} />
+        <ListItem icon="safety" title={t('safety.title')} chevron testID="menu-safety" onPress={() => go('/(main)/safety')} />
         <ListItem icon="bellRing" title={t('notifications.settingsTitle')} chevron testID="menu-notif-settings" onPress={() => go('/(main)/notification-settings')} />
-        <ListItem icon="settings" title={t('account.title')} chevron testID="menu-account" onPress={() => go('/(main)/account')} />
+        <ListItem icon="settings" title={t('settings.title')} chevron testID="menu-settings" onPress={() => go('/(main)/settings')} />
+        <ListItem icon="key" title={t('account.title')} chevron testID="menu-account" onPress={() => go('/(main)/account')} />
       </View>
       <View>
         <Text variant="h3">{t('menu.edit')}</Text>

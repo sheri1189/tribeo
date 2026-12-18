@@ -1073,3 +1073,111 @@ common.ok	OK	ٹھیک ہے
 calls.inProgress	Call in progress	کال جاری ہے
 calls.nativePermissionTitle	Calling permission required	کال کی اجازت درکار ہے
 calls.nativePermissionBody	Tribeo needs a calling account so people can reach you with voice and video calls.	لوگوں کی آواز اور ویڈیو کالز آپ تک پہنچانے کے لیے ٹرائبیو کو کالنگ اکاؤنٹ درکار ہے۔
+theme.system	System theme	سسٹم تھیم
+settings.title	Settings	ترتیبات
+settings.appearance	Appearance	ظاہری شکل
+settings.privacy	Privacy	پرائیویسی
+settings.saved	Settings saved	ترتیبات محفوظ ہو گئیں
+settings.exportData	Export my data	میرا ڈیٹا برآمد کریں
+settings.exportHint	Download a copy of your Tribeo data	اپنے Tribeo ڈیٹا کی نقل حاصل کریں
+settings.exportTitle	My Tribeo data	میرا Tribeo ڈیٹا
+settings.exporting	Preparing your export…	آپ کی برآمد تیار ہو رہی ہے…
+settings.fields.profile_visibility	Who can see my profile	میری پروفائل کون دیکھ سکتا ہے
+settings.fields.distance_visibility	Who can see my distance	میرا فاصلہ کون دیکھ سکتا ہے
+settings.fields.who_can_request	Who can send me friend requests	مجھے دوستی کی درخواست کون بھیج سکتا ہے
+settings.fields.who_can_message	Who can message me	مجھے پیغام کون بھیج سکتا ہے
+settings.fields.who_can_follow	Who can follow me	مجھے کون فالو کر سکتا ہے
+settings.fields.availability_visibility	Who can see my availability	میری دستیابی کون دیکھ سکتا ہے
+settings.fields.discoverable	Show me in Discover	مجھے دریافت میں دکھائیں
+settings.fields.show_online	Show when I am online	دکھائیں کہ میں آن لائن ہوں
+settings.fields.show_last_seen	Show my last seen	میرا آخری وقت دکھائیں
+settings.fields.show_read_receipts	Send read receipts	پڑھنے کی رسید بھیجیں
+settings.fields.show_typing	Show typing indicator	ٹائپنگ کا اشارہ دکھائیں
+settings.fields.contact_discovery	Let contacts find me	رابطوں کو مجھے تلاش کرنے دیں
+settings.options.everyone	Everyone	ہر کوئی
+settings.options.friends	Friends	دوست
+settings.options.tribes	My Tribes	میری ٹرائبز
+settings.options.hidden	Hidden	چھپا ہوا
+settings.options.private	Only me	صرف میں
+settings.options.friends_of_friends	Friends of friends	دوستوں کے دوست
+settings.options.nobody	Nobody	کوئی نہیں
+settings.options.approval	With my approval	میری منظوری سے
+planner.title	Smart Social Planner	سمارٹ سوشل پلانر
+planner.reminders	Reminders	یاد دہانیاں
+planner.dismiss	Dismiss	ختم کریں
+planner.myPlans	My plans	میرے منصوبے
+planner.noPlans	No plans yet. Add your first plan below.	ابھی کوئی منصوبہ نہیں۔ نیچے اپنا پہلا منصوبہ شامل کریں۔
+planner.addPlan	Add a plan	منصوبہ شامل کریں
+planner.planTitle	Title	عنوان
+planner.planTitlePlaceholder	e.g. Gym then coffee	مثلاً جم پھر کافی
+planner.titleRequired	Give your plan a title	اپنے منصوبے کو عنوان دیں
+planner.date	Date	تاریخ
+planner.time	Time (24h)	وقت (24 گھنٹے)
+planner.dateRequired	Pick a valid date and time	درست تاریخ اور وقت منتخب کریں
+planner.place	Place	جگہ
+planner.notes	Notes	نوٹس
+planner.reminder	Reminder	یاد دہانی
+planner.reminderOptions.0	No reminder	کوئی یاد دہانی نہیں
+planner.reminderOptions.15	15 minutes before	15 منٹ پہلے
+planner.reminderOptions.60	1 hour before	1 گھنٹہ پہلے
+planner.reminderOptions.1440	1 day before	1 دن پہلے
+planner.visibility.private	Private	نجی
+planner.visibility.friends	Friends	دوست
+planner.saved	Plan saved	منصوبہ محفوظ ہو گیا
+planner.deleteTitle	Delete this plan?	یہ منصوبہ حذف کریں؟
+planner.confirmed	Confirmed meetups	تصدیق شدہ ملاقاتیں
+planner.savedActivities	Saved activities	محفوظ سرگرمیاں
+planner.friendsPlans	Friends’ plans	دوستوں کے منصوبے
+planner.suggestions	Suggested for you	آپ کے لیے تجاویز
+planner.suggestionsHint	Based on your interests and availability.	آپ کی دلچسپیوں اور دستیابی کی بنیاد پر۔
+planner.friendsAttending	{{count}} friends attending	{{count}} دوست شریک ہیں
+planner.save	Save activity	سرگرمی محفوظ کریں
+planner.unsave	Remove from saved	محفوظ سے ہٹائیں
+planner.savedActivity	Saved to your planner	آپ کے پلانر میں محفوظ ہو گیا
+planner.unsaved	Removed from saved	محفوظ سے ہٹا دیا گیا
+planner.availability	My availability	میری دستیابی
+planner.availabilityHint	Tap the times you are usually free	وہ اوقات منتخب کریں جب آپ عام طور پر فارغ ہوتے ہیں
+planner.availabilitySaved	Availability saved	دستیابی محفوظ ہو گئی
+planner.history	History	تاریخچہ
+safety.title	Safety center	حفاظتی مرکز
+safety.verification	Profile verification	پروفائل کی تصدیق
+safety.verificationHint	A badge shows your profile was reviewed. It is not official ID verification.	بیج ظاہر کرتا ہے کہ آپ کی پروفائل کا جائزہ لیا گیا۔ یہ سرکاری شناختی تصدیق نہیں ہے۔
+safety.verificationStatus.none	Not verified yet	ابھی تصدیق نہیں ہوئی
+safety.verificationStatus.pending	Verification pending	تصدیق زیر التوا ہے
+safety.verificationStatus.approved	Verified	تصدیق شدہ
+safety.verificationStatus.rejected	Verification rejected	تصدیق مسترد ہو گئی
+safety.blockedCount	{{count}} blocked	{{count}} بلاک شدہ
+safety.restrictions	Account restrictions	اکاؤنٹ کی پابندیاں
+safety.noRestrictions	Your account has no restrictions.	آپ کے اکاؤنٹ پر کوئی پابندی نہیں ہے۔
+safety.until	until {{date}}	{{date}} تک
+safety.actions.warn	Warning	تنبیہ
+safety.actions.restrict	Restricted	محدود
+safety.actions.suspend	Suspended	معطل
+safety.actions.ban	Banned	پابندی
+safety.appeal	Appeal a decision	فیصلے کے خلاف اپیل
+safety.appealHint	Tell us why a restriction or decision should be reviewed.	بتائیں کہ پابندی یا فیصلے کا جائزہ کیوں لیا جائے۔
+safety.appealPlaceholder	Explain your side…	اپنا مؤقف بیان کریں…
+safety.sendAppeal	Send appeal	اپیل بھیجیں
+safety.appealSent	Appeal sent	اپیل بھیج دی گئی
+safety.message	Message	پیغام
+safety.messageRequired	Write a message first	پہلے پیغام لکھیں
+safety.myReports	My reports	میری رپورٹس
+safety.noReports	You have not reported anything.	آپ نے ابھی کچھ رپورٹ نہیں کیا۔
+safety.support	Contact support	سپورٹ سے رابطہ کریں
+safety.category	Category	زمرہ
+safety.supportPlaceholder	Describe the problem or idea	مسئلہ یا خیال بیان کریں
+safety.sendSupport	Send to support	سپورٹ کو بھیجیں
+safety.supportSent	Message sent to support	پیغام سپورٹ کو بھیج دیا گیا
+safety.autoAttached	App version {{version}} and device ({{device}}) are attached automatically.	ایپ ورژن {{version}} اور ڈیوائس ({{device}}) خودکار طور پر منسلک ہیں۔
+safety.categories.account	Account	اکاؤنٹ
+safety.categories.safety	Safety	حفاظت
+safety.categories.bug	Bug	خرابی
+safety.categories.idea	Idea	خیال
+safety.categories.other	Other	دیگر
+safety.status.open	Open	کھلا
+safety.status.reviewing	Reviewing	زیر جائزہ
+safety.status.actioned	Action taken	کارروائی ہو گئی
+safety.status.dismissed	Dismissed	مسترد
+safety.status.accepted	Accepted	قبول
+safety.status.rejected	Rejected	مسترد
+safety.status.closed	Closed	بند

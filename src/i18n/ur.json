@@ -48,7 +48,8 @@
   },
   "theme": {
     "light": "روشن تھیم",
-    "dark": "گہری تھیم"
+    "dark": "گہری تھیم",
+    "system": "سسٹم تھیم"
   },
   "otp": {
     "resend": "ای میل دوبارہ بھیجیں",
@@ -1450,6 +1451,135 @@
         "title": "چھوٹی ہوئی کال",
         "body": "{{name}} کی کال آپ سے چھوٹ گئی۔"
       }
+    }
+  },
+  "settings": {
+    "title": "ترتیبات",
+    "appearance": "ظاہری شکل",
+    "privacy": "پرائیویسی",
+    "saved": "ترتیبات محفوظ ہو گئیں",
+    "exportData": "میرا ڈیٹا برآمد کریں",
+    "exportHint": "اپنے Tribeo ڈیٹا کی نقل حاصل کریں",
+    "exportTitle": "میرا Tribeo ڈیٹا",
+    "exporting": "آپ کی برآمد تیار ہو رہی ہے…",
+    "fields": {
+      "profile_visibility": "میری پروفائل کون دیکھ سکتا ہے",
+      "distance_visibility": "میرا فاصلہ کون دیکھ سکتا ہے",
+      "who_can_request": "مجھے دوستی کی درخواست کون بھیج سکتا ہے",
+      "who_can_message": "مجھے پیغام کون بھیج سکتا ہے",
+      "who_can_follow": "مجھے کون فالو کر سکتا ہے",
+      "availability_visibility": "میری دستیابی کون دیکھ سکتا ہے",
+      "discoverable": "مجھے دریافت میں دکھائیں",
+      "show_online": "دکھائیں کہ میں آن لائن ہوں",
+      "show_last_seen": "میرا آخری وقت دکھائیں",
+      "show_read_receipts": "پڑھنے کی رسید بھیجیں",
+      "show_typing": "ٹائپنگ کا اشارہ دکھائیں",
+      "contact_discovery": "رابطوں کو مجھے تلاش کرنے دیں"
+    },
+    "options": {
+      "everyone": "ہر کوئی",
+      "friends": "دوست",
+      "tribes": "میری ٹرائبز",
+      "hidden": "چھپا ہوا",
+      "private": "صرف میں",
+      "friends_of_friends": "دوستوں کے دوست",
+      "nobody": "کوئی نہیں",
+      "approval": "میری منظوری سے"
+    }
+  },
+  "planner": {
+    "title": "سمارٹ سوشل پلانر",
+    "reminders": "یاد دہانیاں",
+    "dismiss": "ختم کریں",
+    "myPlans": "میرے منصوبے",
+    "noPlans": "ابھی کوئی منصوبہ نہیں۔ نیچے اپنا پہلا منصوبہ شامل کریں۔",
+    "addPlan": "منصوبہ شامل کریں",
+    "planTitle": "عنوان",
+    "planTitlePlaceholder": "مثلاً جم پھر کافی",
+    "titleRequired": "اپنے منصوبے کو عنوان دیں",
+    "date": "تاریخ",
+    "time": "وقت (24 گھنٹے)",
+    "dateRequired": "درست تاریخ اور وقت منتخب کریں",
+    "place": "جگہ",
+    "notes": "نوٹس",
+    "reminder": "یاد دہانی",
+    "reminderOptions": {
+      "0": "کوئی یاد دہانی نہیں",
+      "15": "15 منٹ پہلے",
+      "60": "1 گھنٹہ پہلے",
+      "1440": "1 دن پہلے"
+    },
+    "visibility": {
+      "private": "نجی",
+      "friends": "دوست"
+    },
+    "saved": "منصوبہ محفوظ ہو گیا",
+    "deleteTitle": "یہ منصوبہ حذف کریں؟",
+    "confirmed": "تصدیق شدہ ملاقاتیں",
+    "savedActivities": "محفوظ سرگرمیاں",
+    "friendsPlans": "دوستوں کے منصوبے",
+    "suggestions": "آپ کے لیے تجاویز",
+    "suggestionsHint": "آپ کی دلچسپیوں اور دستیابی کی بنیاد پر۔",
+    "friendsAttending": "{{count}} دوست شریک ہیں",
+    "save": "سرگرمی محفوظ کریں",
+    "unsave": "محفوظ سے ہٹائیں",
+    "savedActivity": "آپ کے پلانر میں محفوظ ہو گیا",
+    "unsaved": "محفوظ سے ہٹا دیا گیا",
+    "availability": "میری دستیابی",
+    "availabilityHint": "وہ اوقات منتخب کریں جب آپ عام طور پر فارغ ہوتے ہیں",
+    "availabilitySaved": "دستیابی محفوظ ہو گئی",
+    "history": "تاریخچہ"
+  },
+  "safety": {
+    "title": "حفاظتی مرکز",
+    "verification": "پروفائل کی تصدیق",
+    "verificationHint": "بیج ظاہر کرتا ہے کہ آپ کی پروفائل کا جائزہ لیا گیا۔ یہ سرکاری شناختی تصدیق نہیں ہے۔",
+    "verificationStatus": {
+      "none": "ابھی تصدیق نہیں ہوئی",
+      "pending": "تصدیق زیر التوا ہے",
+      "approved": "تصدیق شدہ",
+      "rejected": "تصدیق مسترد ہو گئی"
+    },
+    "blockedCount": "{{count}} بلاک شدہ",
+    "restrictions": "اکاؤنٹ کی پابندیاں",
+    "noRestrictions": "آپ کے اکاؤنٹ پر کوئی پابندی نہیں ہے۔",
+    "until": "{{date}} تک",
+    "actions": {
+      "warn": "تنبیہ",
+      "restrict": "محدود",
+      "suspend": "معطل",
+      "ban": "پابندی"
+    },
+    "appeal": "فیصلے کے خلاف اپیل",
+    "appealHint": "بتائیں کہ پابندی یا فیصلے کا جائزہ کیوں لیا جائے۔",
+    "appealPlaceholder": "اپنا مؤقف بیان کریں…",
+    "sendAppeal": "اپیل بھیجیں",
+    "appealSent": "اپیل بھیج دی گئی",
+    "message": "پیغام",
+    "messageRequired": "پہلے پیغام لکھیں",
+    "myReports": "میری رپورٹس",
+    "noReports": "آپ نے ابھی کچھ رپورٹ نہیں کیا۔",
+    "support": "سپورٹ سے رابطہ کریں",
+    "category": "زمرہ",
+    "supportPlaceholder": "مسئلہ یا خیال بیان کریں",
+    "sendSupport": "سپورٹ کو بھیجیں",
+    "supportSent": "پیغام سپورٹ کو بھیج دیا گیا",
+    "autoAttached": "ایپ ورژن {{version}} اور ڈیوائس ({{device}}) خودکار طور پر منسلک ہیں۔",
+    "categories": {
+      "account": "اکاؤنٹ",
+      "safety": "حفاظت",
+      "bug": "خرابی",
+      "idea": "خیال",
+      "other": "دیگر"
+    },
+    "status": {
+      "open": "کھلا",
+      "reviewing": "زیر جائزہ",
+      "actioned": "کارروائی ہو گئی",
+      "dismissed": "مسترد",
+      "accepted": "قبول",
+      "rejected": "مسترد",
+      "closed": "بند"
     }
   }
 }

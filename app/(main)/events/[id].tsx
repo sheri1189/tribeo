@@ -15,6 +15,7 @@ import { confirm } from '@/components/ui/Dialog';
 import { IconButton } from '@/components/ui/IconButton';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
+import { toast } from '@/components/ui/Toast';
 import { eventLine, type EventDetail } from '@/features/events/model';
 import { optionsFor } from '@/features/onboarding/model';
 import { useSignedUrl } from '@/features/onboarding/photos';
@@ -143,6 +144,8 @@ export default function EventScreen() {
             ) : null}
             <Text variant="caption" color="textMuted">{t('events.closes', { at: formatDateTime(e.registration_closes_at) })}</Text>
             <Button title={t('discover.directions')} leadingIcon="directions" variant="secondary" size="md" onPress={() => void Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${e.latitude},${e.longitude}`)} />
+            <Button title={t('planner.save')} leadingIcon="heart" variant="secondary" size="md" testID="btn-save-event"
+              onPress={() => void call('save_activity', { p_kind: 'event', p_id: id }).then((r) => (r.ok ? toast.success(t('planner.savedActivity')) : toast.error(r.message)))} />
             <PersonRow person={e.host} subtitle={t('events.host')} />
 
             {e.mine || !open ? null : e.invitation_id ? (

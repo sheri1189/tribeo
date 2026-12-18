@@ -183,6 +183,8 @@ export default function TableTalkScreen() {
             <PersonRow person={x.host} subtitle={t('events.host')} />
 
             <Button title={t('discover.directions')} leadingIcon="directions" variant="secondary" size="md" onPress={directions} />
+            <Button title={t('planner.save')} leadingIcon="heart" variant="secondary" size="md" testID="btn-save-talk"
+              onPress={() => void call('save_activity', { p_kind: 'table_talk', p_id: id }).then((r) => (r.ok ? toast.success(t('planner.savedActivity')) : toast.error(r.message)))} />
 
             {x.my_status === 'joined' ? <Banner tone="success" message={t('events.youreGoing')} /> : null}
             {x.my_status === 'requested' ? <Banner tone="info" message={t('talk.requested')} /> : null}

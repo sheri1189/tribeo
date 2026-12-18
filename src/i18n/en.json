@@ -48,7 +48,8 @@
   },
   "theme": {
     "light": "Light theme",
-    "dark": "Dark theme"
+    "dark": "Dark theme",
+    "system": "System theme"
   },
   "otp": {
     "resend": "Resend email",
@@ -1450,6 +1451,135 @@
         "title": "Missed call",
         "body": "You missed a call from {{name}}."
       }
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "privacy": "Privacy",
+    "saved": "Settings saved",
+    "exportData": "Export my data",
+    "exportHint": "Download a copy of your Tribeo data",
+    "exportTitle": "My Tribeo data",
+    "exporting": "Preparing your export…",
+    "fields": {
+      "profile_visibility": "Who can see my profile",
+      "distance_visibility": "Who can see my distance",
+      "who_can_request": "Who can send me friend requests",
+      "who_can_message": "Who can message me",
+      "who_can_follow": "Who can follow me",
+      "availability_visibility": "Who can see my availability",
+      "discoverable": "Show me in Discover",
+      "show_online": "Show when I am online",
+      "show_last_seen": "Show my last seen",
+      "show_read_receipts": "Send read receipts",
+      "show_typing": "Show typing indicator",
+      "contact_discovery": "Let contacts find me"
+    },
+    "options": {
+      "everyone": "Everyone",
+      "friends": "Friends",
+      "tribes": "My Tribes",
+      "hidden": "Hidden",
+      "private": "Only me",
+      "friends_of_friends": "Friends of friends",
+      "nobody": "Nobody",
+      "approval": "With my approval"
+    }
+  },
+  "planner": {
+    "title": "Smart Social Planner",
+    "reminders": "Reminders",
+    "dismiss": "Dismiss",
+    "myPlans": "My plans",
+    "noPlans": "No plans yet. Add your first plan below.",
+    "addPlan": "Add a plan",
+    "planTitle": "Title",
+    "planTitlePlaceholder": "e.g. Gym then coffee",
+    "titleRequired": "Give your plan a title",
+    "date": "Date",
+    "time": "Time (24h)",
+    "dateRequired": "Pick a valid date and time",
+    "place": "Place",
+    "notes": "Notes",
+    "reminder": "Reminder",
+    "reminderOptions": {
+      "0": "No reminder",
+      "15": "15 minutes before",
+      "60": "1 hour before",
+      "1440": "1 day before"
+    },
+    "visibility": {
+      "private": "Private",
+      "friends": "Friends"
+    },
+    "saved": "Plan saved",
+    "deleteTitle": "Delete this plan?",
+    "confirmed": "Confirmed meetups",
+    "savedActivities": "Saved activities",
+    "friendsPlans": "Friends’ plans",
+    "suggestions": "Suggested for you",
+    "suggestionsHint": "Based on your interests and availability.",
+    "friendsAttending": "{{count}} friends attending",
+    "save": "Save activity",
+    "unsave": "Remove from saved",
+    "savedActivity": "Saved to your planner",
+    "unsaved": "Removed from saved",
+    "availability": "My availability",
+    "availabilityHint": "Tap the times you are usually free",
+    "availabilitySaved": "Availability saved",
+    "history": "History"
+  },
+  "safety": {
+    "title": "Safety center",
+    "verification": "Profile verification",
+    "verificationHint": "A badge shows your profile was reviewed. It is not official ID verification.",
+    "verificationStatus": {
+      "none": "Not verified yet",
+      "pending": "Verification pending",
+      "approved": "Verified",
+      "rejected": "Verification rejected"
+    },
+    "blockedCount": "{{count}} blocked",
+    "restrictions": "Account restrictions",
+    "noRestrictions": "Your account has no restrictions.",
+    "until": "until {{date}}",
+    "actions": {
+      "warn": "Warning",
+      "restrict": "Restricted",
+      "suspend": "Suspended",
+      "ban": "Banned"
+    },
+    "appeal": "Appeal a decision",
+    "appealHint": "Tell us why a restriction or decision should be reviewed.",
+    "appealPlaceholder": "Explain your side…",
+    "sendAppeal": "Send appeal",
+    "appealSent": "Appeal sent",
+    "message": "Message",
+    "messageRequired": "Write a message first",
+    "myReports": "My reports",
+    "noReports": "You have not reported anything.",
+    "support": "Contact support",
+    "category": "Category",
+    "supportPlaceholder": "Describe the problem or idea",
+    "sendSupport": "Send to support",
+    "supportSent": "Message sent to support",
+    "autoAttached": "App version {{version}} and device ({{device}}) are attached automatically.",
+    "categories": {
+      "account": "Account",
+      "safety": "Safety",
+      "bug": "Bug",
+      "idea": "Idea",
+      "other": "Other"
+    },
+    "status": {
+      "open": "Open",
+      "reviewing": "Reviewing",
+      "actioned": "Action taken",
+      "dismissed": "Dismissed",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "closed": "Closed"
     }
   }
 }

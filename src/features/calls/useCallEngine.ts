@@ -360,6 +360,12 @@ export function useCallEngine({
     });
   }, []);
 
+  const applyMuted = useCallback((next: boolean) => {
+    mutedRef.current = next;
+    setMuted(next);
+    for (const track of localRef.current?.getAudioTracks() ?? []) track.enabled = !next;
+  }, []);
+
   const toggleCamera = useCallback(() => {
     if (kind !== 'video') return;
     setCameraOn((prev) => {
@@ -404,6 +410,7 @@ export function useCallEngine({
     frontCamera,
     speakerOn,
     toggleMute,
+    applyMuted,
     toggleCamera,
     switchCamera,
     toggleSpeaker,

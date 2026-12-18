@@ -6,8 +6,12 @@ const APP_NAME = process.env.APP_NAME || brand.APP_NAME;
 const BG_DARK = '#0E0F14';
 const PRIMARY = '#5B3DF5';
 const EAS_PROJECT_ID = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || process.env.EAS_PROJECT_ID || '';
-const GOOGLE_SERVICES_FILE = fs.existsSync('./google-services.json') ? './google-services.json' : undefined;
-const GOOGLE_SERVICE_INFO_FILE = fs.existsSync('./GoogleService-Info.plist') ? './GoogleService-Info.plist' : undefined;
+const GOOGLE_SERVICES_FILE = fs.existsSync('./google-services.json')
+  ? './google-services.json'
+  : undefined;
+const GOOGLE_SERVICE_INFO_FILE = fs.existsSync('./GoogleService-Info.plist')
+  ? './GoogleService-Info.plist'
+  : undefined;
 
 module.exports = {
   expo: {
@@ -28,13 +32,20 @@ module.exports = {
         NSCameraUsageDescription: `${APP_NAME} uses the camera for profile photos, your private verification selfie, and video calls.`,
         NSMicrophoneUsageDescription: `${APP_NAME} uses the microphone for voice messages and calls.`,
         NSPhotoLibraryUsageDescription: `${APP_NAME} lets you choose photos to share.`,
+        UIBackgroundModes: ['audio', 'voip', 'remote-notification'],
         NSLocationWhenInUseUsageDescription: `${APP_NAME} uses your location to show people and meetups near you. Your exact location is never shown to others.`,
       },
     },
     android: {
       package: brand.BUNDLE_ID,
       ...(GOOGLE_SERVICES_FILE ? { googleServicesFile: GOOGLE_SERVICES_FILE } : {}),
-      permissions: ['android.permission.USE_FULL_SCREEN_INTENT'],
+      permissions: [
+        'android.permission.USE_FULL_SCREEN_INTENT',
+        'android.permission.FOREGROUND_SERVICE',
+        'android.permission.FOREGROUND_SERVICE_MICROPHONE',
+        'android.permission.FOREGROUND_SERVICE_CAMERA',
+        'android.permission.MANAGE_OWN_CALLS',
+      ],
       adaptiveIcon: {
         backgroundColor: PRIMARY,
         foregroundImage: './assets/images/android-icon-foreground.png',
@@ -47,13 +58,24 @@ module.exports = {
       'expo-router',
       'expo-secure-store',
       'expo-localization',
-      ['expo-splash-screen', { backgroundColor: BG_DARK, image: './assets/images/splash-icon.png', imageWidth: 180 }],
+      [
+        'expo-splash-screen',
+        { backgroundColor: BG_DARK, image: './assets/images/splash-icon.png', imageWidth: 180 },
+      ],
       'expo-audio',
       '@react-native-community/datetimepicker',
       'expo-web-browser',
       'expo-font',
       'expo-sharing',
-      ['expo-notifications', { color: PRIMARY }],
+      [
+        'expo-notifications',
+        {
+          color: PRIMARY,
+          sounds: ['chime', 'pop', 'bell', 'gentle']
+            .map((name) => `./assets/sounds/${name}.wav`)
+            .filter((file) => fs.existsSync(file)),
+        },
+      ],
       [
         '@config-plugins/react-native-webrtc',
         {
@@ -61,9 +83,16 @@ module.exports = {
           microphonePermission: `${APP_NAME} uses the microphone for voice and video calls.`,
         },
       ],
+      '@config-plugins/react-native-callkeep',
+      './plugins/withVoipPush',
       '@sentry/react-native',
       'expo-asset',
-      ['expo-contacts', { contactsPermission: `${APP_NAME} checks your contacts only when you ask, to find friends already here. Your address book is never stored.` }],
+      [
+        'expo-contacts',
+        {
+          contactsPermission: `${APP_NAME} checks your contacts only when you ask, to find friends already here. Your address book is never stored.`,
+        },
+      ],
     ],
     experiments: { typedRoutes: true },
     runtimeVersion: { policy: 'fingerprint' },

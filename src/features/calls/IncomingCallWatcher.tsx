@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth/useAuth';
 import { useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
 import type { CallSession } from './model';
+import { displayNativeIncomingCall } from './nativeCall';
 
 export function IncomingCallWatcher() {
   const router = useRouter();
@@ -27,15 +28,20 @@ export function IncomingCallWatcher() {
     if (pathname === '/call') return;
     if (shownRef.current === ring.id) return;
     shownRef.current = ring.id;
-    router.push({
-      pathname: '/(main)/call',
-      params: {
-        call: ring.id,
-        conversation: ring.conversation_id,
-        kind: ring.kind,
-        incoming: '1',
-      },
-    } as never);
+    const caller = ring.participants.find((p) => p.user_id === ring.started_by);
+    const callerName = ring.title ?? caller?.first_name ?? 'Tribeo';
+    void displayNativeIncomingCall(ring, callerName).then((shown) => {
+      if (shown) return;
+      router.push({
+        pathname: '/(main)/call',
+        params: {
+          call: ring.id,
+          conversation: ring.conversation_id,
+          kind: ring.kind,
+          incoming: '1',
+        },
+      } as never);
+    });
   }, [incoming.data, pathname, router]);
 
   return null;

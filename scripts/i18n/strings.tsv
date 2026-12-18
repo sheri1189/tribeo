@@ -1069,3 +1069,7 @@ notifications.types.call_incoming.title	Incoming call	آنے والی کال
 notifications.types.call_incoming.body	{{name}} is calling you. Tap to answer.	{{name}} آپ کو کال کر رہے ہیں۔ جواب دینے کے لیے تھپتھپائیں۔
 notifications.types.call_missed.title	Missed call	چھوٹی ہوئی کال
 notifications.types.call_missed.body	You missed a call from {{name}}.	{{name}} کی کال آپ سے چھوٹ گئی۔
+common.ok	OK	ٹھیک ہے
+calls.inProgress	Call in progress	کال جاری ہے
+calls.nativePermissionTitle	Calling permission required	کال کی اجازت درکار ہے
+calls.nativePermissionBody	Tribeo needs a calling account so people can reach you with voice and video calls.	لوگوں کی آواز اور ویڈیو کالز آپ تک پہنچانے کے لیے ٹرائبیو کو کالنگ اکاؤنٹ درکار ہے۔

@@ -37,3 +37,5 @@ expo-env.d.ts
 backups/
 # local development database
 .local-db/
+
+assets/sounds/*.wav

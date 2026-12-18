@@ -577,6 +577,22 @@ Read: `(user_id = auth.uid())`
 
 Membership decides who can read.
 
+### call_voip_tokens
+Read: none (RPC-only; RLS enabled with no client policies)
+
+| Column | Type | Required |
+|---|---|---|
+| user_id | uuid | yes |
+| token | text | yes |
+| platform | text | yes |
+| updated_at | timestamp with time zone | yes |
+
+- `UNIQUE (token)`
+- `PRIMARY KEY (user_id, token)`
+- `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE`
+- `CHECK ((platform = 'ios'::text))`
+- `CREATE INDEX call_voip_tokens_user_idx ON public.call_voip_tokens USING btree (user_id)`
+
 ### call_participants
 Read: `(EXISTS ( SELECT 1 FROM call_sessions c WHERE ((c.id = call_participants.call_id) AND private.is_conversation_member(c.conversation_id))))`
 
@@ -1375,9 +1391,11 @@ Read: `(user_id = auth.uid())`
 | quiet_from | time without time zone |  |
 | quiet_to | time without time zone |  |
 | timezone | text | yes |
+| locale | text | yes |
 
 - `PRIMARY KEY (user_id)`
 - `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE`
+- `CHECK ((locale = ANY (ARRAY['en'::text, 'ur'::text])))`
 
 ### notifications
 Read: `(user_id = auth.uid() AND in_app_visible)`

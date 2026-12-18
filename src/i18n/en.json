@@ -24,7 +24,8 @@
     "add": "Add",
     "remove": "Remove",
     "notFound": "Not found",
-    "noResults": "No results"
+    "noResults": "No results",
+    "ok": "OK"
   },
   "a11y": {
     "back": "Go back",
@@ -992,7 +993,10 @@
     "joined": "In call",
     "groupLimit": "Group calls include up to 8 people.",
     "retry": "Try again",
-    "openChat": "Open chat"
+    "openChat": "Open chat",
+    "inProgress": "Call in progress",
+    "nativePermissionTitle": "Calling permission required",
+    "nativePermissionBody": "Tribeo needs a calling account so people can reach you with voice and video calls."
   },
   "tribes": {
     "title": "Tribes",

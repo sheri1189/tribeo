@@ -292,4 +292,29 @@ describe('call state, blocking, busy and history', () => {
     assert.equal(call.participants.length, 8);
     await owner.rpc('end_call', call.id, 'ended');
   });
+
+  it('stores notification locale and VoIP tokens for native call delivery', async () => {
+    const a = await member();
+    const b = await member();
+    await befriend(a, b);
+    await b.rpc('set_notification_locale', 'ur');
+    assert.equal(await failure(b.rpc('set_notification_locale', 'fr')), 'invalid_locale:locale');
+    const token = 'a'.repeat(64);
+    await b.rpc('register_voip_token', token);
+    const direct = await a.rpc<string>('open_direct', b.id);
+    const call = await a.rpc<{ id: string }>('start_call', direct, 'video');
+    const pending = await local.admin.query<{ pending: { locale: string; voip_tokens: string[]; actor_name: string }[] }>(
+      'select pending_push_deliveries(100) as pending',
+    );
+    const item = pending.rows[0]?.pending.find((row) => row.voip_tokens?.includes(token));
+    assert.equal(item?.locale, 'ur');
+    assert.ok(item?.actor_name);
+    await b.rpc('unregister_voip_token', token);
+    const remaining = await local.admin.query(
+      'select token from call_voip_tokens where token = $1',
+      [token],
+    );
+    assert.equal(remaining.rows.length, 0);
+    await a.rpc('end_call', call.id, 'ended');
+  });
 });

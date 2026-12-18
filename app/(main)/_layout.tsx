@@ -4,7 +4,12 @@ import { Stack, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import { useAuth } from '@/features/auth/useAuth';
 import { IncomingCallWatcher } from '@/features/calls/IncomingCallWatcher';
-import { configureNotifications, registerPushDevice, routeFromNotificationResponse } from '@/features/notifications/push';
+import { setupNativeCalls } from '@/features/calls/nativeCall';
+import {
+  configureNotifications,
+  registerPushDevice,
+  routeFromNotificationResponse,
+} from '@/features/notifications/push';
 import { refresh } from '@/lib/rpc';
 import { colors } from '@/theme/colors';
 
@@ -16,6 +21,7 @@ export default function MainLayout() {
     if (!signedIn) return;
     configureNotifications();
     void registerPushDevice();
+    void setupNativeCalls(router);
     if (Platform.OS === 'web') return;
 
     void Notifications.getLastNotificationResponseAsync()

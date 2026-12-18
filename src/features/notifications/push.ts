@@ -6,7 +6,7 @@ import type { useRouter } from 'expo-router';
 import { call, refresh } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 import { notificationRoute } from './model';
-import { t } from '@/i18n';
+import { t, useLanguage } from '@/i18n';
 
 let registeredToken: string | null = null;
 let handlerConfigured = false;
@@ -30,6 +30,13 @@ export function configureNotifications(): void {
       name: t('notifications.channelGeneral'),
       importance: AndroidImportance.DEFAULT,
     }).catch(() => undefined);
+    for (const sound of ['chime', 'pop', 'bell', 'gentle']) {
+      void Notifications.setNotificationChannelAsync(`default-${sound}`, {
+        name: t('notifications.channelGeneral'),
+        importance: AndroidImportance.DEFAULT,
+        sound: `${sound}.wav`,
+      }).catch(() => undefined);
+    }
     void Notifications.setNotificationChannelAsync('calls', {
       name: t('notifications.channelCalls'),
       importance: AndroidImportance.MAX,
@@ -40,7 +47,14 @@ export function configureNotifications(): void {
   }
 }
 
+export async function syncNotificationLocale(): Promise<void> {
+  await call('set_notification_locale', { p_locale: useLanguage.getState().language }).catch(
+    () => undefined,
+  );
+}
+
 export async function registerPushDevice(): Promise<string | null> {
+  void syncNotificationLocale();
   if (Platform.OS === 'web') return null;
   if (registeredToken) return registeredToken;
   try {
@@ -57,7 +71,9 @@ export async function registerPushDevice(): Promise<string | null> {
       (Constants.expoConfig?.extra?.eas as { projectId?: string } | undefined)?.projectId ??
       Constants.easConfig?.projectId;
 
-    const tokenRes = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
+    const tokenRes = await Notifications.getExpoPushTokenAsync(
+      projectId ? { projectId } : undefined,
+    );
     if (!tokenRes.data) return null;
 
     const platform = Platform.OS === 'ios' ? 'ios' : 'android';
@@ -79,7 +95,10 @@ export async function unregisterPushDevice(): Promise<void> {
   await call('unregister_push_device', { p_token: token }).catch(() => undefined);
 }
 
-export function routeFromNotificationResponse(response: Notifications.NotificationResponse | null, router: ReturnType<typeof useRouter>): void {
+export function routeFromNotificationResponse(
+  response: Notifications.NotificationResponse | null,
+  router: ReturnType<typeof useRouter>,
+): void {
   if (!response) return;
   const id = response.notification.request.identifier;
   if (handledInitialId === id) return;
@@ -89,7 +108,9 @@ export function routeFromNotificationResponse(response: Notifications.Notificati
   const type = typeof data.type === 'string' ? data.type : '';
   const notifId = typeof data.notification_id === 'string' ? data.notification_id : '';
   if (notifId) {
-    void call('mark_notification_read', { p_id: notifId }).then(() => refresh('notifications_list', 'notification_unread_count'));
+    void call('mark_notification_read', { p_id: notifId }).then(() =>
+      refresh('notifications_list', 'notification_unread_count'),
+    );
   }
   const dest = notificationRoute(type, data);
   if (dest) {

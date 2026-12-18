@@ -41,6 +41,68 @@ export async function seedDemo(local: LocalDb): Promise<string[]> {
     people.push(p);
   }
   const coffee = (await local.admin.query<{ id: string }>("select id from categories where kind = 'table_talk' and slug = 'coffee' limit 1")).rows[0];
+  const austin = (await local.admin.query<{ id: string }>("select id from cities where name = 'Austin' limit 1")).rows[0];
+  const hikingEvent = (await local.admin.query<{ id: string }>("select id from categories where kind = 'event' and slug = 'hiking' limit 1")).rows[0];
+  const outdoorsTribe = (await local.admin.query<{ id: string }>("select id from categories where kind = 'tribe' and slug = 'travel' limit 1")).rows[0];
+
+  if (people[0] && people[1] && people[2]) {
+    const req1 = await people[0].rpc<string>('send_friend_request', people[1].id, 'See you at Blue Door Coffee!');
+    await people[1].rpc('respond_friend_request', req1, true);
+    const req2 = await people[0].rpc<string>('send_friend_request', people[2].id, 'Always up for an Austin trail walk!');
+    await people[2].rpc('respond_friend_request', req2, true);
+
+    if (outdoorsTribe) {
+      const tribeId = await people[0].rpc<string>('create_tribe', {
+        name: 'Austin Hikers',
+        description: 'Weekend trail walks around Lady Bird Lake and Barton Creek.',
+        rules: 'Be kind. Stay on marked trails.',
+        privacy: 'public',
+        category_id: outdoorsTribe.id,
+        join_approval: false,
+        friend_ids: [people[1].id, people[2].id],
+      });
+      const t1 = await people[1].rpc<{ invitation_id: string | null }>('get_tribe', tribeId);
+      if (t1.invitation_id) await people[1].rpc('respond_tribe_invitation', t1.invitation_id, true);
+      const t2 = await people[2].rpc<{ invitation_id: string | null }>('get_tribe', tribeId);
+      if (t2.invitation_id) await people[2].rpc('respond_tribe_invitation', t2.invitation_id, true);
+    }
+
+    if (austin) {
+      const communityId = await people[0].rpc<string>('create_community', {
+        name: 'Austin Coffee & Outdoors',
+        description: 'Local Austin meetups for coffee and trails.',
+        city_id: austin.id,
+      });
+      await people[1].rpc('set_community_membership', communityId, true);
+      await people[1].rpc('create_community_post', communityId, 'Anyone hitting Blue Door Coffee before the greenbelt walk?');
+    }
+
+    if (hikingEvent) {
+      const eStart = new Date(Date.now() + 48 * 3_600_000).toISOString();
+      const eEnd = new Date(Date.now() + 50 * 3_600_000).toISOString();
+      const eventId = await people[0].rpc<string>('save_event', {
+        title: 'Barton Creek Morning Hike',
+        category_id: hikingEvent.id,
+        description: 'Easy 4-mile loop followed by iced coffee nearby.',
+        starts_at: eStart,
+        ends_at: eEnd,
+        registration_closes_at: eStart,
+        venue_name: 'Barton Creek Greenbelt Trailhead',
+        address: '3755 S Capital of Texas Hwy, Austin, TX',
+        latitude: 30.244,
+        longitude: -97.798,
+        total_seats: 12,
+        waitlist_enabled: true,
+        visibility: 'public',
+        cost_amount: 10,
+        instructions: 'Bring water and comfortable shoes.',
+        allow_referrals: true,
+        publish: true,
+      }, null);
+      await people[1].rpc('join_event', eventId);
+    }
+  }
+
   if (coffee && people[0] && people[1] && people[2]) {
     const start = new Date(Date.now() + 15 * 60_000).toISOString();
     const end = new Date(Date.now() + 90 * 60_000).toISOString();
@@ -65,6 +127,7 @@ export async function seedDemo(local: LocalDb): Promise<string[]> {
 }
 
 export async function removeDemo(local: LocalDb): Promise<number> {
+  await local.admin.query("delete from communities c using auth.users u where c.created_by = u.id and u.email like 'demo\\_%'");
   const r = await local.admin.query("delete from auth.users where email like 'demo\\_%'");
   return r.rowCount ?? 0;
 }

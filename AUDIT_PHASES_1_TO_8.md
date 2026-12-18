@@ -24,3 +24,25 @@ Comprehensive audit against `MASTER_PROJECT_PROMPT.md`, `DECISIONS.md`, and `DAT
 - Created `FOUNDER_TODO.md` to document all external keys and manual setup items.
 - Note: `legacy/`, `backups/`, and historical git-tag notes in `DECISIONS.md` / `PROJECT_AUDIT.md` / `PRODUCTION_MIGRATION_RUNBOOK.md` intentionally preserve the archived `circlesync-final` reference per `DECISIONS.md` #2; `PK` remains in `supabase/seed.sql` only as part of the 30-country reference list alongside the US default.
 
+---
+
+## Phase 2 — Database
+
+| Item | Status | Files checked |
+|---|---|---|
+| Every Section 24 table exists (with `DECISIONS.md` #9/#12 mappings for auth sessions/connected accounts and unified `safety_reports`) | complete | `supabase/migrations/0001_foundation.sql`–`0006_notifications_ai_safety.sql`, `0017_table_talk_complete.sql`, `0018_phase2_database_hardening.sql`, `DATABASE_SCHEMA.md`, `DECISIONS.md` |
+| Foreign keys, indexes, unique and check constraints, and soft deletes (`deleted_at` on `tribes`, `community_posts`, `messages`; lifecycle/deletion states on `user_profiles`, `events`, `table_talks`) | complete | `supabase/migrations/0001_foundation.sql`–`0006_notifications_ai_safety.sql`, `0018_phase2_database_hardening.sql` |
+| RLS enabled on every table with real policies (client `SELECT`-only policies, server-only tables locked down, all writes via `security definer` RPCs) | complete | `supabase/migrations/0007_security.sql`, `0008_storage.sql`, `0017_table_talk_complete.sql`, `0018_phase2_database_hardening.sql`, `scripts/db/db.test.ts` |
+| Transactions & row-locking RPCs for friend accept, event seats, cancellation, referral approval, Table Talk capacity, and Tribe membership | complete | `supabase/migrations/0012_friends.sql`, `0013_tribes.sql`, `0015_events.sql`, `0016_table_talk.sql`, `0017_table_talk_complete.sql`, `0018_phase2_database_hardening.sql` |
+| Seeders (interests catalog, countries/cities, categories, Tribe roles, app settings, and US-style demo data) | complete | `supabase/seed.sql`, `scripts/db/seed.py`, `scripts/db/demo.ts` |
+
+### Phase 2 Notes
+- Added migration `supabase/migrations/0018_phase2_database_hardening.sql`:
+  - Created `public.user_consents_log` (with RLS `own_rows` policy and trigger on `public.consents` to log consent accept/revoke history).
+  - Added missing FK/query indexes on `social_import_logs`, `user_verifications`, `safety_reports`, `invitations`, `support_tickets`, `saved_activities`, and partial pending index on `notification_delivery_logs`.
+  - Added missing check constraints on `social_import_logs.source`, `notification_preferences.category`, `events.cost_currency`, `table_talks` expiry window, and `user_recommendations.score`.
+  - Hardened row locks in `respond_friend_request` (`private.pair_lock`) and `leave_tribe` / `remove_tribe_member` / `set_tribe_role` (`for update` on `tribes`).
+- Expanded `scripts/db/demo.ts` with US-style friendships, Tribe (`Austin Hikers`), Community (`Austin Coffee & Outdoors`), Event (`Barton Creek Morning Hike`, `$10 USD`), and Table Talk (`Blue Door Coffee`, Austin) plus clean `removeDemo` teardown.
+- Updated `DATABASE_SCHEMA.md` with `user_consents_log` and `18 files`.
+- Local DB migrations and `npm run test:db` were not run yet per instructions (run only when asked).
+

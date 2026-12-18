@@ -45,7 +45,7 @@ export type SessionItem = {
 export async function listSessions(): Promise<ApiResult<SessionItem[]>> {
   const { data, error } = await supabase.rpc('my_sessions');
   if (error) return fail(t('common.genericError'));
-  return { ok: true, data: (data ?? []) as SessionItem[] };
+  return { ok: true, data: data ?? [] };
 }
 
 export async function revokeSession(id: string): Promise<ApiResult> {

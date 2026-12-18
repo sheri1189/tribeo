@@ -51,7 +51,7 @@ export default function TribeScreen() {
             {x.rules ? <Text variant="bodySmall" color="textSecondary">{`${t('tribes.rules')}: ${x.rules}`}</Text> : null}
             {x.role ? (
               <>
-                <Button title={t('tribes.chat')} leadingIcon="tabThread" onPress={() => router.push({ pathname: '/(main)/chat/[id]', params: { id: x.conversation_id } } as never)} />
+                <Button title={t('tribes.chat')} leadingIcon="chat" onPress={() => router.push({ pathname: '/(main)/chat/[id]', params: { id: x.conversation_id } } as never)} />
                 <Button title={x.muted ? t('chat.unmute') : t('chat.mute')} leadingIcon={x.muted ? 'bell' : 'bellOff'} variant="secondary" size="md" onPress={() => void run('mute_tribe', { p_id: id, p_muted: !x.muted })} />
               </>
             ) : x.invitation_id ? (

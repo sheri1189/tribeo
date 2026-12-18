@@ -76,7 +76,7 @@ function Body({ p }: { p: Profile }) {
         </Text>
       </View>
       {own ? null : <RelationActions person={p} />}
-      {own ? null : <Button title={t('chat.message')} leadingIcon="tabThread" size="md" testID="btn-message" onPress={async () => {
+      {own ? null : <Button title={t('chat.message')} leadingIcon="chat" size="md" testID="btn-message" onPress={async () => {
         const r = await call<string>('open_direct', { p_user: p.user_id });
         if (r.ok) router.push({ pathname: '/(main)/chat/[id]', params: { id: r.data } } as never);
         else toast.error(r.message);

@@ -726,52 +726,97 @@ options.cancelReason.schedule_conflict	Schedule conflict	Schedule conflict
 options.cancelReason.emergency	Emergency	Emergency
 options.cancelReason.not_well	Not feeling well	Not feeling well
 options.cancelReason.other	Other	Other
-errors.registration_closed	Registration is closed.	Registration is closed.
-errors.event_full	This event is full.	This event is full.
-tabs.tableTalk	Table Talk	Table Talk
-talk.create	Start a Table Talk	Start a Table Talk
-talk.live	Live now	Live now
-talk.mine	Mine	Mine
-talk.none	Nothing live right now	Nothing live right now
-talk.left	{{n}} min left	{{n}} min left
-talk.status.active	Live	Live
-talk.status.ended	Ended	Ended
-talk.status.expired	Expired	Expired
-talk.status.cancelled	Cancelled	Cancelled
-talk.from	From	From
-talk.until	Until	Until
-talk.message	Message	Message
-talk.messagePlaceholder	I'll be at the corner table — come say hi!	I'll be at the corner table — come say hi!
-talk.audience	Who should know	Who should know
-talk.radius.mi	Radius (miles)	Radius (miles)
-talk.radius.km	Radius (km)	Radius (km)
-talk.capacity	Capacity	Capacity
-talk.approval	Approve people before they join	Approve people before they join
-talk.estimate	Estimate reach	Estimate reach
-talk.reach	About {{n}} people will be told.	About {{n}} people will be told.
-talk.broadcast	Broadcast now	Broadcast now
-talk.join	Join	Join
-talk.interested	I'm interested	I'm interested
-talk.interestedDone	Marked as interested	Marked as interested
-talk.requested	Waiting for the host to approve you.	Waiting for the host to approve you.
-talk.leave	Can't make it	Can't make it
-talk.contact	Message host	Message host
-talk.hide	Hide this	Hide this
-talk.endNow	End now	End now
-talk.joinedCount	{{n}} joined	{{n}} joined
-talk.state.interested	Interested	Interested
-talk.state.requested	Asked to join	Asked to join
-talk.state.joined	Joined	Joined
-talk.stats.total	Total	Total
-talk.stats.active	Active	Active
-talk.stats.completed	Completed	Completed
-talk.stats.expired	Expired	Expired
-talk.stats.reached	Reached	Reached
-talk.stats.views	Views	Views
-talk.stats.interested	Interested	Interested
-talk.stats.joined	Confirmed	Confirmed
-options.audience.all	Everyone within 60 miles	Everyone within 60 miles
-options.audience.nearby	Nearby	Nearby
-options.audience.tribe	Tribes	Tribes
-options.audience.community	Communities	Communities
-options.audience.interest	Shared interests	Shared interests
+errors.registration_closed	Registration is closed.	رجسٹریشن بند ہے۔
+errors.event_full	This event is full.	یہ ایونٹ بھر چکا ہے۔
+errors.table_talk_full	This Table Talk is full.	یہ ٹیبل ٹاک بھر چکا ہے۔
+tabs.tableTalk	Table Talk	ٹیبل ٹاک
+talk.create	Start a Table Talk	ٹیبل ٹاک شروع کریں
+talk.live	Live now	ابھی لائیو
+talk.mine	Mine	میرے
+talk.none	Nothing live right now	اس وقت کوئی لائیو نہیں
+talk.noneMine	You haven't started a Table Talk yet	آپ نے ابھی کوئی ٹیبل ٹاک شروع نہیں کیا
+talk.left	{{n}} min left	{{n}} منٹ باقی
+talk.hoursLeft	{{h}}h left	{{h}} گھنٹے باقی
+talk.hoursMinsLeft	{{h}}h {{m}}m left	{{h}} گھنٹے {{m}} منٹ باقی
+talk.byYou	Hosted by you	آپ کی میزبانی
+talk.status.active	Live	لائیو
+talk.status.ended	Ended	ختم ہو گیا
+talk.status.expired	Expired	میعاد ختم
+talk.status.cancelled	Cancelled	منسوخ
+talk.categoryPrompt	What's the plan?	کیا پلان ہے؟
+talk.venueLabel	Where?	کہاں؟
+talk.venuePlaceholder	e.g. Blue Door Coffee	مثلاً Blue Door Coffee
+talk.pinLocation	Pin location	مقام منتخب کریں
+talk.from	From	شروع
+talk.until	Until	ختم
+talk.expiresAt	Auto-end	خودکار اختتام
+talk.expiresDefault	Defaults to end time	ختم ہونے کے وقت پر
+talk.invalidEnd	End time must be after start time and within 24 hours.	ختم ہونے کا وقت شروع سے بعد اور 24 گھنٹے کے اندر ہونا چاہیے۔
+talk.invalidExpiry	Auto-end must be between start time and end time.	خودکار اختتام شروع اور ختم ہونے کے وقت کے درمیان ہونا چاہیے۔
+talk.message	Message	پیغام
+talk.saySomething	Say something	کچھ کہیں
+talk.messagePlaceholder	I'll be at the corner table — come say hi!	میں کونے والی میز پر ہوں — آ کر سلام کریں!
+talk.audience	Who should know	کسے بتایا جائے
+talk.radius.mi	Radius (miles)	دائرہ (میل)
+talk.radius.km	Radius (km)	دائرہ (کلومیٹر)
+talk.noTribes	You're not in any Tribes yet.	آپ ابھی کسی Tribe میں شامل نہیں ہیں۔
+talk.noCommunities	You haven't joined any communities yet.	آپ نے ابھی کوئی کمیونٹی جوائن نہیں کی۔
+talk.capacity	Capacity	گنجائش
+talk.maxPeople	Max people	زیادہ سے زیادہ افراد
+talk.capacityPlaceholder	e.g. 4	مثلاً 4
+talk.approval	Approve joiners manually	شامل ہونے والوں کو خود منظور کریں
+talk.approvalRequiredHint	The host approves join requests before confirming.	میزبان تصدیق سے پہلے درخواست منظور کرتا ہے۔
+talk.estimate	Estimate reach	اندازاً رسائی دیکھیں
+talk.reach	About {{n}} people will be told.	تقریباً {{n}} لوگوں کو اطلاع دی جائے گی۔
+talk.broadcast	Broadcast now	ابھی نشر کریں
+talk.join	Join	شامل ہوں
+talk.requestJoin	Request to join	شامل ہونے کی درخواست
+talk.full	Table is full	میز بھر چکی ہے
+talk.interested	I'm interested	مجھے دلچسپی ہے
+talk.interestedDone	Marked as interested	دلچسپی درج ہو گئی
+talk.requested	Waiting for the host to approve you.	میزبان کی منظوری کا انتظار ہے۔
+talk.declinedByHost	Your request to join wasn't approved.	شامل ہونے کی آپ کی درخواست منظور نہیں ہوئی۔
+talk.leave	Can't make it	نہیں آ سکتا
+talk.leaveConfirmTitle	Leave this Table Talk?	کیا یہ ٹیبل ٹاک چھوڑنا ہے؟
+talk.leaveConfirmBody	Your spot will be freed for others.	آپ کی جگہ دوسروں کے لیے خالی ہو جائے گی۔
+talk.decline	Decline	معذرت
+talk.contact	Message host	میزبان کو پیغام بھیجیں
+talk.hide	Hide this	اسے چھپائیں
+talk.endNow	End now	ابھی ختم کریں
+talk.endConfirmTitle	End this Table Talk now?	کیا یہ ٹیبل ٹاک ابھی ختم کریں؟
+talk.endConfirmBody	New joins will stop and joined or interested people will be notified.	نئی شمولیت رک جائے گی اور شامل یا دلچسپی رکھنے والوں کو اطلاع مل جائے گی۔
+talk.endedNotice	Table Talk ended.	ٹیبل ٹاک ختم ہو گیا۔
+talk.cancelNow	Cancel Table Talk	ٹیبل ٹاک منسوخ کریں
+talk.cancelConfirmTitle	Cancel this Table Talk?	کیا یہ ٹیبل ٹاک منسوخ کریں؟
+talk.cancelConfirmBody	Pending broadcasts will stop and joined or interested people will be notified.	زیرِ التوا اعلانات رک جائیں گے اور شامل یا دلچسپی رکھنے والوں کو اطلاع مل جائے گی۔
+talk.cancelledNotice	Table Talk cancelled.	ٹیبل ٹاک منسوخ ہو گیا۔
+talk.closed.ended	This Table Talk has ended.	یہ ٹیبل ٹاک ختم ہو چکا ہے۔
+talk.closed.expired	This Table Talk has expired.	اس ٹیبل ٹاک کی میعاد ختم ہو چکی ہے۔
+talk.closed.cancelled	This Table Talk was cancelled by the host.	میزبان نے یہ ٹیبل ٹاک منسوخ کر دیا ہے۔
+talk.participants	Responses	جوابات
+talk.joinedCount	{{n}} joined	{{n}} شامل
+talk.state.interested	Interested	دلچسپی
+talk.state.requested	Asked to join	درخواست دی
+talk.state.joined	Joined	شامل
+talk.state.declined	Declined	معذرت
+talk.state.removed	Not approved	منظور نہیں
+talk.openDashboard	View analytics	تجزیات دیکھیں
+talk.dashboardTitle	Table Talk analytics	ٹیبل ٹاک تجزیات
+talk.dashboardAggregatedNote	Aggregated totals across your broadcasts. Individual viewer details are never shown.	آپ کے اعلانات کا مجموعی خلاصہ۔ انفرادی صارف کی معلومات نہیں دکھائی جاتیں۔
+talk.dashboardBroadcasts	Broadcasts	اعلانات
+talk.dashboardReach	Engagement	مصروفیت
+talk.stats.total	Total	کل
+talk.stats.active	Active	فعال
+talk.stats.completed	Completed	مکمل
+talk.stats.expired	Expired	میعاد ختم
+talk.stats.cancelled	Cancelled	منسوخ
+talk.stats.reached	Reached	پہنچ
+talk.stats.views	Views	دیکھے گئے
+talk.stats.interested	Interested	دلچسپی
+talk.stats.joined	Confirmed	تصدیق شدہ
+talk.stats.engagement	Engagement rate	مصروفیت کی شرح
+options.audience.all	Everyone within 60 miles	60 میل کے اندر سب
+options.audience.nearby	Nearby	قریبی
+options.audience.tribe	Tribes	قبیلے
+options.audience.community	Communities	کمیونٹیز
+options.audience.interest	Shared interests	مشترکہ دلچسپیاں

@@ -44,7 +44,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="friends" options={{ ...tab(t('tabs.friends'), 'users'), tabBarBadge: requests.data?.incoming.length || undefined }} />
       <Tabs.Screen name="table-talk" options={tab(t('tabs.tableTalk'), 'food')} />
       <Tabs.Screen name="events" options={tab(t('tabs.events'), 'calendar')} />
-      <Tabs.Screen name="messages" options={{ ...tab(t('tabs.messages'), 'tabThread'), tabBarBadge: unread || undefined }} />
+      <Tabs.Screen name="messages" options={{ ...tab(t('tabs.messages'), 'chat'), tabBarBadge: unread || undefined }} />
     </Tabs>
   );
 }

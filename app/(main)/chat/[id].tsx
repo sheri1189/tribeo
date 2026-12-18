@@ -112,7 +112,7 @@ export default function Chat() {
               )}
             />
           ) : (
-            <EmptyState icon="tabThread" title={t('chat.empty')} />
+            <EmptyState icon="chat" title={t('chat.empty')} />
           )}
         </StateView>
       </View>

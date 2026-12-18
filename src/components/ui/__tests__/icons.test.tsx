@@ -6,8 +6,8 @@ describe('Icon map', () => {
       expect({ name, ok: cmp != null }).toEqual({ name, ok: true });
     }
   });
-  it('contains the blueprint tab + password icons', () => {
-    for (const n of ['tabCircle', 'tabToday', 'tabThread', 'tabJourney', 'tabMe', 'eye', 'eyeOff', 'password', 'locked', 'unlocked']) {
+  it('contains the tab and password icons', () => {
+    for (const n of ['compass', 'users', 'food', 'calendar', 'chat', 'eye', 'eyeOff', 'password', 'locked', 'unlocked']) {
       expect(iconMap).toHaveProperty(n);
     }
   });

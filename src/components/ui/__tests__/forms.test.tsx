@@ -114,7 +114,7 @@ describe('OTPInput', () => {
   it('shows oneTimeCode autofill props and the resend countdown', async () => {
     await render(<Harness onComplete={() => undefined} />);
     expect(screen.getByTestId('otp-0').props.textContentType).toBe('oneTimeCode');
-    expect(screen.getByTestId('otp-0').props.autoComplete).toBe('sms-otp');
+    expect(screen.getByTestId('otp-0').props.autoComplete).toBe('one-time-code');
     expect(screen.getByTestId('otp-countdown')).toBeTruthy();
   });
   it('shows the error message when wrong', async () => {

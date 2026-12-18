@@ -28,7 +28,7 @@ export default function Messages() {
       <List
         query={chats}
         keyOf={(c) => c.id}
-        empty={{ icon: 'tabThread', title: t('chat.noChats'), message: t('chat.noChatsMessage') }}
+        empty={{ icon: 'chat', title: t('chat.noChats'), message: t('chat.noChatsMessage') }}
         render={(c) => (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             {c.other ? <PersonAvatar person={c.other} /> : <Avatar name={c.title} />}

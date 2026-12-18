@@ -5,9 +5,9 @@ import {
   ChevronLeft, ChevronRight, CircleAlert, CircleCheck, CircleDot, Clock, Coffee, Contact, CornerUpLeft,
   CreditCard, Crown, Download, Ellipsis, Eye, EyeOff, Flag, Gift, Globe, Heart, HeartHandshake, House, Image,
   Info, Inbox, KeyRound, Languages, Lightbulb, Lock, LockOpen, LogOut, Mail, Map, MapPin, MessagesSquare, Mic,
-  MicOff, Navigation, Pause, Pencil, Phone, PhoneOff, Play, Plus, QrCode, Quote, Receipt, RefreshCw, Route,
+  MicOff, Navigation, Pause, Pencil, Phone, PhoneOff, Play, Plus, QrCode, Quote, Receipt, RefreshCw,
   ScanFace, Search, Send, Settings, Share2, Shield, ShieldCheck, Siren, Smartphone, Sparkles, Square,
-  SwitchCamera, Timer, Trash2, TriangleAlert, User, UserPlus, UserRound, Users, Video, VideoOff, WifiOff, X,
+  SwitchCamera, Timer, Trash2, TriangleAlert, User, UserPlus, Users, Video, VideoOff, WifiOff, X,
   Star, Hourglass, PartyPopper, Wand, Dices, Footprints, Moon, Undo2, FileText, Scale, Repeat, Compass, Hand,
   Palette, Music, Utensils, Layers, ListChecks, UserCheck, UserX, Zap, Sun, Smile, ThumbsUp,
   type LucideIcon,
@@ -15,9 +15,8 @@ import {
 import { colors, type ColorToken } from '@/theme/colors';
 import { useLanguage } from '@/i18n';
 
-/** Semantic icon names -> lucide components (Section 8.4). The ONLY file allowed to import lucide. */
 export const iconMap = {
-  tabCircle: CircleDot, tabToday: Sparkles, tabThread: MessagesSquare, tabJourney: Route, tabMe: UserRound,
+  chat: MessagesSquare,
   phone: Phone, email: Mail, password: Lock, eye: Eye, eyeOff: EyeOff, name: User, birthday: Calendar, city: MapPin,
   language: Languages, settings: Settings, camera: Camera, gallery: Image, mic: Mic, micOff: MicOff, video: Video,
   videoOff: VideoOff, switchCamera: SwitchCamera, hangup: PhoneOff, stop: Square, play: Play, pause: Pause,

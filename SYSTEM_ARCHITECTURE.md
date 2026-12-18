@@ -32,12 +32,13 @@ Supabase
 
 ## Layout
 ```
-app/                 screens (auth, onboarding, main, legal, dev)
+app/                 screens (auth, onboarding, main, invite, legal, dev)
 src/components/ui/   design system
 src/features/<name>/ api, schemas, components, tests
 src/theme/           the only place colours exist
 src/i18n/            generated from scripts/i18n/strings.tsv
 supabase/migrations/ schema, functions, policies
+supabase/functions/  Edge Functions (workers, push, AI, invite landing)
 supabase/seed.sql    reference data
 scripts/             backup, local database, tests, tooling
 ```

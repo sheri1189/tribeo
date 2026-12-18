@@ -4,7 +4,7 @@
  * validation applies to them too.
  */
 import type { LocalDb } from './local';
-import { addPhoto, person } from './helpers';
+import { addPhoto, person, type Person } from './helpers';
 
 const PEOPLE = [
   { first: 'Emily', last: 'Carter', gender: 'woman', born: '1998-04-02', city: 'Austin', languages: ['en'] },
@@ -21,6 +21,7 @@ const PEOPLE = [
 export async function seedDemo(local: LocalDb): Promise<string[]> {
   const interests = (await local.admin.query<{ id: string }>('select id from interests order by slug limit 12')).rows.map((r) => r.id);
   const ids: string[] = [];
+  const people: Person[] = [];
   for (const [i, d] of PEOPLE.entries()) {
     const username = `demo_${d.first.toLowerCase()}`;
     const found = await local.admin.query<{ country_code: string; id: string; latitude: string; longitude: string }>(
@@ -37,6 +38,28 @@ export async function seedDemo(local: LocalDb): Promise<string[]> {
     await p.rpc('save_lifestyle', { languages: d.languages.map((code) => ({ code, proficiency: 'fluent' })) });
     await p.rpc('complete_onboarding');
     ids.push(p.id);
+    people.push(p);
+  }
+  const coffee = (await local.admin.query<{ id: string }>("select id from categories where kind = 'table_talk' and slug = 'coffee' limit 1")).rows[0];
+  if (coffee && people[0] && people[1] && people[2]) {
+    const start = new Date(Date.now() + 15 * 60_000).toISOString();
+    const end = new Date(Date.now() + 90 * 60_000).toISOString();
+    const talkId = await people[0].rpc<string>('broadcast_table_talk', {
+      category_id: coffee.id,
+      venue_name: 'Blue Door Coffee',
+      latitude: 30.267,
+      longitude: -97.743,
+      starts_at: start,
+      ends_at: end,
+      expires_at: end,
+      message: "I'll be at the corner table — come say hi!",
+      audiences: [{ kind: 'nearby', radius_km: 16 }],
+      capacity: 4,
+      approval_required: false,
+    });
+    await local.admin.query('select private.process_table_talk_broadcasts(10, 100)');
+    await people[1].rpc('table_talk_action', talkId, 'join');
+    await people[2].rpc('table_talk_action', talkId, 'interest');
   }
   return ids;
 }

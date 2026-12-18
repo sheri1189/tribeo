@@ -69,7 +69,7 @@ export function OTPInput({ value, onChangeValue, onComplete, error, loading, suc
   const onChangeAt = (i: number, txt: string) => {
     const incoming = txt.replace(/\D/g, '');
     if (!incoming) return;
-    // Paste / SMS autofill: more than one digit => fill from this box forward.
+    // Paste / email code autofill: more than one digit => fill from this box forward.
     const merged = (value.slice(0, i) + incoming).slice(0, LENGTH);
     haptics.select();
     const clean = apply(merged);
@@ -105,7 +105,7 @@ export function OTPInput({ value, onChangeValue, onComplete, error, loading, suc
               keyboardType="number-pad"
               maxLength={i === 0 ? LENGTH : 2}
               textContentType="oneTimeCode"
-              autoComplete="sms-otp"
+              autoComplete="one-time-code"
               importantForAutofill="yes"
               selectTextOnFocus
               editable={!loading && !success}

@@ -593,6 +593,22 @@ Read: none (RPC-only; RLS enabled with no client policies)
 - `CHECK ((platform = 'ios'::text))`
 - `CREATE INDEX call_voip_tokens_user_idx ON public.call_voip_tokens USING btree (user_id)`
 
+### call_fcm_tokens
+Read: none (RPC-only; RLS enabled with no client policies)
+
+| Column | Type | Required |
+|---|---|---|
+| user_id | uuid | yes |
+| token | text | yes |
+| platform | text | yes |
+| updated_at | timestamp with time zone | yes |
+
+- `UNIQUE (token)`
+- `PRIMARY KEY (user_id, token)`
+- `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE`
+- `CHECK ((platform = 'android'::text))`
+- `CREATE INDEX call_fcm_tokens_user_idx ON public.call_fcm_tokens USING btree (user_id)`
+
 ### call_participants
 Read: `(EXISTS ( SELECT 1 FROM call_sessions c WHERE ((c.id = call_participants.call_id) AND private.is_conversation_member(c.conversation_id))))`
 

@@ -1,7 +1,7 @@
 {
   "name": "tribeo",
   "version": "2.0.0",
-  "main": "expo-router/entry",
+  "main": "index.js",
   "dependencies": {
     "@config-plugins/react-native-callkeep": "^14.0.2",
     "@config-plugins/react-native-webrtc": "^15.0.2",
@@ -10,9 +10,12 @@
     "@expo/ui": "~58.1.2",
     "@expo/vector-icons": "^15.0.2",
     "@hookform/resolvers": "^7.0.20",
+    "@notifee/react-native": "^9.1.8",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
     "@react-native-community/netinfo": "12.0.1",
+    "@react-native-firebase/app": "^27.2.0",
+    "@react-native-firebase/messaging": "^27.2.0",
     "@sentry/react-native": "~8.28.1",
     "@shopify/flash-list": "~2.3.2",
     "@supabase/supabase-js": "^2.120.0",
@@ -108,7 +111,8 @@
     "db:local": "tsx scripts/db/local.ts",
     "test:db": "tsx --test scripts/db/*.test.ts",
     "db:schema": "tsx scripts/db/describe.ts",
-    "sounds:generate": "node scripts/generate-sounds.js"
+    "sounds:generate": "node scripts/generate-sounds.js",
+    "check:phase9": "node scripts/check-phase9-setup.js"
   },
   "private": true,
   "jest": {

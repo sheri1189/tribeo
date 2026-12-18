@@ -12,6 +12,7 @@ type PendingPush = {
   sound?: string;
   locale?: string;
   voip_tokens?: string[];
+  fcm_tokens?: string[];
   actor_name?: string | null;
   unread_count?: number;
   tokens: string[];
@@ -340,6 +341,110 @@ async function sendVoipCall(item: PendingPush): Promise<boolean> {
   return delivered;
 }
 
+async function fcmAccessToken(): Promise<{ token: string; projectId: string } | null> {
+  let projectId = Deno.env.get('FCM_PROJECT_ID') || '';
+  let clientEmail = Deno.env.get('FCM_CLIENT_EMAIL') || '';
+  let privateKey = (Deno.env.get('FCM_PRIVATE_KEY') || '').replace(/\\n/g, '\n');
+  const serviceAccount = Deno.env.get('FCM_SERVICE_ACCOUNT_JSON') || '';
+  if (serviceAccount) {
+    try {
+      const parsed = JSON.parse(serviceAccount) as {
+        project_id?: string;
+        client_email?: string;
+        private_key?: string;
+      };
+      projectId = parsed.project_id || projectId;
+      clientEmail = parsed.client_email || clientEmail;
+      privateKey = parsed.private_key || privateKey;
+    } catch {
+      return null;
+    }
+  }
+  if (!projectId || !clientEmail || !privateKey) return null;
+  const pem = privateKey
+    .replace(/-----BEGIN PRIVATE KEY-----/g, '')
+    .replace(/-----END PRIVATE KEY-----/g, '')
+    .replace(/\s/g, '');
+  const der = Uint8Array.from(atob(pem), (char) => char.charCodeAt(0));
+  const key = await crypto.subtle.importKey(
+    'pkcs8',
+    der,
+    { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  const now = Math.floor(Date.now() / 1000);
+  const header = base64Url(new TextEncoder().encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const claims = base64Url(
+    new TextEncoder().encode(
+      JSON.stringify({
+        iss: clientEmail,
+        scope: 'https://www.googleapis.com/auth/firebase.messaging',
+        aud: 'https://oauth2.googleapis.com/token',
+        iat: now,
+        exp: now + 3600,
+      }),
+    ),
+  );
+  const signature = await crypto.subtle.sign(
+    'RSASSA-PKCS1-v1_5',
+    key,
+    new TextEncoder().encode(`${header}.${claims}`),
+  );
+  const assertion = `${header}.${claims}.${base64Url(new Uint8Array(signature))}`;
+  const resp = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion,
+    }),
+  });
+  if (!resp.ok) return null;
+  const body = (await resp.json().catch(() => ({}))) as { access_token?: string };
+  return body.access_token ? { token: body.access_token, projectId } : null;
+}
+
+async function sendFcmCall(item: PendingPush): Promise<boolean> {
+  const tokens = [...new Set((item.fcm_tokens ?? []).filter((token) => token.length >= 32))];
+  const callId = typeof item.data?.call_id === 'string' ? item.data.call_id : '';
+  if (!tokens.length || !callId) return false;
+  const auth = await fcmAccessToken().catch(() => null);
+  if (!auth) return false;
+  const copy = messageCopy(item.type, item.data ?? {}, 'push', item.locale);
+  let delivered = false;
+  for (const token of tokens) {
+    try {
+      const resp = await fetch(`https://fcm.googleapis.com/v1/projects/${auth.projectId}/messages:send`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${auth.token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message: {
+            token,
+            data: {
+              type: 'call_incoming',
+              uuid: callId,
+              call_id: callId,
+              callerName: item.actor_name || APP_NAME,
+              kind: typeof item.data?.kind === 'string' ? item.data.kind : 'voice',
+              title: copy.title,
+              notification_id: item.notification_id,
+            },
+            android: { priority: 'HIGH', ttl: '45s', collapse_key: callId },
+          },
+        }),
+      });
+      if (resp.ok) delivered = true;
+    } catch {
+      delivered = delivered;
+    }
+  }
+  return delivered;
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
@@ -411,7 +516,7 @@ Deno.serve(async (req) => {
     const outbound: { logId: string; token: string; payload: Record<string, unknown> }[] = [];
 
     for (const item of items) {
-      if (item.type === 'call_incoming' && (await sendVoipCall(item))) {
+      if (item.type === 'call_incoming' && ((await sendVoipCall(item)) || (await sendFcmCall(item)))) {
         results.set(item.log_id, { log_id: item.log_id, ok: true, bad_tokens: [], tickets: [] });
         continue;
       }

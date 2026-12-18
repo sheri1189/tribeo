@@ -83,6 +83,8 @@ module.exports = {
           microphonePermission: `${APP_NAME} uses the microphone for voice and video calls.`,
         },
       ],
+      '@react-native-firebase/app',
+      '@react-native-firebase/messaging',
       '@config-plugins/react-native-callkeep',
       './plugins/withVoipPush',
       '@sentry/react-native',

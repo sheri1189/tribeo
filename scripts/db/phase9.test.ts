@@ -301,14 +301,18 @@ describe('call state, blocking, busy and history', () => {
     assert.equal(await failure(b.rpc('set_notification_locale', 'fr')), 'invalid_locale:locale');
     const token = 'a'.repeat(64);
     await b.rpc('register_voip_token', token);
+    await b.rpc('register_fcm_token', 'b'.repeat(64));
     const direct = await a.rpc<string>('open_direct', b.id);
     const call = await a.rpc<{ id: string }>('start_call', direct, 'video');
     const pending = await local.admin.query<{ pending: { locale: string; voip_tokens: string[]; actor_name: string }[] }>(
       'select pending_push_deliveries(100) as pending',
     );
-    const item = pending.rows[0]?.pending.find((row) => row.voip_tokens?.includes(token));
+    const item = pending.rows[0]?.pending.find((row) => row.voip_tokens?.includes(token)) as
+      | { locale: string; voip_tokens: string[]; fcm_tokens: string[]; actor_name: string }
+      | undefined;
     assert.equal(item?.locale, 'ur');
     assert.ok(item?.actor_name);
+    assert.equal(item?.fcm_tokens.includes('b'.repeat(64)), true);
     await b.rpc('unregister_voip_token', token);
     const remaining = await local.admin.query(
       'select token from call_voip_tokens where token = $1',

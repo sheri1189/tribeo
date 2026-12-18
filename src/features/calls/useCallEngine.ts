@@ -15,6 +15,15 @@ type SignalPayload = {
   candidate?: { candidate: string; sdpMid: string | null; sdpMLineIndex: number | null };
 };
 
+export type MeshVideoProfile = { width: number; height: number; frameRate: number; maxBitrate: number };
+
+export function meshVideoProfile(peerCount: number): MeshVideoProfile {
+  if (peerCount <= 1) return { width: 1280, height: 720, frameRate: 30, maxBitrate: 1_500_000 };
+  if (peerCount <= 3) return { width: 640, height: 480, frameRate: 24, maxBitrate: 700_000 };
+  if (peerCount <= 5) return { width: 480, height: 360, frameRate: 20, maxBitrate: 400_000 };
+  return { width: 320, height: 240, frameRate: 15, maxBitrate: 220_000 };
+}
+
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function parseSignal(value: unknown): SignalPayload | null {
@@ -166,8 +175,18 @@ export function useCallEngine({
 
       const pc = new mod.RTCPeerConnection({ iceServers: iceServersRef.current });
       if (localRef.current) {
+        const profile = meshVideoProfile(peersRef.current.size + 1);
         for (const track of localRef.current.getTracks()) {
-          pc.addTrack(track, localRef.current);
+          const sender = pc.addTrack(track, localRef.current);
+          if (track.kind === 'video') {
+            const params = sender.getParameters();
+            params.encodings = (params.encodings?.length ? params.encodings : [{ active: true }]).map((encoding) => ({
+              ...encoding,
+              maxBitrate: profile.maxBitrate,
+              maxFramerate: profile.frameRate,
+            }));
+            void sender.setParameters(params).catch(() => undefined);
+          }
         }
       }
 
@@ -248,9 +267,18 @@ export function useCallEngine({
         if (!alive) return;
         iceServersRef.current = ice.iceServers;
 
+        const profile = meshVideoProfile(peerIdsKey ? peerIdsKey.split(',').length : 1);
         const stream = await mod.mediaDevices.getUserMedia({
           audio: true,
-          video: kind === 'video' ? { facingMode: 'user', width: 640, height: 480, frameRate: 24 } : false,
+          video:
+            kind === 'video'
+              ? {
+                  facingMode: 'user',
+                  width: profile.width,
+                  height: profile.height,
+                  frameRate: profile.frameRate,
+                }
+              : false,
         });
         if (!alive) {
           stream.getTracks().forEach((track) => track.stop());

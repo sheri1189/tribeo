@@ -4,6 +4,7 @@ import { APP_NAME } from '@/lib/constants';
 import { call } from '@/lib/rpc';
 import { t } from '@/i18n';
 import type { CallSession } from './model';
+import { cancelFullScreenCallNotification, registerFcmCallWake } from './fcmCallWake';
 
 type CallKeepModule = typeof import('react-native-callkeep');
 type VoipModule = typeof import('react-native-voip-push-notification');
@@ -81,6 +82,7 @@ export async function setupNativeCalls(router: ReturnType<typeof useRouter>): Pr
   });
 
   if (Platform.OS === 'ios') await setupVoipPush(router);
+  if (Platform.OS === 'android') void registerFcmCallWake();
 }
 
 async function setupVoipPush(router: ReturnType<typeof useRouter>): Promise<void> {
@@ -166,6 +168,7 @@ export async function endNativeCall(
 ): Promise<void> {
   const keep = await loadCallKeep();
   displayed.delete(callId);
+  void cancelFullScreenCallNotification(callId);
   if (!keep) return;
   try {
     const reasons = { ended: 2, missed: 6, rejected: 5, cancelled: 2 } as const;

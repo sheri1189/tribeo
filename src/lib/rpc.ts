@@ -24,6 +24,8 @@ const NO_DELIVERY_TRIGGER = new Set([
   'mark_read',
   'set_notification_locale',
   'register_voip_token',
+  'register_fcm_token',
+  'unregister_fcm_token',
   'unregister_voip_token',
 ]);
 

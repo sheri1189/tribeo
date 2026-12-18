@@ -151,3 +151,53 @@ Comprehensive audit against `MASTER_PROJECT_PROMPT.md`, `DECISIONS.md`, and `DAT
 - Translated all `options.privacy`, `options.role`, `options.memberRole`, `chat.*`, `calls.*`, `tribes.*`, and `communities.*` strings plus new keys into Urdu in `src/i18n/ur.json` & `scripts/i18n/strings.tsv`.
 - **External / Later-Phase Dependencies**: Voice & video call screens (`/(main)/call`) are Phase 9 (tapping call buttons displays `calls.unavailable` toast instead of navigating to a missing route). Native PDF/document picking outside web awaits adding `expo-document-picker` to a development build (`FOUNDER_TODO.md`).
 
+---
+
+## Phase 7 — Events
+
+| Item | Status | Files checked |
+|---|---|---|
+| Event create & edit (form 6.19): cover (`16:9`), title (3–80), category, description, date, start/end time, closing date/time, venue, address, OpenStreetMap `MapPicker` + GPS/city (`PlaceField`, fuzzed coordinates), total seats (1–500), waitlist switch, visibility, share with Friends / Tribes / Communities, cost & currency (USD default), instructions, allow Bring-a-Friend, drafts & publish | complete | `app/(main)/events/form.tsx`, `src/components/form/PlaceField.tsx`, `src/components/ui/MapPicker.tsx`, `src/features/events/model.ts`, `supabase/migrations/0015_events.sql`, `supabase/migrations/0025_phase7_events.sql` |
+| Seat transactions with row locking (`take_seat`, `cancel_attendance`, `remove_event_attendee`, `respond_event_invitation`), unique `(event_id, user_id)`, zero overbooking, automatic waitlist promotion (`fill_from_waitlist`), update notifications | complete | `supabase/migrations/0005_events_tabletalk.sql`, `supabase/migrations/0015_events.sql`, `supabase/migrations/0020_phase2_audit_fixes.sql`, `supabase/migrations/0025_phase7_events.sql` |
+| Event actions (form 6.20): cancel attendance with required reason & required note for `other`, cancel event with reason & notifications, Bring-a-Friend referral with live available seats check, creator referral decision with Accept/Decline + optional note, seat reserved only when invitee confirms | complete | `app/(main)/events/[id].tsx`, `supabase/migrations/0015_events.sql`, `supabase/migrations/0020_phase2_audit_fixes.sql`, `supabase/migrations/0025_phase7_events.sql` |
+| Event details screen & host roster: status badges, available seats, shared Tribes/Communities, fuzzed map coordinates + Directions, confirmed attendees (with host removal), pending invitations, waiting list queue, cancellations with reasons/notes (creator view), referral history | complete | `app/(main)/events/[id].tsx`, `app/(main)/(tabs)/events.tsx`, `supabase/migrations/0025_phase7_events.sql` |
+| Lifecycle statuses (`draft`, `active`, `full`, `completed`, `cancelled`, `expired`), auto-completion & auto-expiry (`private.advance_events` in `pg_cron` and query guards), real-time updates, loading/empty/error/offline states, themes, English + Urdu i18n, US sample data | complete | `app/(main)/(tabs)/events.tsx`, `app/(main)/events/[id].tsx`, `app/(main)/events/form.tsx`, `src/i18n/en.json`, `src/i18n/ur.json`, `scripts/i18n/strings.tsv`, `supabase/seed.sql` |
+
+### Phase 7 Notes
+- Upgraded `src/components/form/PlaceField.tsx` to embed the OpenStreetMap `MapPicker` modal (tap/drag pin, Nominatim search, GPS, city fallback) and fuzz coordinates (`fuzzCoords`) for Event and Table Talk forms.
+- Added `supabase/migrations/0025_phase7_events.sql`: fuzzed coordinates (`round(..., 2)`), `community_ids` sharing in `event_shares`, `friend_ids` inviting on publish, `cost_currency` support, `event_updated` notifications, `advance_events()` auto-expiry/completion invoked inside `events_list` & `event_detail` as well as `pg_cron`, creator host roster data (`pending_invitations`, `waitlist`, `cancellations`, `available_seats`, `my_referrals`), `remove_event_attendee`, and `supabase_realtime` publication for event tables.
+- Upgraded `app/(main)/events/form.tsx` (Form 6.19 placeholders, `community_ids` & `friend_ids` pickers, `cost_currency`, cross-field date/time validation, `StateView` on edit), `app/(main)/events/[id].tsx` (status & available seat badges, referral approval/decline note modal, required-when-other cancel note validation, host roster & cancellation reasons view, attendee removal, `useLive`, `SkeletonList`), and `app/(main)/(tabs)/events.tsx` (`useLive`, status badges).
+- Translated all `options.eventVisibility`, `options.cancelReason`, `events.*`, and new `map.*` strings into Urdu in `src/i18n/ur.json` & `scripts/i18n/strings.tsv`.
+
+---
+
+## Phase 8 — Table Talk
+
+| Item | Status | Files checked |
+|---|---|---|
+| Create form 6.21 (category chips, venue name, OSM `MapPicker` pin + search + GPS + fuzzed coords via `PlaceField`, start/end/expiry times, message max 160 + counter, audience multi-select + estimated reach, capacity, manual approval switch, "Broadcast now") | complete | `app/(main)/table-talk/new.tsx`, `src/components/form/PlaceField.tsx`, `src/components/ui/MapPicker.tsx`, `src/components/form/WhenField.tsx`, `supabase/migrations/0017_table_talk_complete.sql`, `supabase/migrations/0026_phase8_table_talk.sql`, `PHASE8_AUDIT.md` |
+| Audience targeting (all eligible within cap, nearby radius in mi/km, friends, selected Tribes, selected communities, selected interests; deduplicated; blocks & opt-outs excluded) | complete | `supabase/migrations/0017_table_talk_complete.sql`, `app/(main)/table-talk/new.tsx` |
+| Publish pipeline (fuzzed coordinates stored, broadcast job queued, chunked processing outside request via `pg_cron` and `table-talk-broadcast` Edge Function, `supabase_realtime`, `notifications`, `notification_delivery_logs`, Expo Push adapter) | complete | `supabase/migrations/0017_table_talk_complete.sql`, `supabase/migrations/0026_phase8_table_talk.sql`, `supabase/functions/table-talk-broadcast/index.ts`, `src/features/tabletalk/push.ts`, `src/lib/useLive.ts` |
+| Feed & detail screens with remaining time countdown, active/ended/expired/cancelled badges, recipient actions (view, interested, join/request, leave, decline, hide, directions, contact creator if permitted), and transactional locking RPCs (`table_talk_action`, `decide_table_talk`) | complete | `app/(main)/(tabs)/table-talk.tsx`, `app/(main)/table-talk/[id].tsx`, `src/features/tabletalk/TableTalkCard.tsx`, `src/features/tabletalk/model.ts`, `supabase/migrations/0017_table_talk_complete.sql` |
+| Auto-expiry scheduler (`advance_table_talks` via `pg_cron` & feed/detail/dashboard queries), manual "End now" / "Cancel", stops broadcast queue, notifies joined/interested/requested users, history retained | complete | `supabase/migrations/0016_table_talk.sql`, `supabase/migrations/0017_table_talk_complete.sql`, `app/(main)/table-talk/[id].tsx` |
+| Dashboard/analytics screen (aggregated totals only: total, active, completed, expired, cancelled, reached, views, interested, confirmed, engagement rate; live updates) | complete | `app/(main)/table-talk/dashboard.tsx`, `app/(main)/(tabs)/table-talk.tsx`, `supabase/migrations/0017_table_talk_complete.sql`, `src/components/ui/StatTile.tsx` |
+| RLS policies, loading/empty/error/offline states, indigo light/dark theme tokens, English + Urdu i18n, US demo seed | complete | `supabase/migrations/0007_security.sql`, `supabase/migrations/0017_table_talk_complete.sql`, `src/theme/colors.ts`, `src/i18n/en.json`, `src/i18n/ur.json`, `scripts/i18n/strings.tsv`, `scripts/db/demo.ts` |
+
+### Phase 8 Notes
+- Integrated OpenStreetMap tile `MapPicker` + `fuzzCoords` inside shared `PlaceField` (used by both Table Talk 6.21 and Event 6.19 forms) and enforced server-side coordinate rounding (`0026_phase8_table_talk.sql`) so public coordinates are always fuzzed.
+- Updated `app/(main)/table-talk/[id].tsx` to display the approximate pinned area and aligned `PHASE8_AUDIT.md` status to `complete`.
+
+---
+
+## Summary of Remaining External & Later-Phase Dependencies (Phases 1–8)
+
+1. **External Credentials & Native Builds (`FOUNDER_TODO.md`)**:
+   - Google OAuth client IDs/secrets & Supabase Auth email template (`{{ .Token }}`, `tribeo://auth/callback`) for social/email verification flows.
+   - Provisioned invitation domain (`EXPO_PUBLIC_INVITE_BASE_URL` / `INVITE_BASE_URL`) + Universal Links / App Links files for `/invite/{token}`.
+   - Meta Developer app (`META_APP_ID` / `META_APP_SECRET`) for Facebook & Instagram OAuth in `meta-oauth` Edge Function (honest API limitations shown; Instagram follower/following lists are not exposed by Meta API).
+   - FCM & APNs credentials + EAS development build (`eas build --profile development`) for remote push notifications and native PDF/document picker (`expo-document-picker` if desired outside web).
+   - Legal review of Terms of Service, Privacy Policy, and Community Guidelines before launch.
+2. **Phase 9+ Features Deferred per Scope**:
+   - Voice and video calls screen (`/(main)/call`) and WebRTC signaling belong to Phase 9; call buttons in chat currently show an informational toast (`calls.unavailable`) rather than linking to a missing route.
+3. **Verification Commands Not Executed Yet for Phases 4–8**:
+   - `npm run test:db`, `npm run lint`, and full Jest runs for Phases 4–8 have not been executed here (only user-requested `npm run typecheck` checks were run after earlier fixes).

@@ -8,7 +8,8 @@ Phase 3 (Auth & Onboarding): added active session management (0019 + account.tsx
 Phase 4 (Profiles & Discover): fixed recommender fallback weight & recommendation caching (0022), rebuilt filters 6.14 (sliders, hobbies, searchable interests, 24h/7d switch), added Discover friend-request & not-interested actions, profile edit shortcut, and Urdu i18n.
 Phase 5 (Social, Contacts & Invitations): added Meta/contact consent & OAuth adapters (0023, meta-oauth, contacts.tsx), invite-page Edge Function & signup attribution, mutual friends sheet, real-time friends updates, menu wiring, and Urdu i18n.
 Phase 6 (Tribes & Messaging): added group-add & messaging privacy controls, full-history message search, cursor pagination, Tribe sharing (events & Table Talks), group editing, file/voice UX, real-time updates (0024), and Urdu i18n.
-Phase 8 (Table Talk): audited and completed form 6.21, chunked broadcast queue/worker, realtime & push queuing, lifecycle notifications, recipient/host actions, analytics dashboard, Urdu i18n, and US demo seed (tests/migrations not yet run).
+Phase 7 (Events): integrated OSM MapPicker with fuzzed coordinates in PlaceField, completed form 6.19/6.20, community/friend sharing, referral decision notes, host roster & cancellation reasons, auto-expiry/realtime (0025), and Urdu i18n.
+Phase 8 (Table Talk): completed OSM MapPicker integration via PlaceField, enforced server-side fuzzed coordinates (0026), updated PHASE8_AUDIT.md and AUDIT_PHASES_1_TO_8.md (all Phases 1–8 audited and implemented).
 Phases 6+ app/server code is written without running typecheck, lint or tests (testing comes later, see TESTING_CHECKLIST.md).
 Cloud database: not touched; see PRODUCTION_MIGRATION_RUNBOOK.md.
 

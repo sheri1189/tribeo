@@ -151,6 +151,13 @@ export default function TableTalkScreen() {
               </View>
 
               <View style={styles.metaRow}>
+                <Icon name="map" size={16} color="textMuted" />
+                <Text variant="caption" color="textMuted">
+                  {t('map.pinnedApprox', { lat: x.latitude.toFixed(2), lng: x.longitude.toFixed(2) })}
+                </Text>
+              </View>
+
+              <View style={styles.metaRow}>
                 <Icon name="time" size={16} color="textMuted" />
                 <Text variant="bodySmall" color="textSecondary">
                   {`${formatTime(x.starts_at)} – ${formatTime(x.ends_at)}`}

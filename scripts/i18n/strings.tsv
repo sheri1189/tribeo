@@ -879,3 +879,34 @@ tribes.sharedDone	Shared with the Tribe.	قبیلے کے ساتھ شیئر ہو 
 tribes.nothingToShare	No active events or Table Talks to share yet.	ابھی شیئر کرنے کے لیے کوئی فعال ایونٹ یا Table Talk نہیں۔
 communities.namePlaceholder	e.g. Austin Coffee Lovers	مثلاً Austin Coffee Lovers
 communities.noPosts	No posts yet	ابھی کوئی پوسٹس نہیں
+map.openPicker	Pin on map	نقشے پر پن لگائیں
+map.pinnedApprox	Approximate area pinned ({{lat}}, {{lng}})	تقریبی علاقہ پن ہو گیا ({{lat}}, {{lng}})
+events.venuePlaceholder	e.g. Zilker Park	مثلاً Zilker Park
+events.addressPlaceholder	e.g. 2100 Barton Springs Rd	مثلاً 2100 Barton Springs Rd
+events.descriptionPlaceholder	What should people expect?	لوگ کیا توقع رکھیں؟
+events.instructionsPlaceholder	e.g. Bring a water bottle.	مثلاً اپنی پانی کی بوتل ساتھ لائیں۔
+events.availableSeats	{{n}} spots left	{{n}} نشستیں باقی
+events.shareWithCommunities	Share with Communities	کمیونٹیز کے ساتھ شیئر کریں
+events.sharedIn	Shared in {{names}}	{{names}} میں شیئر کیا گیا
+events.currency	Currency	کرنسی
+events.dateInPast	Event start time must be in the future.	ایونٹ کے شروع ہونے کا وقت مستقبل میں ہونا چاہیے۔
+events.endAfterStart	End time must be after start time.	ختم ہونے کا وقت شروع کے وقت سے بعد ہونا چاہیے۔
+events.closesBeforeStart	Registration must close before the event starts.	رجسٹریشن ایونٹ شروع ہونے سے پہلے بند ہونی چاہیے۔
+events.referralRequests	Bring-a-friend requests	دوست لانے کی درخواستیں
+events.myReferrals	Friends you suggested	آپ کے تجویز کردہ دوست
+events.approveReferral	Approve {{name}}	{{name}} کو منظور کریں
+events.declineReferral	Decline {{name}}	{{name}} کو مسترد کریں
+events.referralNotePlaceholder	Optional note for your guest	مہمان کے لیے اختیاری نوٹ
+events.referralStatus.pending_creator	Waiting for host approval	میزبان کی منظوری کا انتظار
+events.referralStatus.creator_declined	Declined by host	میزبان نے مسترد کر دیا
+events.referralStatus.invited	Invitation sent to friend	دوست کو دعوت بھیج دی گئی
+events.referralStatus.accepted	Confirmed	تصدیق شدہ
+events.referralStatus.friend_declined	Friend declined	دوست نے معذرت کر لی
+events.referralStatus.cancelled	Cancelled	منسوخ
+events.removeAttendeeTitle	Remove {{name}} from this event?	{{name}} کو اس ایونٹ سے ہٹائیں؟
+events.pendingInvites	Pending invitations	زیرِ التوا دعوت نامے
+events.referralInvite	Bring-a-friend invite	دوست کی دعوت
+events.directInvite	Invited by host	میزبان کی دعوت
+events.waitlistTitle	Waiting list ({{n}})	انتظار کی فہرست ({{n}})
+events.waitlistRank	Queue #{{n}}	قطار #{{n}}
+events.cancellationsTitle	Cancellations	منسوخیاں

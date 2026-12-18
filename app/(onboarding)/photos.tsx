@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
@@ -36,36 +36,29 @@ function Tile({
   onDragEnd?: () => void;
 }) {
   const url = useSignedUrl('photos', photo?.thumb_path);
-  const handlers = useRef({ index, onDragStart, onDragMove, onDragEnd });
-  handlers.current = { index, onDragStart, onDragMove, onDragEnd };
-  const activeDrag = useRef(false);
-
-  const pan = useMemo(
-    () =>
-      PanResponder.create({
-        onMoveShouldSetPanResponder: (_e, g) => !!photo && (Math.abs(g.dx) > 10 || Math.abs(g.dy) > 10),
-        onPanResponderGrant: () => {
-          activeDrag.current = true;
-          handlers.current.onDragStart?.(handlers.current.index);
-        },
-        onPanResponderMove: (_e, g) => {
-          if (activeDrag.current) handlers.current.onDragMove?.(handlers.current.index, g.dx, g.dy);
-        },
-        onPanResponderRelease: () => {
-          if (activeDrag.current) {
-            activeDrag.current = false;
-            handlers.current.onDragEnd?.();
-          }
-        },
-        onPanResponderTerminate: () => {
-          if (activeDrag.current) {
-            activeDrag.current = false;
-            handlers.current.onDragEnd?.();
-          }
-        },
-      }),
-    [photo],
-  );
+  const [activeDrag, setActiveDrag] = useState(false);
+  const pan = PanResponder.create({
+    onMoveShouldSetPanResponder: (_e, g) => !!photo && (Math.abs(g.dx) > 10 || Math.abs(g.dy) > 10),
+    onPanResponderGrant: () => {
+      setActiveDrag(true);
+      onDragStart?.(index);
+    },
+    onPanResponderMove: (_e, g) => {
+      if (activeDrag) onDragMove?.(index, g.dx, g.dy);
+    },
+    onPanResponderRelease: () => {
+      if (activeDrag) {
+        setActiveDrag(false);
+        onDragEnd?.();
+      }
+    },
+    onPanResponderTerminate: () => {
+      if (activeDrag) {
+        setActiveDrag(false);
+        onDragEnd?.();
+      }
+    },
+  });
 
   return (
     <Pressable

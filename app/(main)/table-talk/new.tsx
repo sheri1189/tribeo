@@ -19,11 +19,11 @@ import { TextField } from '@/components/ui/TextField';
 import { toast } from '@/components/ui/Toast';
 import { ChipSelect } from '@/features/onboarding/ChipSelect';
 import { useInterests } from '@/features/onboarding/api';
-import { optionsFor, toggle } from '@/features/onboarding/model';
+import { optionsFor } from '@/features/onboarding/model';
 import { categoryIcon } from '@/features/tabletalk/model';
 import { triggerBroadcastWorker } from '@/features/tabletalk/push';
 import { haptics } from '@/lib/haptics';
-import { call, errorText, refresh, useRpc } from '@/lib/rpc';
+import { call, refresh, useRpc } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 import { MAX_KM, sliderMax, toKm, useUnits } from '@/lib/units';
 import { t } from '@/i18n';
@@ -60,7 +60,7 @@ export default function NewTableTalk() {
   const defaultFrom = format(addMinutes(now, 15), 'HH:mm');
   const defaultUntil = format(addMinutes(now, 75), 'HH:mm');
 
-  const [categoryId, setCategoryId] = useState('');
+  const [selectedCategoryId, setCategoryId] = useState('');
   const [venueName, setVenueName] = useState('');
   const [place, setPlace] = useState<Place>(null);
   const [fromTime, setFromTime] = useState(defaultFrom);
@@ -81,11 +81,7 @@ export default function NewTableTalk() {
   const [estimatedReach, setEstimatedReach] = useState<number | null>(null);
   const [estimating, setEstimating] = useState(false);
 
-  useEffect(() => {
-    if (!categoryId && categories.data?.length) {
-      setCategoryId(categories.data[0]!.id);
-    }
-  }, [categories.data, categoryId]);
+  const categoryId = selectedCategoryId || categories.data?.[0]?.id || '';
 
   const joinedCommunities = useMemo(
     () => (communities.data ?? []).filter((c) => c.joined).map((c) => ({ value: c.id, label: c.name })),
@@ -151,10 +147,7 @@ export default function NewTableTalk() {
       ...(audience.includes('community') ? communityIds.map((ref_id) => ({ kind: 'community', ref_id })) : []),
       ...(audience.includes('interest') ? interestIds.map((ref_id) => ({ kind: 'interest', ref_id })) : []),
     ];
-    if (!place || !aud.length) {
-      setEstimatedReach(null);
-      return;
-    }
+    if (!place || !aud.length) return;
     let active = true;
     const timer = setTimeout(() => {
       setEstimating(true);
@@ -455,7 +448,7 @@ export default function NewTableTalk() {
           />
         ) : null}
 
-        {estimatedReach !== null ? (
+        {place && estimatedReach !== null ? (
           <Banner tone="info" message={t('talk.reach', { n: estimatedReach })} testID="reach-preview" />
         ) : null}
 

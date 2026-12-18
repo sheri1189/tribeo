@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import * as Location from 'expo-location';
@@ -57,22 +57,18 @@ export function fuzzCoords(coords: MapCoords): MapCoords {
   };
 }
 
-export function MapPicker({ visible, initial, title, onClose, onConfirm, testID = 'map-picker' }: MapPickerProps) {
+export function MapPicker(props: MapPickerProps) {
+  const resetKey = props.visible ? `${props.initial?.latitude ?? 'default'},${props.initial?.longitude ?? 'default'}` : 'closed';
+  return <MapPickerInner key={resetKey} {...props} />;
+}
+
+function MapPickerInner({ visible, initial, title, onClose, onConfirm, testID = 'map-picker' }: MapPickerProps) {
   const [coords, setCoords] = useState<MapCoords>(initial ?? DEFAULT_COORDS);
   const [zoom, setZoom] = useState(14);
   const [size, setSize] = useState({ width: 320, height: 280 });
   const [hits, setHits] = useState<SearchHit[]>([]);
   const [searching, setSearching] = useState(false);
   const [locating, setLocating] = useState(false);
-  const latest = useRef({ coords, zoom, size });
-  latest.current = { coords, zoom, size };
-
-  useEffect(() => {
-    if (visible) {
-      setCoords(initial ?? DEFAULT_COORDS);
-      setHits([]);
-    }
-  }, [visible, initial]);
 
   const searchPlace = async (query: string) => {
     const q = query.trim();
@@ -116,33 +112,27 @@ export function MapPicker({ visible, initial, title, onClose, onConfirm, testID 
     }
   };
 
-  const dragStart = useRef<MapCoords>(coords);
-  const pan = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponder: () => true,
-        onPanResponderGrant: () => {
-          dragStart.current = latest.current.coords;
-        },
-        onPanResponderMove: (_e, g) => {
-          const { zoom: z } = latest.current;
-          const p = worldPx(dragStart.current.latitude, dragStart.current.longitude, z);
-          setCoords(unprojectPx(p.x - g.dx, p.y - g.dy, z));
-        },
-        onPanResponderRelease: (e, g) => {
-          if (Math.abs(g.dx) < 5 && Math.abs(g.dy) < 5) {
-            const { coords: c, zoom: z, size: s } = latest.current;
-            const center = worldPx(c.latitude, c.longitude, z);
-            const tapX = center.x + (e.nativeEvent.locationX - s.width / 2);
-            const tapY = center.y + (e.nativeEvent.locationY - s.height / 2);
-            setCoords(unprojectPx(tapX, tapY, z));
-            haptics.select();
-          }
-        },
-      }),
-    [],
-  );
+  const [dragStart, setDragStart] = useState<MapCoords>(coords);
+  const pan = PanResponder.create({
+    onStartShouldSetPanResponder: () => true,
+    onMoveShouldSetPanResponder: () => true,
+    onPanResponderGrant: () => {
+      setDragStart(coords);
+    },
+    onPanResponderMove: (_e, g) => {
+      const p = worldPx(dragStart.latitude, dragStart.longitude, zoom);
+      setCoords(unprojectPx(p.x - g.dx, p.y - g.dy, zoom));
+    },
+    onPanResponderRelease: (e, g) => {
+      if (Math.abs(g.dx) < 5 && Math.abs(g.dy) < 5) {
+        const center = worldPx(coords.latitude, coords.longitude, zoom);
+        const tapX = center.x + (e.nativeEvent.locationX - size.width / 2);
+        const tapY = center.y + (e.nativeEvent.locationY - size.height / 2);
+        setCoords(unprojectPx(tapX, tapY, zoom));
+        haptics.select();
+      }
+    },
+  });
 
   const centerPx = worldPx(coords.latitude, coords.longitude, zoom);
   const maxTiles = 2 ** zoom;

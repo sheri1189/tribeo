@@ -586,6 +586,7 @@ Read: `(EXISTS ( SELECT 1 FROM call_sessions c WHERE ((c.id = call_participants.
 | user_id | uuid | yes |
 | joined_at | timestamp with time zone |  |
 | left_at | timestamp with time zone |  |
+| last_seen_at | timestamp with time zone |  |
 
 - `PRIMARY KEY (call_id, user_id)`
 - `FOREIGN KEY (call_id) REFERENCES call_sessions(id) ON DELETE CASCADE`
@@ -609,7 +610,7 @@ Read: `private.is_conversation_member(conversation_id)`
 - `FOREIGN KEY (conversation_id) REFERENCES conversations(id) ON DELETE CASCADE`
 - `FOREIGN KEY (started_by) REFERENCES auth.users(id) ON DELETE CASCADE`
 - `CHECK ((kind = ANY (ARRAY['voice'::text, 'video'::text])))`
-- `CHECK ((status = ANY (ARRAY['ringing'::text, 'active'::text, 'ended'::text, 'missed'::text, 'rejected'::text])))`
+- `CHECK ((status = ANY (ARRAY['ringing'::text, 'active'::text, 'ended'::text, 'missed'::text, 'rejected'::text, 'cancelled'::text])))`
 - `CREATE INDEX call_sessions_conversation_id_created_at_idx ON public.call_sessions USING btree (conversation_id, created_at DESC)`
 
 ### communities
@@ -1322,12 +1323,15 @@ Read: server only
 | attempts | integer | yes |
 | error | text |  |
 | updated_at | timestamp with time zone | yes |
+| next_retry_at | timestamp with time zone |  |
+| claimed_at | timestamp with time zone |  |
+| provider_tickets | jsonb | yes |
 
 - `UNIQUE (notification_id, channel)`
 - `PRIMARY KEY (id)`
 - `FOREIGN KEY (notification_id) REFERENCES notifications(id) ON DELETE CASCADE`
 - `CHECK ((channel = ANY (ARRAY['push'::text, 'email'::text])))`
-- `CHECK ((status = ANY (ARRAY['queued'::text, 'sent'::text, 'failed'::text, 'dead'::text])))`
+- `CHECK ((status = ANY (ARRAY['queued'::text, 'sending'::text, 'sent'::text, 'failed'::text, 'dead'::text])))`
 
 ### notification_devices
 Read: `(user_id = auth.uid())`
@@ -1376,7 +1380,7 @@ Read: `(user_id = auth.uid())`
 - `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE`
 
 ### notifications
-Read: `(user_id = auth.uid())`
+Read: `(user_id = auth.uid() AND in_app_visible)`
 
 | Column | Type | Required |
 |---|---|---|

@@ -5,7 +5,7 @@ import { env } from '@/lib/env';
 import { supabase } from '@/lib/supabase';
 
 export type CallKind = 'voice' | 'video';
-export type CallStatus = 'ringing' | 'active' | 'ended' | 'missed' | 'rejected';
+export type CallStatus = 'ringing' | 'active' | 'ended' | 'missed' | 'rejected' | 'cancelled';
 
 export type CallParticipant = PersonSummary & {
   joined_at: string | null;

@@ -27,11 +27,16 @@ const PAGE_SIZE = 40;
 
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  return <ChatInner key={id} id={id} />;
+}
+
+function ChatInner({ id }: { id: string }) {
   const router = useRouter();
   const userId = useAuth((s) => s.session?.user.id) as string;
   const firstName = useAuth((s) => s.account?.first_name) ?? '';
   const [older, setOlder] = useState<Message[]>([]);
-  const [hasMore, setHasMore] = useState(true);
+  const [hasMoreState, setHasMoreState] = useState<boolean | null>(null);
+  const [now, setNow] = useState(() => Date.now());
   const [loadingMore, setLoadingMore] = useState(false);
   const [search, setSearch] = useState<string | null>(null);
   const [selected, setSelected] = useState<Message | null>(null);
@@ -45,12 +50,6 @@ export default function Chat() {
   useLive('messages', ['list_messages', 'my_conversations'], `conversation_id=eq.${id}`);
   useLive('message_reactions', ['list_messages']);
   useLive('conversation_members', ['get_conversation', 'list_messages'], `conversation_id=eq.${id}`);
-
-  useEffect(() => {
-    setOlder([]);
-    setHasMore(true);
-    setLoadingMore(false);
-  }, [id]);
 
   const channel = useRef<ReturnType<typeof supabase.channel> | null>(null);
   const lastTyped = useRef(0);
@@ -91,9 +90,7 @@ export default function Chat() {
     return [...head, ...older.filter((m) => !seen.has(m.id))];
   }, [messages.data, older]);
 
-  useEffect(() => {
-    if (messages.data && !older.length && messages.data.length < PAGE_SIZE) setHasMore(false);
-  }, [messages.data, older.length]);
+  const hasMore = hasMoreState ?? ((messages.data?.length ?? 0) >= PAGE_SIZE || older.length > 0);
 
   const loadMore = async () => {
     if (trimmedSearch || loadingMore || !hasMore || !combined.length) return;
@@ -102,7 +99,7 @@ export default function Chat() {
     setLoadingMore(true);
     const r = await call<Message[]>('list_messages', { p_id: id, p_before: oldest.created_at, p_limit: PAGE_SIZE });
     if (r.ok) {
-      if (r.data.length < PAGE_SIZE) setHasMore(false);
+      setHasMoreState(r.data.length >= PAGE_SIZE);
       setOlder((prev) => {
         const seen = new Set(prev.map((m) => m.id));
         return [...prev, ...r.data.filter((m) => !seen.has(m.id))];
@@ -116,7 +113,7 @@ export default function Chat() {
     const r = await call(fn, args);
     if (!r.ok) toast.error(r.message);
     setOlder([]);
-    setHasMore(true);
+    setHasMoreState(null);
     await refresh('list_messages', 'my_conversations');
   };
 
@@ -135,10 +132,10 @@ export default function Chat() {
   };
 
   const canEditSelected = Boolean(
-    selected?.mine && selected.kind === 'text' && Date.now() - new Date(selected.created_at).getTime() < 900_000,
+    selected?.mine && selected.kind === 'text' && now - new Date(selected.created_at).getTime() < 900_000,
   );
   const canDeleteSelectedForEveryone = Boolean(
-    selected && ((selected.mine && Date.now() - new Date(selected.created_at).getTime() < 3_600_000) || c?.can_remove_messages),
+    selected && ((selected.mine && now - new Date(selected.created_at).getTime() < 3_600_000) || c?.can_remove_messages),
   );
 
   return (
@@ -148,8 +145,8 @@ export default function Chat() {
       testID="screen-chat"
       right={
         <>
-          <IconButton icon="phone" label={t('calls.voice')} onPress={() => startCall('voice')} />
-          <IconButton icon="video" label={t('calls.video')} onPress={() => startCall('video')} />
+          <IconButton icon="phone" label={t('calls.voice')} disabled={!c?.can_send} onPress={() => startCall('voice')} />
+          <IconButton icon="video" label={t('calls.video')} disabled={!c?.can_send} onPress={() => startCall('video')} />
           <IconButton icon="search" label={t('common.search')} onPress={() => setSearch((s) => (s === null ? '' : null))} />
           <IconButton icon="info" label={t('chat.info')} onPress={() => router.push({ pathname: '/(main)/chat/info/[id]', params: { id } } as never)} testID="btn-chat-info" />
         </>
@@ -170,7 +167,7 @@ export default function Chat() {
               onEndReachedThreshold={0.4}
               ListFooterComponent={loadingMore ? <Loader /> : undefined}
               renderItem={({ item }) => (
-                <MessageBubble m={item} showSender={c?.kind !== 'direct'} onLongPress={() => setSelected(item)} onReact={(e) => void run('react_to_message', { p_id: item.id, p_emoji: e })} />
+                <MessageBubble m={item} showSender={c?.kind !== 'direct'} onLongPress={() => { setNow(Date.now()); setSelected(item); }} onReact={(e) => void run('react_to_message', { p_id: item.id, p_emoji: e })} />
               )}
             />
           ) : (

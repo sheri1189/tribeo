@@ -45,6 +45,20 @@ jest.mock('@/lib/supabase', () => {
     supabase: {
       from: () => chain,
       rpc: async () => ({ data: null, error: null }),
+      channel: () => {
+        const channel: Record<string, unknown> = {};
+        Object.assign(channel, {
+          on: () => channel,
+          subscribe: (callback?: (status: string) => void) => {
+            callback?.('SUBSCRIBED');
+            return channel;
+          },
+          send: async () => 'ok',
+        });
+        return channel;
+      },
+      removeChannel: async () => 'ok',
+      functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
       auth: {
         getSession: async () => ({ data: { session: null } }),
         onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => undefined } } }),
@@ -61,6 +75,7 @@ jest.mock('expo-notifications', () => ({
   getPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
   requestPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
   getExpoPushTokenAsync: jest.fn(async () => ({ data: 'ExponentPushToken[test]' })),
+  setBadgeCountAsync: jest.fn(async () => true),
   getLastNotificationResponseAsync: jest.fn(async () => null),
   addNotificationReceivedListener: jest.fn(() => ({ remove: jest.fn() })),
   addNotificationResponseReceivedListener: jest.fn(() => ({ remove: jest.fn() })),

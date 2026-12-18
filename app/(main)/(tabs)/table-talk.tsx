@@ -12,6 +12,7 @@ import { type TableTalkCardData, type TableTalkDashboardStats } from '@/features
 import { registerPushDevice } from '@/features/tabletalk/push';
 import { useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
+import { NotificationBell } from '@/features/notifications/NotificationBell';
 import { t } from '@/i18n';
 
 const PAGE_SIZE = 30;
@@ -76,6 +77,7 @@ export default function TableTalks() {
       testID="screen-table-talk"
       right={
         <View style={styles.headerActions}>
+          <NotificationBell />
           <IconButton
             icon="layers"
             label={t('talk.dashboardTitle')}

@@ -13,7 +13,6 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { confirm } from '@/components/ui/Dialog';
 import { IconButton } from '@/components/ui/IconButton';
-import { ListItem } from '@/components/ui/ListItem';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { eventLine, type EventDetail } from '@/features/events/model';

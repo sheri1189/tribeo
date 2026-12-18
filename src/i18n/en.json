@@ -951,7 +951,48 @@
   "calls": {
     "voice": "Voice call",
     "video": "Video call",
-    "unavailable": "Voice and video calls require the calling setup."
+    "unavailable": "Voice and video calls require the calling setup.",
+    "historyTitle": "Call history",
+    "emptyTitle": "No calls yet",
+    "emptyBody": "Voice and video calls with your friends and Tribes will show up here.",
+    "missed": "Missed",
+    "direction": {
+      "incoming": "Incoming",
+      "outgoing": "Outgoing"
+    },
+    "status": {
+      "ringing": "Ringing",
+      "active": "In call",
+      "ended": "Ended",
+      "missed": "Missed",
+      "rejected": "Declined",
+      "cancelled": "Cancelled"
+    },
+    "accept": "Accept call",
+    "reject": "Decline call",
+    "end": "End call",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "cameraOn": "Turn camera on",
+    "cameraOff": "Turn camera off",
+    "switchCamera": "Switch camera",
+    "speaker": "Speaker",
+    "earpiece": "Earpiece",
+    "ringing": "Ringing…",
+    "reconnecting": "Reconnecting…",
+    "incomingVoice": "Incoming voice call",
+    "incomingVideo": "Incoming video call",
+    "devBuildNotice": "Calls need the {{app}} development build. This build cannot use the camera or microphone for calls.",
+    "denied": {
+      "mic": "Microphone access is off. Allow it in Settings to make calls.",
+      "camera": "Camera access is off. Allow it in Settings to make video calls."
+    },
+    "failed": "The call could not connect. Check your connection and try again.",
+    "notJoined": "Not joined yet",
+    "joined": "In call",
+    "groupLimit": "Group calls include up to 8 people.",
+    "retry": "Try again",
+    "openChat": "Open chat"
   },
   "tribes": {
     "title": "Tribes",
@@ -1192,5 +1233,219 @@
     "zoomOut": "Zoom out",
     "hint": "Drag the map or tap to position the pin ({{lat}}, {{lng}})",
     "confirmPin": "Use this pin"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "settingsTitle": "Notification settings",
+    "markAllRead": "Mark all read",
+    "allRead": "All notifications marked read",
+    "emptyTitle": "No notifications yet",
+    "emptyBody": "Friend requests, messages, events and Table Talk updates will show up here.",
+    "group": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "earlier": "Earlier"
+    },
+    "categoriesTitle": "Categories",
+    "category": {
+      "friend_requests": "Friend requests",
+      "followers": "Followers",
+      "messages": "Messages",
+      "group_messages": "Group messages",
+      "tribes": "Tribes",
+      "events": "Events",
+      "referrals": "Referrals",
+      "table_talk": "Table Talk",
+      "system": "System"
+    },
+    "channel": {
+      "push": "Push",
+      "in_app": "In app",
+      "email": "Email"
+    },
+    "soundSection": "Sound",
+    "soundEnabled": "Play a sound",
+    "soundPicker": "Notification sound",
+    "sounds": {
+      "default": "Default",
+      "chime": "Chime",
+      "pop": "Pop",
+      "bell": "Bell",
+      "gentle": "Gentle"
+    },
+    "quietHours": "Quiet hours",
+    "quietEnabled": "Use quiet hours",
+    "quietHint": "Push and email wait until quiet hours end ({{tz}}). Calls still ring.",
+    "quietFrom": "From",
+    "quietTo": "To",
+    "mutedTitle": "Muted chats and Tribes",
+    "noneMuted": "Nothing is muted",
+    "mutedKind": {
+      "direct": "Chat",
+      "group": "Group chat",
+      "tribe": "Tribe"
+    },
+    "settingsSaved": "Notification settings saved",
+    "someone": "Someone",
+    "genericTitle": "New update",
+    "deleteTitle": "Delete this notification?",
+    "deleteBody": "This notification will be removed from your inbox.",
+    "channelGeneral": "General",
+    "channelCalls": "Incoming calls",
+    "mutedUntil": "Muted until {{when}}",
+    "types": {
+      "friend_request": {
+        "title": "{{name}} sent you a friend request",
+        "body": "Tap to review the request."
+      },
+      "friend_accepted": {
+        "title": "{{name}} accepted your friend request",
+        "body": "You are now friends."
+      },
+      "invitation_registered": {
+        "title": "{{name}} joined {{app}}",
+        "body": "Someone you invited just signed up."
+      },
+      "invitation_accepted": {
+        "title": "{{name}} accepted your invitation",
+        "body": "Your friend is now on {{app}}."
+      },
+      "new_follower": {
+        "title": "{{name}} started following you",
+        "body": "Tap to view their profile."
+      },
+      "follow_request": {
+        "title": "{{name}} asked to follow you",
+        "body": "Tap to review the request."
+      },
+      "follow_accepted": {
+        "title": "{{name}} approved your follow request",
+        "body": "You can now see their updates."
+      },
+      "message": {
+        "title": "New message from {{name}}",
+        "body": "Tap to open the chat."
+      },
+      "mention": {
+        "title": "{{name}} mentioned you",
+        "body": "Tap to open the chat."
+      },
+      "group_added": {
+        "title": "You were added to a group",
+        "body": "{{name}} added you to {{target}}."
+      },
+      "tribe_invite": {
+        "title": "Tribe invitation",
+        "body": "{{name}} invited you to join {{target}}."
+      },
+      "tribe_join_request": {
+        "title": "Tribe join request",
+        "body": "{{name}} asked to join {{target}}."
+      },
+      "tribe_joined": {
+        "title": "New Tribe member",
+        "body": "{{name}} joined {{target}}."
+      },
+      "tribe_approved": {
+        "title": "Tribe request approved",
+        "body": "You can now join in with {{target}}."
+      },
+      "tribe_role": {
+        "title": "Tribe role updated",
+        "body": "Your role in {{target}} changed."
+      },
+      "tribe_activity": {
+        "title": "Tribe activity",
+        "body": "Something new was shared in {{target}}."
+      },
+      "event_invite": {
+        "title": "Event invitation",
+        "body": "{{name}} invited you to {{target}}."
+      },
+      "event_joined": {
+        "title": "New attendee",
+        "body": "{{name}} joined {{target}}."
+      },
+      "event_updated": {
+        "title": "Event updated",
+        "body": "{{target}} has updated details."
+      },
+      "event_removed": {
+        "title": "Event update",
+        "body": "You were removed from {{target}}."
+      },
+      "waitlist_promoted": {
+        "title": "Spot opened up",
+        "body": "You moved off the waiting list for {{target}}."
+      },
+      "attendance_cancelled": {
+        "title": "Attendance cancelled",
+        "body": "An attendee cancelled their spot at {{target}}."
+      },
+      "event_cancelled": {
+        "title": "Event cancelled",
+        "body": "{{target}} was cancelled by the host."
+      },
+      "referral_request": {
+        "title": "Bring-a-Friend request",
+        "body": "{{name}} asked to bring a friend to {{target}}."
+      },
+      "referral_approved": {
+        "title": "Friend invite approved",
+        "body": "Your Bring-a-Friend request for {{target}} was approved."
+      },
+      "referral_declined": {
+        "title": "Friend invite declined",
+        "body": "Your Bring-a-Friend request for {{target}} was declined."
+      },
+      "table_talk_new": {
+        "title": "Table Talk nearby",
+        "body": "{{name}} opened a table at {{target}}. Join in!"
+      },
+      "table_talk_interested": {
+        "title": "Table Talk interest",
+        "body": "{{name}} is interested in your Table Talk at {{target}}."
+      },
+      "table_talk_requested": {
+        "title": "Table Talk request",
+        "body": "{{name}} asked to join your Table Talk at {{target}}."
+      },
+      "table_talk_joined": {
+        "title": "Table Talk update",
+        "body": "{{name}} joined your Table Talk at {{target}}."
+      },
+      "table_talk_accepted": {
+        "title": "You are in",
+        "body": "Your request to join the Table Talk at {{target}} was approved."
+      },
+      "table_talk_declined": {
+        "title": "Table Talk update",
+        "body": "Your request to join at {{target}} was declined."
+      },
+      "table_talk_ended": {
+        "title": "Table Talk ended",
+        "body": "The Table Talk at {{target}} has ended."
+      },
+      "table_talk_expired": {
+        "title": "Table Talk expired",
+        "body": "The Table Talk at {{target}} has expired."
+      },
+      "table_talk_cancelled": {
+        "title": "Table Talk cancelled",
+        "body": "The Table Talk at {{target}} was cancelled."
+      },
+      "system_announcement": {
+        "title": "{{app}} announcement",
+        "body": "You have a new system update."
+      },
+      "call_incoming": {
+        "title": "Incoming call",
+        "body": "{{name}} is calling you. Tap to answer."
+      },
+      "call_missed": {
+        "title": "Missed call",
+        "body": "You missed a call from {{name}}."
+      }
+    }
   }
 }

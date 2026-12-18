@@ -13,7 +13,7 @@ async function hmacSha1Base64(secret: string, message: string): Promise<string> 
 }
 
 Deno.serve(async (req) => {
-  if (req.method !== 'POST' && req.method !== 'GET') {
+  if (req.method !== 'POST') {
     return new Response(JSON.stringify({ error: 'method_not_allowed' }), {
       status: 405,
       headers: { 'Content-Type': 'application/json' },
@@ -49,7 +49,7 @@ Deno.serve(async (req) => {
   const turnUrl = Deno.env.get('TURN_URL')?.trim() || '';
   const turnSecret = Deno.env.get('TURN_SECRET')?.trim() || '';
   if (turnUrl && turnSecret) {
-    const expiry = Math.floor(Date.now() / 1000) + 43_200;
+    const expiry = Math.floor(Date.now() / 1000) + 7_200;
     const username = `${expiry}:${userData.user.id}`;
     const credential = await hmacSha1Base64(turnSecret, username);
     iceServers.push({

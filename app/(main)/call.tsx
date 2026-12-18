@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Vibration, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PersonAvatar } from '@/components/PersonRow';
 import { Avatar } from '@/components/ui/Avatar';
 import { Badge } from '@/components/ui/Badge';
-import { Banner } from '@/components/ui/Banner';
+import { Banner, OfflineBanner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { IconButton } from '@/components/ui/IconButton';
@@ -16,6 +16,8 @@ import { formatSeconds } from '@/components/ui/VoicePlayer';
 import { useAuth } from '@/features/auth/useAuth';
 import { requestCallPermissions, type CallKind, type CallSession } from '@/features/calls/model';
 import { useCallEngine } from '@/features/calls/useCallEngine';
+import { loadWebRTC } from '@/features/calls/webrtc';
+import { openAppSettings } from '@/lib/permissions';
 import { triggerNotificationDelivery } from '@/features/notifications/push';
 import { call, refresh, useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
@@ -30,26 +32,49 @@ export default function CallScreen() {
   const callKind: CallKind = params.kind === 'video' ? 'video' : 'voice';
 
   const [callId, setCallId] = useState<string | null>(params.call ?? null);
-  const [phase, setPhase] = useState<'init' | 'incoming' | 'outgoing' | 'active' | 'ended'>(
-    params.incoming === '1' && params.call ? 'incoming' : params.call ? 'active' : 'init',
-  );
+  const [accepted, setAccepted] = useState(false);
+  const [localEnded, setLocalEnded] = useState(false);
   const [permError, setPermError] = useState<'mic' | 'camera' | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [elapsedSec, setElapsedSec] = useState(0);
 
   const startedRef = useRef(false);
+  const intentionalCloseRef = useRef(false);
+  const liveRef = useRef<{ callId: string | null; phase: string }>({ callId: null, phase: 'init' });
   const detail = useRpc<CallSession>('get_call', { p_call_id: callId }, { enabled: Boolean(callId), refetchInterval: 4_000 });
   useLive('call_sessions', ['get_call', 'call_history', 'incoming_calls'], callId ? `id=eq.${callId}` : undefined);
   useLive('call_participants', ['get_call', 'incoming_calls'], callId ? `call_id=eq.${callId}` : undefined);
+
+  const session = detail.data;
+  const self = session?.participants.find((p) => p.user_id === userId);
+  const terminal = Boolean(session && ['ended', 'missed', 'rejected', 'cancelled'].includes(session.status));
+  const phase: 'init' | 'incoming' | 'outgoing' | 'active' | 'ended' = localEnded || terminal
+    ? 'ended'
+    : params.incoming === '1' && !accepted && !self?.joined_at
+      ? 'incoming'
+      : accepted || self?.joined_at || (session?.status === 'active' && session.started_by === userId)
+        ? 'active'
+        : callId
+          ? 'outgoing'
+          : 'init';
+  const joinedPeerIds = useMemo(
+    () =>
+      (session?.participants ?? [])
+        .filter((p) => p.user_id !== userId && p.joined_at && !p.left_at)
+        .map((p) => p.user_id),
+    [session?.participants, userId],
+  );
 
   const engine = useCallEngine({
     callId,
     userId,
     kind: detail.data?.kind ?? callKind,
     active: phase === 'active' || phase === 'outgoing',
+    peerIds: session ? joinedPeerIds : undefined,
   });
 
   const closeScreen = useCallback(() => {
+    intentionalCloseRef.current = true;
     engine.cleanup();
     if (router.canGoBack()) router.back();
     else router.replace('/(main)/(tabs)/messages' as never);
@@ -61,6 +86,12 @@ export default function CallScreen() {
     let alive = true;
 
     const launch = async () => {
+      const rtc = await loadWebRTC();
+      if (!alive) return;
+      if (!rtc) {
+        setErrorMsg(t('calls.devBuildNotice'));
+        return;
+      }
       const perm = await requestCallPermissions(callKind);
       if (!alive) return;
       if (!perm.ok) {
@@ -77,7 +108,6 @@ export default function CallScreen() {
         return;
       }
       setCallId(r.data.id);
-      setPhase('outgoing');
       triggerNotificationDelivery();
       await refresh('call_history');
     };
@@ -89,17 +119,37 @@ export default function CallScreen() {
   }, [callKind, params.call, params.conversation]);
 
   useEffect(() => {
-    const s = detail.data;
-    if (!s) return;
-    if (s.status === 'active' && phase !== 'active') {
-      setPhase('active');
-    } else if (['ended', 'missed', 'rejected'].includes(s.status) && phase !== 'ended') {
-      setPhase('ended');
-      engine.cleanup();
-      const timer = setTimeout(() => closeScreen(), 1200);
-      return () => clearTimeout(timer);
-    }
-  }, [closeScreen, detail.data, engine, phase]);
+    liveRef.current = { callId, phase };
+  }, [callId, phase]);
+
+  useEffect(() => {
+    return () => {
+      const live = liveRef.current;
+      if (!intentionalCloseRef.current && live.callId && (live.phase === 'active' || live.phase === 'outgoing')) {
+        void call('end_call', { p_call_id: live.callId, p_reason: live.phase === 'outgoing' ? 'missed' : 'ended' });
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!terminal) return;
+    engine.cleanup();
+    const timer = setTimeout(() => closeScreen(), 1200);
+    return () => clearTimeout(timer);
+  }, [closeScreen, engine, terminal]);
+
+  useEffect(() => {
+    if (phase !== 'incoming') return;
+    Vibration.vibrate([0, 600, 400, 600], true);
+    return () => Vibration.cancel();
+  }, [phase]);
+
+  useEffect(() => {
+    if (!callId || (phase !== 'active' && phase !== 'outgoing')) return;
+    void call('heartbeat_call', { p_call_id: callId });
+    const id = setInterval(() => void call('heartbeat_call', { p_call_id: callId }), 20_000);
+    return () => clearInterval(id);
+  }, [callId, phase]);
 
   useEffect(() => {
     if (phase !== 'outgoing' || !callId) return;
@@ -123,6 +173,11 @@ export default function CallScreen() {
 
   const accept = async () => {
     if (!callId) return;
+    const rtc = await loadWebRTC();
+    if (!rtc) {
+      setErrorMsg(t('calls.devBuildNotice'));
+      return;
+    }
     const perm = await requestCallPermissions(detail.data?.kind ?? callKind);
     if (!perm.ok) {
       setPermError(perm.denied);
@@ -134,7 +189,7 @@ export default function CallScreen() {
       closeScreen();
       return;
     }
-    setPhase('active');
+    setAccepted(true);
     await refresh('get_call', 'incoming_calls', 'call_history');
   };
 
@@ -146,6 +201,7 @@ export default function CallScreen() {
   };
 
   const hangup = async () => {
+    setLocalEnded(true);
     if (callId) {
       const reason = phase === 'outgoing' ? 'missed' : 'ended';
       await call('end_call', { p_call_id: callId, p_reason: reason });
@@ -155,7 +211,6 @@ export default function CallScreen() {
     closeScreen();
   };
 
-  const session = detail.data;
   const effectiveKind = session?.kind ?? callKind;
   const others = useMemo(
     () => (session?.participants ?? []).filter((p) => p.user_id !== userId),
@@ -165,22 +220,34 @@ export default function CallScreen() {
   const RtcVideo = engine.WebRTC?.RTCView;
 
   const statusText = useMemo(() => {
+    if (engine.engineState === 'reconnecting' && phase === 'active') return `${formatSeconds(elapsedSec)} · ${t('calls.reconnecting')}`;
     if (engine.engineState === 'reconnecting') return t('calls.reconnecting');
+    if (engine.engineState === 'starting') return t('calls.ringing');
     if (phase === 'incoming') return effectiveKind === 'video' ? t('calls.incomingVideo') : t('calls.incomingVoice');
     if (phase === 'outgoing' || phase === 'init') return t('calls.ringing');
     if (phase === 'ended') return t(`calls.status.${session?.status ?? 'ended'}`);
     return formatSeconds(elapsedSec);
   }, [effectiveKind, elapsedSec, engine.engineState, phase, session?.status]);
 
-  if (permError || errorMsg) {
+  if (permError || errorMsg || (callId && detail.error && !session)) {
     return (
       <SafeAreaView style={styles.root}>
+        <OfflineBanner />
         <View style={styles.center}>
           <Icon name={permError === 'camera' ? 'videoOff' : 'micOff'} size={48} color="danger" />
           <Text variant="h2" align="center">
-            {permError ? t(`calls.denied.${permError}`) : errorMsg}
+            {permError ? t(`calls.denied.${permError}`) : (errorMsg ?? t('calls.failed'))}
           </Text>
-          <Button title={t('common.back')} leadingIcon="chevronLeft" onPress={closeScreen} />
+          {permError ? (
+            <Button title={t('voice.openSettings')} leadingIcon="settings" onPress={() => void openAppSettings()} />
+          ) : null}
+          {detail.error && !session ? (
+            <Button title={t('calls.retry')} leadingIcon="retry" onPress={() => void detail.refetch()} />
+          ) : null}
+          {phase === 'incoming' ? (
+            <Button title={t('calls.reject')} variant="danger" leadingIcon="hangup" onPress={() => void reject()} />
+          ) : null}
+          <Button title={t('common.back')} leadingIcon="chevronLeft" variant="ghost" onPress={closeScreen} />
         </View>
       </SafeAreaView>
     );
@@ -201,6 +268,12 @@ export default function CallScreen() {
         <Badge label={t(`calls.${effectiveKind}`)} tone="primary" icon={effectiveKind === 'video' ? 'video' : 'phone'} />
       </View>
 
+      <OfflineBanner />
+      {engine.engineState === 'failed' ? (
+        <View style={styles.bannerWrap}>
+          <Banner tone="error" message={t('calls.failed')} />
+        </View>
+      ) : null}
       {engine.engineState === 'unsupported' ? (
         <View style={styles.bannerWrap}>
           <Banner tone="warning" message={t('calls.devBuildNotice')} />
@@ -211,7 +284,7 @@ export default function CallScreen() {
         {phase === 'init' && !session ? (
           <Loader />
         ) : effectiveKind === 'video' && RtcVideo && engine.remoteStreams.length > 0 ? (
-          <View style={styles.videoGrid}>
+          <ScrollView contentContainerStyle={styles.videoGrid}>
             {engine.remoteStreams.map((rs) => {
               const peer = others.find((o) => o.user_id === rs.userId);
               return (
@@ -227,7 +300,7 @@ export default function CallScreen() {
                 </View>
               );
             })}
-          </View>
+          </ScrollView>
         ) : (
           <View style={styles.avatarStage}>
             <View style={styles.peerGrid}>
@@ -237,6 +310,11 @@ export default function CallScreen() {
                   <Text variant="bodyStrong" numberOfLines={1}>
                     {p.first_name ?? p.username ?? title}
                   </Text>
+                  {'joined_at' in p ? (
+                    <Text variant="caption" color="textMuted">
+                      {p.joined_at && !p.left_at ? t('calls.joined') : t('calls.notJoined')}
+                    </Text>
+                  ) : null}
                 </View>
               ))}
             </View>
@@ -322,10 +400,10 @@ const styles = StyleSheet.create({
   peerGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 24 },
   peerTile: { alignItems: 'center', gap: 8, maxWidth: 120 },
   videoGrid: { flex: 1, flexDirection: 'row', flexWrap: 'wrap' },
-  remoteTile: { flex: 1, minWidth: '50%', minHeight: 200, position: 'relative' },
+  remoteTile: { flexGrow: 1, flexBasis: '45%', minHeight: 180, position: 'relative' },
   videoFill: { flex: 1, width: '100%', height: '100%' },
-  namePill: { position: 'absolute', left: 10, bottom: 10, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.overlay },
-  localPip: { position: 'absolute', right: 12, bottom: 12, width: 108, height: 152, borderRadius: radius.input, overflow: 'hidden', borderWidth: 2, borderColor: colors.primary },
+  namePill: { position: 'absolute', start: 10, bottom: 10, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.overlay },
+  localPip: { position: 'absolute', end: 12, bottom: 12, width: 108, height: 152, borderRadius: radius.input, overflow: 'hidden', borderWidth: 2, borderColor: colors.primary },
   incomingBar: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingVertical: 16 },
   controlsBar: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', paddingVertical: 12, backgroundColor: colors.surface, borderRadius: radius.card, borderWidth: 1, borderColor: colors.border },
   circleBtn: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },

@@ -240,7 +240,7 @@ end $$;
 create function public.notification_unread_count() returns int
 language sql stable security definer set search_path = public as $$
   select count(*)::int from notifications where user_id = auth.uid() and in_app_visible and read_at is null;
-$$$;
+$$;
 
 create function public.notifications_list(p_limit int default 30, p_offset int default 0) returns jsonb
 language plpgsql security definer set search_path = public, private as $$
@@ -441,7 +441,7 @@ language sql security definer set search_path = public, private as $$
   ) l
   join notifications n on n.id = l.notification_id
   left join notification_settings ns on ns.user_id = n.user_id;
-$$$;
+$$;
 
 create or replace function public.mark_push_deliveries(p_results jsonb) returns void
 language plpgsql security definer set search_path = public as $$
@@ -496,7 +496,7 @@ language sql security definer set search_path = public, private, auth as $$
   join auth.users u on u.id = n.user_id
   left join user_profiles up on up.user_id = n.user_id
   where u.email is not null;
-$$$;
+$$;
 
 create function public.mark_email_deliveries(p_results jsonb) returns void
 language plpgsql security definer set search_path = public as $$
@@ -564,7 +564,7 @@ language sql stable security definer set search_path = public, private as $$
   from call_sessions cs
   join conversations conv on conv.id = cs.conversation_id
   where cs.id = p_call_id;
-$$$;
+$$;
 
 create function public.start_call(p_conversation_id uuid, p_kind text) returns jsonb
 language plpgsql security definer set search_path = public, private as $$

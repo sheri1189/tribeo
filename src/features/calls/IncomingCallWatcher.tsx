@@ -20,7 +20,11 @@ export function IncomingCallWatcher() {
 
   useEffect(() => {
     const ring = incoming.data?.[0];
-    if (!ring || pathname === '/call') return;
+    if (!ring) {
+      shownRef.current = null;
+      return;
+    }
+    if (pathname === '/call') return;
     if (shownRef.current === ring.id) return;
     shownRef.current = ring.id;
     router.push({

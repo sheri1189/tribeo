@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/Text';
 import { act } from '@/features/social/RelationActions';
 import { useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
+import { NotificationBell } from '@/features/notifications/NotificationBell';
 import { t } from '@/i18n';
 
 type Friend = PersonSummary & { mutual_friends: number };
@@ -39,7 +40,7 @@ export default function Friends() {
       scroll={false}
       edges={{ bottom: false }}
       testID="screen-friends"
-      right={<IconButton icon="userAdd" label={t('invite.title')} onPress={() => router.push('/(main)/invite-friends' as never)} testID="btn-invite" />}
+      right={<View style={{ flexDirection: 'row', alignItems: 'center' }}><NotificationBell /><IconButton icon="userAdd" label={t('invite.title')} onPress={() => router.push('/(main)/invite-friends' as never)} testID="btn-invite" /></View>}
     >
       <SegmentedControl<Tab>
         value={tab}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { DistanceSlider } from '@/components/DistanceSlider';
@@ -74,6 +74,11 @@ function draftFrom(f: Record<string, unknown>): FilterDraft {
 }
 
 export default function Filters() {
+  const { filters } = useFilters();
+  return <FiltersForm key={filters ? 'loaded' : 'loading'} />;
+}
+
+function FiltersForm() {
   const router = useRouter();
   const units = useUnits((s) => s.units);
   const { filters, setFilters } = useFilters();
@@ -83,10 +88,6 @@ export default function Filters() {
 
   const [draft, setDraft] = useState<FilterDraft>(() => draftFrom(filters ?? {}));
   const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (filters) setDraft(draftFrom(filters));
-  }, [filters]);
 
   const set = (patch: Partial<FilterDraft>) => setDraft((d) => ({ ...d, ...patch }));
 

@@ -1,9 +1,13 @@
 // The app name lives in src/config/brand.json; APP_NAME in the environment overrides it.
+const fs = require('fs');
 const brand = require('./src/config/brand.json');
 
 const APP_NAME = process.env.APP_NAME || brand.APP_NAME;
 const BG_DARK = '#0E0F14';
 const PRIMARY = '#5B3DF5';
+const EAS_PROJECT_ID = process.env.EXPO_PUBLIC_EAS_PROJECT_ID || process.env.EAS_PROJECT_ID || '';
+const GOOGLE_SERVICES_FILE = fs.existsSync('./google-services.json') ? './google-services.json' : undefined;
+const GOOGLE_SERVICE_INFO_FILE = fs.existsSync('./GoogleService-Info.plist') ? './GoogleService-Info.plist' : undefined;
 
 module.exports = {
   expo: {
@@ -15,12 +19,13 @@ module.exports = {
     scheme: brand.SCHEME,
     userInterfaceStyle: 'automatic',
     backgroundColor: BG_DARK,
-    extra: { appName: APP_NAME },
+    extra: { appName: APP_NAME, ...(EAS_PROJECT_ID ? { eas: { projectId: EAS_PROJECT_ID } } : {}) },
     ios: {
       supportsTablet: false,
       bundleIdentifier: brand.BUNDLE_ID,
+      ...(GOOGLE_SERVICE_INFO_FILE ? { googleServicesFile: GOOGLE_SERVICE_INFO_FILE } : {}),
       infoPlist: {
-        NSCameraUsageDescription: `${APP_NAME} uses the camera for profile photos and your private verification selfie.`,
+        NSCameraUsageDescription: `${APP_NAME} uses the camera for profile photos, your private verification selfie, and video calls.`,
         NSMicrophoneUsageDescription: `${APP_NAME} uses the microphone for voice messages and calls.`,
         NSPhotoLibraryUsageDescription: `${APP_NAME} lets you choose photos to share.`,
         NSLocationWhenInUseUsageDescription: `${APP_NAME} uses your location to show people and meetups near you. Your exact location is never shown to others.`,
@@ -28,6 +33,7 @@ module.exports = {
     },
     android: {
       package: brand.BUNDLE_ID,
+      ...(GOOGLE_SERVICES_FILE ? { googleServicesFile: GOOGLE_SERVICES_FILE } : {}),
       permissions: ['android.permission.USE_FULL_SCREEN_INTENT'],
       adaptiveIcon: {
         backgroundColor: PRIMARY,

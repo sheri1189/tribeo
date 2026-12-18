@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { IconButton } from '@/components/ui/IconButton';
@@ -7,12 +7,17 @@ import { useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
 import { colors } from '@/theme/colors';
 import { t } from '@/i18n';
+import { syncAppBadge } from './push';
 
 export function NotificationBell() {
   const router = useRouter();
   const unread = useRpc<number>('notification_unread_count', undefined, { refetchInterval: 30_000 });
   useLive('notifications', ['notification_unread_count', 'notifications_list']);
   const count = unread.data ?? 0;
+
+  useEffect(() => {
+    if (unread.data !== undefined) syncAppBadge(unread.data);
+  }, [unread.data]);
 
   return (
     <View style={styles.wrap}>
@@ -38,7 +43,7 @@ const styles = StyleSheet.create({
   badge: {
     position: 'absolute',
     top: 4,
-    right: 4,
+    end: 4,
     minWidth: 18,
     height: 18,
     paddingHorizontal: 4,

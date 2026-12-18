@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '@/components/Screen';
@@ -12,7 +12,7 @@ import { Text } from '@/components/ui/Text';
 import { formatSeconds } from '@/components/ui/VoicePlayer';
 import type { CallHistoryItem } from '@/features/calls/model';
 import { formatDateTime } from '@/lib/format';
-import { useRpc } from '@/lib/rpc';
+import { useRpcInfinite } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
 import { t } from '@/i18n';
 
@@ -20,14 +20,20 @@ const PAGE_SIZE = 30;
 
 export default function CallHistoryScreen() {
   const router = useRouter();
-  const [limit, setLimit] = useState(PAGE_SIZE);
-  const history = useRpc<CallHistoryItem[]>('call_history', { p_limit: limit, p_offset: 0 });
+  const historyQuery = useRpcInfinite<CallHistoryItem>('call_history', PAGE_SIZE);
+  const items = useMemo(() => {
+    const seen = new Set<string>();
+    return (historyQuery.data?.pages.flat() ?? []).filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
+  }, [historyQuery.data]);
+  const history = { ...historyQuery, data: items };
   useLive('call_sessions', ['call_history']);
 
   const loadMore = () => {
-    if (!history.isRefetching && (history.data?.length ?? 0) >= limit) {
-      setLimit((n) => n + PAGE_SIZE);
-    }
+    if (historyQuery.hasNextPage && !historyQuery.isFetchingNextPage) void historyQuery.fetchNextPage();
   };
 
   const callBack = (item: CallHistoryItem, kind: 'voice' | 'video') => {
@@ -56,7 +62,7 @@ export default function CallHistoryScreen() {
                 <ListItem
                   title={item.title ?? item.peer?.first_name ?? t(`calls.${item.kind}`)}
                   subtitle={`${t(`calls.direction.${item.direction}`)} · ${stateLabel} · ${formatDateTime(item.created_at)}`}
-                  onPress={() => callBack(item, item.kind)}
+                  onPress={() => router.push({ pathname: '/(main)/chat/[id]', params: { id: item.conversation_id } } as never)}
                   trailing={
                     <View style={styles.actions}>
                       <Icon name={item.kind === 'video' ? 'video' : 'phone'} size={16} color={item.missed ? 'danger' : 'textMuted'} />

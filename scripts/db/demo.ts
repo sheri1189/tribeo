@@ -123,6 +123,48 @@ export async function seedDemo(local: LocalDb): Promise<string[]> {
     await people[1].rpc('table_talk_action', talkId, 'join');
     await people[2].rpc('table_talk_action', talkId, 'interest');
   }
+  if (people[0] && people[1] && people[2]) {
+    const direct = await people[0].rpc<string>('open_direct', people[1].id);
+    await people[1].rpc('send_message', {
+      conversation_id: direct,
+      body: 'Trailhead at 8:00 AM on Saturday?',
+    });
+    const completed = await people[0].rpc<{ id: string }>('start_call', direct, 'voice');
+    await people[1].rpc('answer_call', completed.id);
+    await people[0].rpc('end_call', completed.id, 'ended');
+    const missed = await people[1].rpc<{ id: string }>('start_call', direct, 'video');
+    await people[1].rpc('end_call', missed.id, 'missed');
+
+    const mutedChat = await people[0].rpc<string>('open_direct', people[2].id);
+    await people[0].rpc('mute_conversation', mutedChat, 24);
+    const settings = await people[0].rpc<{
+      preferences: { category: string; push: boolean; in_app: boolean; email: boolean }[];
+    }>('get_notification_settings');
+    await people[0].rpc('save_notification_settings', {
+      preferences: settings.preferences.map((pref) => ({
+        ...pref,
+        email: pref.category === 'events' || pref.category === 'system',
+      })),
+      settings: {
+        sound_enabled: true,
+        sound: 'default',
+        quiet_from: '22:00',
+        quiet_to: '07:00',
+        timezone: 'America/Chicago',
+      },
+    });
+    await local.admin.query(
+      "select private.notify($1, 'system', 'system_announcement', $2::jsonb, 'demo:system:austin-weekend')",
+      [
+        people[0].id,
+        JSON.stringify({
+          title: 'Austin weekend meetups',
+          body: 'New Table Talks are open around South Congress this weekend.',
+        }),
+      ],
+    );
+  }
+
   return ids;
 }
 

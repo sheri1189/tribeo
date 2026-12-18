@@ -910,3 +910,162 @@ events.directInvite	Invited by host	میزبان کی دعوت
 events.waitlistTitle	Waiting list ({{n}})	انتظار کی فہرست ({{n}})
 events.waitlistRank	Queue #{{n}}	قطار #{{n}}
 events.cancellationsTitle	Cancellations	منسوخیاں
+calls.historyTitle	Call history	کال کی تاریخ
+calls.emptyTitle	No calls yet	ابھی کوئی کال نہیں
+calls.emptyBody	Voice and video calls with your friends and Tribes will show up here.	آپ کے دوستوں اور ٹرائبز کے ساتھ وائس اور ویڈیو کالیں یہاں نظر آئیں گی۔
+calls.missed	Missed	چھوٹ گئی
+calls.direction.incoming	Incoming	آنے والی
+calls.direction.outgoing	Outgoing	جانے والی
+calls.status.ringing	Ringing	گھنٹی بج رہی ہے
+calls.status.active	In call	کال جاری ہے
+calls.status.ended	Ended	ختم ہو گئی
+calls.status.missed	Missed	چھوٹ گئی
+calls.status.rejected	Declined	مسترد کر دی گئی
+calls.status.cancelled	Cancelled	منسوخ کر دی گئی
+calls.accept	Accept call	کال قبول کریں
+calls.reject	Decline call	کال مسترد کریں
+calls.end	End call	کال ختم کریں
+calls.mute	Mute	خاموش کریں
+calls.unmute	Unmute	آواز کھولیں
+calls.cameraOn	Turn camera on	کیمرہ آن کریں
+calls.cameraOff	Turn camera off	کیمرہ بند کریں
+calls.switchCamera	Switch camera	کیمرہ بدلیں
+calls.speaker	Speaker	اسپیکر
+calls.earpiece	Earpiece	ایئر پیس
+calls.ringing	Ringing…	گھنٹی بج رہی ہے…
+calls.reconnecting	Reconnecting…	دوبارہ جڑ رہا ہے…
+calls.incomingVoice	Incoming voice call	آنے والی وائس کال
+calls.incomingVideo	Incoming video call	آنے والی ویڈیو کال
+calls.devBuildNotice	Calls need the {{app}} development build. This build cannot use the camera or microphone for calls.	کالوں کے لیے {{app}} ڈویلپمنٹ بلڈ درکار ہے۔ یہ بلڈ کالوں کے لیے کیمرہ یا مائیکروفون استعمال نہیں کر سکتا۔
+calls.denied.mic	Microphone access is off. Allow it in Settings to make calls.	مائیکروفون کی اجازت بند ہے۔ کال کرنے کے لیے ترتیبات میں اسے اجازت دیں۔
+calls.denied.camera	Camera access is off. Allow it in Settings to make video calls.	کیمرے کی اجازت بند ہے۔ ویڈیو کال کے لیے ترتیبات میں اسے اجازت دیں۔
+calls.failed	The call could not connect. Check your connection and try again.	کال جڑ نہیں سکی۔ اپنا کنکشن چیک کر کے دوبارہ کوشش کریں۔
+calls.notJoined	Not joined yet	ابھی شامل نہیں ہوئے
+calls.joined	In call	کال میں ہیں
+calls.groupLimit	Group calls include up to 8 people.	گروپ کالوں میں زیادہ سے زیادہ 8 افراد شامل ہو سکتے ہیں۔
+calls.retry	Try again	دوبارہ کوشش کریں
+calls.openChat	Open chat	چیٹ کھولیں
+notifications.title	Notifications	اطلاعات
+notifications.settingsTitle	Notification settings	اطلاعات کی ترتیبات
+notifications.markAllRead	Mark all read	سب کو پڑھا ہوا نشان زد کریں
+notifications.allRead	All notifications marked read	تمام اطلاعات پڑھی ہوئی نشان زد کر دی گئیں
+notifications.emptyTitle	No notifications yet	ابھی کوئی اطلاع نہیں
+notifications.emptyBody	Friend requests, messages, events and Table Talk updates will show up here.	دوستی کی درخواستیں، پیغامات، تقریبات اور ٹیبل ٹاک کی تازہ کاریاں یہاں نظر آئیں گی۔
+notifications.group.today	Today	آج
+notifications.group.yesterday	Yesterday	کل
+notifications.group.earlier	Earlier	پہلے
+notifications.categoriesTitle	Categories	زمرے
+notifications.category.friend_requests	Friend requests	دوستی کی درخواستیں
+notifications.category.followers	Followers	پیروکار
+notifications.category.messages	Messages	پیغامات
+notifications.category.group_messages	Group messages	گروپ پیغامات
+notifications.category.tribes	Tribes	ٹرائبز
+notifications.category.events	Events	تقریبات
+notifications.category.referrals	Referrals	حوالے
+notifications.category.table_talk	Table Talk	ٹیبل ٹاک
+notifications.category.system	System	سسٹم
+notifications.channel.push	Push	پش
+notifications.channel.in_app	In app	ایپ میں
+notifications.channel.email	Email	ای میل
+notifications.soundSection	Sound	آواز
+notifications.soundEnabled	Play a sound	آواز بجائیں
+notifications.soundPicker	Notification sound	اطلاع کی آواز
+notifications.sounds.default	Default	طے شدہ
+notifications.sounds.chime	Chime	گھنٹی کی آواز
+notifications.sounds.pop	Pop	پوپ
+notifications.sounds.bell	Bell	گھنٹی
+notifications.sounds.gentle	Gentle	نرم
+notifications.quietHours	Quiet hours	خاموش اوقات
+notifications.quietEnabled	Use quiet hours	خاموش اوقات استعمال کریں
+notifications.quietHint	Push and email wait until quiet hours end ({{tz}}). Calls still ring.	پش اور ای میل خاموش اوقات ختم ہونے تک انتظار کریں گی ({{tz}})۔ کالیں پھر بھی بجیں گی۔
+notifications.quietFrom	From	سے
+notifications.quietTo	To	تک
+notifications.mutedTitle	Muted chats and Tribes	خاموش چیٹس اور ٹرائبز
+notifications.noneMuted	Nothing is muted	کچھ بھی خاموش نہیں ہے
+notifications.mutedKind.direct	Chat	چیٹ
+notifications.mutedKind.group	Group chat	گروپ چیٹ
+notifications.mutedKind.tribe	Tribe	ٹرائب
+notifications.settingsSaved	Notification settings saved	اطلاعات کی ترتیبات محفوظ ہو گئیں
+notifications.someone	Someone	کسی نے
+notifications.genericTitle	New update	نئی تازہ کاری
+notifications.deleteTitle	Delete this notification?	یہ اطلاع حذف کریں؟
+notifications.deleteBody	This notification will be removed from your inbox.	یہ اطلاع آپ کے ان باکس سے ہٹا دی جائے گی۔
+notifications.channelGeneral	General	عام
+notifications.channelCalls	Incoming calls	آنے والی کالیں
+notifications.mutedUntil	Muted until {{when}}	{{when}} تک خاموش
+notifications.types.friend_request.title	{{name}} sent you a friend request	{{name}} نے آپ کو دوستی کی درخواست بھیجی
+notifications.types.friend_request.body	Tap to review the request.	درخواست دیکھنے کے لیے تھپتھپائیں۔
+notifications.types.friend_accepted.title	{{name}} accepted your friend request	{{name}} نے آپ کی دوستی کی درخواست قبول کر لی
+notifications.types.friend_accepted.body	You are now friends.	اب آپ دوست ہیں۔
+notifications.types.invitation_registered.title	{{name}} joined {{app}}	{{name}} {{app}} میں شامل ہو گئے
+notifications.types.invitation_registered.body	Someone you invited just signed up.	آپ کے مدعو کردہ فرد نے ابھی سائن اپ کیا ہے۔
+notifications.types.invitation_accepted.title	{{name}} accepted your invitation	{{name}} نے آپ کی دعوت قبول کر لی
+notifications.types.invitation_accepted.body	Your friend is now on {{app}}.	آپ کا دوست اب {{app}} پر ہے۔
+notifications.types.new_follower.title	{{name}} started following you	{{name}} نے آپ کو فالو کرنا شروع کر دیا
+notifications.types.new_follower.body	Tap to view their profile.	ان کا پروفائل دیکھنے کے لیے تھپتھپائیں۔
+notifications.types.follow_request.title	{{name}} asked to follow you	{{name}} نے آپ کو فالو کرنے کی درخواست کی
+notifications.types.follow_request.body	Tap to review the request.	درخواست دیکھنے کے لیے تھپتھپائیں۔
+notifications.types.follow_accepted.title	{{name}} approved your follow request	{{name}} نے آپ کی فالو درخواست منظور کر لی
+notifications.types.follow_accepted.body	You can now see their updates.	اب آپ ان کی تازہ کاریاں دیکھ سکتے ہیں۔
+notifications.types.message.title	New message from {{name}}	{{name}} کا نیا پیغام
+notifications.types.message.body	Tap to open the chat.	چیٹ کھولنے کے لیے تھپتھپائیں۔
+notifications.types.mention.title	{{name}} mentioned you	{{name}} نے آپ کا ذکر کیا
+notifications.types.mention.body	Tap to open the chat.	چیٹ کھولنے کے لیے تھپتھپائیں۔
+notifications.types.group_added.title	You were added to a group	آپ کو ایک گروپ میں شامل کیا گیا
+notifications.types.group_added.body	{{name}} added you to {{target}}.	{{name}} نے آپ کو {{target}} میں شامل کیا۔
+notifications.types.tribe_invite.title	Tribe invitation	ٹرائب کی دعوت
+notifications.types.tribe_invite.body	{{name}} invited you to join {{target}}.	{{name}} نے آپ کو {{target}} میں شامل ہونے کی دعوت دی۔
+notifications.types.tribe_join_request.title	Tribe join request	ٹرائب میں شامل ہونے کی درخواست
+notifications.types.tribe_join_request.body	{{name}} asked to join {{target}}.	{{name}} نے {{target}} میں شامل ہونے کی درخواست کی۔
+notifications.types.tribe_joined.title	New Tribe member	ٹرائب کا نیا رکن
+notifications.types.tribe_joined.body	{{name}} joined {{target}}.	{{name}} {{target}} میں شامل ہو گئے۔
+notifications.types.tribe_approved.title	Tribe request approved	ٹرائب کی درخواست منظور ہو گئی
+notifications.types.tribe_approved.body	You can now join in with {{target}}.	اب آپ {{target}} میں شامل ہو سکتے ہیں۔
+notifications.types.tribe_role.title	Tribe role updated	ٹرائب کا کردار تبدیل ہو گیا
+notifications.types.tribe_role.body	Your role in {{target}} changed.	{{target}} میں آپ کا کردار بدل گیا ہے۔
+notifications.types.tribe_activity.title	Tribe activity	ٹرائب کی سرگرمی
+notifications.types.tribe_activity.body	Something new was shared in {{target}}.	{{target}} میں کچھ نیا شیئر کیا گیا ہے۔
+notifications.types.event_invite.title	Event invitation	تقریب کی دعوت
+notifications.types.event_invite.body	{{name}} invited you to {{target}}.	{{name}} نے آپ کو {{target}} کی دعوت دی۔
+notifications.types.event_joined.title	New attendee	نیا شریک
+notifications.types.event_joined.body	{{name}} joined {{target}}.	{{name}} {{target}} میں شامل ہو گئے۔
+notifications.types.event_updated.title	Event updated	تقریب تبدیل ہو گئی
+notifications.types.event_updated.body	{{target}} has updated details.	{{target}} کی تفصیلات تبدیل ہو گئی ہیں۔
+notifications.types.event_removed.title	Event update	تقریب کی تازہ کاری
+notifications.types.event_removed.body	You were removed from {{target}}.	آپ کو {{target}} سے ہٹا دیا گیا ہے۔
+notifications.types.waitlist_promoted.title	Spot opened up	جگہ مل گئی
+notifications.types.waitlist_promoted.body	You moved off the waiting list for {{target}}.	آپ {{target}} کی انتظار فہرست سے آگے بڑھ گئے ہیں۔
+notifications.types.attendance_cancelled.title	Attendance cancelled	شرکت منسوخ ہو گئی
+notifications.types.attendance_cancelled.body	An attendee cancelled their spot at {{target}}.	ایک شریک نے {{target}} میں اپنی جگہ منسوخ کر دی۔
+notifications.types.event_cancelled.title	Event cancelled	تقریب منسوخ ہو گئی
+notifications.types.event_cancelled.body	{{target}} was cancelled by the host.	میزبان نے {{target}} منسوخ کر دی ہے۔
+notifications.types.referral_request.title	Bring-a-Friend request	دوست کو لانے کی درخواست
+notifications.types.referral_request.body	{{name}} asked to bring a friend to {{target}}.	{{name}} نے {{target}} میں دوست کو لانے کی درخواست کی۔
+notifications.types.referral_approved.title	Friend invite approved	دوست کی دعوت منظور ہو گئی
+notifications.types.referral_approved.body	Your Bring-a-Friend request for {{target}} was approved.	{{target}} کے لیے آپ کی درخواست منظور ہو گئی ہے۔
+notifications.types.referral_declined.title	Friend invite declined	دوست کی دعوت مسترد ہو گئی
+notifications.types.referral_declined.body	Your Bring-a-Friend request for {{target}} was declined.	{{target}} کے لیے آپ کی درخواست مسترد ہو گئی ہے۔
+notifications.types.table_talk_new.title	Table Talk nearby	قریب میں ٹیبل ٹاک
+notifications.types.table_talk_new.body	{{name}} opened a table at {{target}}. Join in!	{{name}} نے {{target}} پر ٹیبل کھولا ہے۔ شامل ہوں!
+notifications.types.table_talk_interested.title	Table Talk interest	ٹیبل ٹاک میں دلچسپی
+notifications.types.table_talk_interested.body	{{name}} is interested in your Table Talk at {{target}}.	{{name}} کو {{target}} پر آپ کے ٹیبل ٹاک میں دلچسپی ہے۔
+notifications.types.table_talk_requested.title	Table Talk request	ٹیبل ٹاک کی درخواست
+notifications.types.table_talk_requested.body	{{name}} asked to join your Table Talk at {{target}}.	{{name}} نے {{target}} پر آپ کے ٹیبل ٹاک میں شامل ہونے کی درخواست کی۔
+notifications.types.table_talk_joined.title	Table Talk update	ٹیبل ٹاک کی تازہ کاری
+notifications.types.table_talk_joined.body	{{name}} joined your Table Talk at {{target}}.	{{name}} {{target}} پر آپ کے ٹیبل ٹاک میں شامل ہو گئے۔
+notifications.types.table_talk_accepted.title	You are in	آپ شامل ہو گئے
+notifications.types.table_talk_accepted.body	Your request to join the Table Talk at {{target}} was approved.	{{target}} پر ٹیبل ٹاک میں شامل ہونے کی آپ کی درخواست منظور ہو گئی ہے۔
+notifications.types.table_talk_declined.title	Table Talk update	ٹیبل ٹاک کی تازہ کاری
+notifications.types.table_talk_declined.body	Your request to join at {{target}} was declined.	{{target}} میں شامل ہونے کی آپ کی درخواست مسترد ہو گئی ہے۔
+notifications.types.table_talk_ended.title	Table Talk ended	ٹیبل ٹاک ختم ہو گیا
+notifications.types.table_talk_ended.body	The Table Talk at {{target}} has ended.	{{target}} پر ٹیبل ٹاک ختم ہو گیا ہے۔
+notifications.types.table_talk_expired.title	Table Talk expired	ٹیبل ٹاک کی مدت ختم ہو گئی
+notifications.types.table_talk_expired.body	The Table Talk at {{target}} has expired.	{{target}} پر ٹیبل ٹاک کی مدت ختم ہو گئی ہے۔
+notifications.types.table_talk_cancelled.title	Table Talk cancelled	ٹیبل ٹاک منسوخ ہو گیا
+notifications.types.table_talk_cancelled.body	The Table Talk at {{target}} was cancelled.	{{target}} پر ٹیبل ٹاک منسوخ کر دیا گیا ہے۔
+notifications.types.system_announcement.title	{{app}} announcement	{{app}} کا اعلان
+notifications.types.system_announcement.body	You have a new system update.	آپ کے لیے ایک نئی سسٹم تازہ کاری ہے۔
+notifications.types.call_incoming.title	Incoming call	آنے والی کال
+notifications.types.call_incoming.body	{{name}} is calling you. Tap to answer.	{{name}} آپ کو کال کر رہے ہیں۔ جواب دینے کے لیے تھپتھپائیں۔
+notifications.types.call_missed.title	Missed call	چھوٹی ہوئی کال
+notifications.types.call_missed.body	You missed a call from {{name}}.	{{name}} کی کال آپ سے چھوٹ گئی۔

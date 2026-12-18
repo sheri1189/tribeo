@@ -5,7 +5,7 @@ export const env = {
   sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? '',
   stunUrls: (process.env.EXPO_PUBLIC_STUN_URLS || 'stun:stun.l.google.com:19302,stun:stun1.l.google.com:19302')
     .split(',')
-    .map((s) => s.trim())
+    .map((s: string) => s.trim())
     .filter(Boolean),
   isDev: __DEV__,
 };

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Screen } from '@/components/Screen';
@@ -20,7 +20,8 @@ import {
   type NotificationItem,
 } from '@/features/notifications/model';
 import { formatDateTime } from '@/lib/format';
-import { call, refresh, useRpc } from '@/lib/rpc';
+import { call, refresh, useRpc, useRpcInfinite } from '@/lib/rpc';
+import { confirm } from '@/components/ui/Dialog';
 import { useLive } from '@/lib/useLive';
 import { colors } from '@/theme/colors';
 import { radius } from '@/theme/spacing';
@@ -34,14 +35,22 @@ type Row =
 
 export default function NotificationsInbox() {
   const router = useRouter();
-  const [limit, setLimit] = useState(PAGE_SIZE);
-  const query = useRpc<NotificationItem[]>('notifications_list', { p_limit: limit, p_offset: 0 }, { refetchInterval: 30_000 });
+  const query = useRpcInfinite<NotificationItem>('notifications_list', PAGE_SIZE, { refetchInterval: 30_000 });
+  const unread = useRpc<number>('notification_unread_count');
+  const items = useMemo(() => {
+    const seen = new Set<string>();
+    return (query.data?.pages.flat() ?? []).filter((item) => {
+      if (seen.has(item.id)) return false;
+      seen.add(item.id);
+      return true;
+    });
+  }, [query.data]);
   useLive('notifications', ['notifications_list', 'notification_unread_count']);
 
   const rows = useMemo<Row[]>(() => {
     const out: Row[] = [];
     let lastGroup: string | null = null;
-    for (const item of query.data ?? []) {
+    for (const item of items) {
       const group = notificationDayGroup(item.created_at);
       if (group !== lastGroup) {
         out.push({ rowType: 'header', key: `hdr:${group}`, group });
@@ -50,11 +59,12 @@ export default function NotificationsInbox() {
       out.push({ rowType: 'item', key: item.id, item });
     }
     return out;
-  }, [query.data]);
+  }, [items]);
 
   const markRead = async (id: string) => {
     const r = await call('mark_notification_read', { p_id: id });
-    if (r.ok) await refresh('notifications_list', 'notification_unread_count');
+    if (!r.ok) toast.error(r.message);
+    else await refresh('notifications_list', 'notification_unread_count');
   };
 
   const markAllRead = async () => {
@@ -67,6 +77,14 @@ export default function NotificationsInbox() {
   };
 
   const remove = async (id: string) => {
+    const ok = await confirm({
+      title: t('notifications.deleteTitle'),
+      message: t('notifications.deleteBody'),
+      confirmLabel: t('common.remove'),
+      destructive: true,
+      icon: 'trash',
+    });
+    if (!ok) return;
     const r = await call('delete_notification', { p_id: id });
     if (!r.ok) toast.error(r.message);
     else await refresh('notifications_list', 'notification_unread_count');
@@ -79,12 +97,10 @@ export default function NotificationsInbox() {
   };
 
   const loadMore = () => {
-    if (!query.isRefetching && (query.data?.length ?? 0) >= limit) {
-      setLimit((n) => n + PAGE_SIZE);
-    }
+    if (query.hasNextPage && !query.isFetchingNextPage) void query.fetchNextPage();
   };
 
-  const hasUnread = Boolean(query.data?.some((x) => !x.read_at));
+  const hasUnread = (unread.data ?? 0) > 0 || items.some((x) => !x.read_at);
 
   return (
     <Screen
@@ -103,7 +119,7 @@ export default function NotificationsInbox() {
     >
       <StateView
         loading={query.isPending}
-        error={query.data ? null : query.error}
+        error={items.length ? null : query.error}
         onRetry={() => void query.refetch()}
         skeleton={<SkeletonList count={5} />}
       >
@@ -117,7 +133,7 @@ export default function NotificationsInbox() {
           ListEmptyComponent={
             <EmptyState icon="bell" title={t('notifications.emptyTitle')} message={t('notifications.emptyBody')} testID="state-empty" />
           }
-          ListFooterComponent={query.isRefetching && rows.length > 0 ? <Loader /> : undefined}
+          ListFooterComponent={query.isFetchingNextPage && rows.length > 0 ? <Loader /> : undefined}
           renderItem={({ item: row }) => {
             if (row.rowType === 'header') {
               return (
@@ -191,7 +207,7 @@ const styles = StyleSheet.create({
   iconCircle: { position: 'relative' },
   miniIcon: {
     position: 'absolute',
-    right: -2,
+    end: -2,
     bottom: -2,
     width: 18,
     height: 18,

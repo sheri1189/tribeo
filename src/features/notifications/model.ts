@@ -98,6 +98,14 @@ export function notificationRoute(type: string, data: Record<string, unknown>): 
     return conversationId ? { pathname: '/(main)/chat/[id]', params: { id: conversationId } } : { pathname: '/(main)/calls' };
   }
 
+  if (type === 'tribe_activity') {
+    const refId = str('ref_id');
+    const refKind = str('kind');
+    if (refId && refKind === 'event') return { pathname: '/(main)/events/[id]', params: { id: refId } };
+    if (refId && refKind === 'table_talk') return { pathname: '/(main)/table-talk/[id]', params: { id: refId } };
+  }
+  if (type === 'system_announcement') return { pathname: '/(main)/notifications' };
+
   const conversationId = str('conversation_id');
   if (conversationId) return { pathname: '/(main)/chat/[id]', params: { id: conversationId } };
 
@@ -112,7 +120,7 @@ export function notificationRoute(type: string, data: Record<string, unknown>): 
 
   const actorId = str('actor_id');
   if (type === 'friend_request') return { pathname: '/(main)/(tabs)/friends' };
-  if (actorId && ['friend_accepted', 'follower', 'follow_request', 'follow_accepted', 'invitation_registered', 'invitation_accepted'].includes(type)) {
+  if (actorId && ['friend_accepted', 'new_follower', 'follow_request', 'follow_accepted', 'invitation_registered', 'invitation_accepted'].includes(type)) {
     return { pathname: '/(main)/profile/[id]', params: { id: actorId } };
   }
   return null;

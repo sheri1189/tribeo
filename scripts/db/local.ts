@@ -31,10 +31,12 @@ export type LocalDb = {
 
 export async function startLocalDb(): Promise<LocalDb> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tribeo-db-'));
+  if (typeof process.getuid === 'function' && process.getuid() === 0) fs.chmodSync(dir, 0o755);
   const port = await freePort();
   const pg = new EmbeddedPostgres({
     databaseDir: path.join(dir, 'data'), user: 'postgres', password: 'local-only', port, persistent: true, // we delete the directory ourselves, with retries
     initdbFlags: ['--encoding=UTF8'], onLog: () => undefined, onError: () => undefined,
+    createPostgresUser: typeof process.getuid === 'function' && process.getuid() === 0,
   });
   await pg.initialise();
   await pg.start();

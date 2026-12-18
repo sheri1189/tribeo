@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { StateView } from '@/components/StateView';
@@ -21,6 +21,7 @@ import {
 } from '@/features/notifications/model';
 import { call, refresh, useRpc } from '@/lib/rpc';
 import { t } from '@/i18n';
+import { formatDateTime } from '@/lib/format';
 
 const deviceTimezone = (): string => {
   try {
@@ -32,35 +33,37 @@ const deviceTimezone = (): string => {
 
 export default function NotificationSettingsScreen() {
   const query = useRpc<NotificationSettingsData>('get_notification_settings');
-  const [prefs, setPrefs] = useState<NotificationPref[]>([]);
-  const [settings, setSettings] = useState<NotificationSettings>({
-    sound_enabled: true,
-    sound: 'default',
-    quiet_from: null,
-    quiet_to: null,
-    timezone: deviceTimezone(),
-  });
-  const [quietEnabled, setQuietEnabled] = useState(false);
-  const [busy, setBusy] = useState(false);
+  return (
+    <Screen title={t('notifications.settingsTitle')} testID="screen-notification-settings">
+      <StateView
+        loading={query.isPending}
+        error={query.error}
+        onRetry={() => void query.refetch()}
+        skeleton={<SkeletonList count={4} />}
+      >
+        {query.data ? <SettingsForm data={query.data} /> : null}
+      </StateView>
+    </Screen>
+  );
+}
 
-  useEffect(() => {
-    if (!query.data) return;
-    const byCat = new Map(query.data.preferences.map((p) => [p.category, p]));
-    setPrefs(
-      NOTIFICATION_CATEGORIES.map(
-        (category) => byCat.get(category) ?? { category, push: true, in_app: true, email: false },
-      ),
+function SettingsForm({ data }: { data: NotificationSettingsData }) {
+  const query = { data };
+  const [prefs, setPrefs] = useState<NotificationPref[]>(() => {
+    const byCat = new Map(data.preferences.map((p) => [p.category, p]));
+    return NOTIFICATION_CATEGORIES.map(
+      (category) => byCat.get(category) ?? { category, push: true, in_app: true, email: false },
     );
-    const s = query.data.settings;
-    setSettings({
-      sound_enabled: s.sound_enabled,
-      sound: s.sound || 'default',
-      quiet_from: s.quiet_from ?? '22:00',
-      quiet_to: s.quiet_to ?? '07:00',
-      timezone: s.timezone && s.timezone !== 'UTC' ? s.timezone : deviceTimezone(),
-    });
-    setQuietEnabled(Boolean(s.quiet_from && s.quiet_to));
-  }, [query.data]);
+  });
+  const [settings, setSettings] = useState<NotificationSettings>(() => ({
+    sound_enabled: data.settings.sound_enabled,
+    sound: data.settings.sound || 'default',
+    quiet_from: data.settings.quiet_from ?? '22:00',
+    quiet_to: data.settings.quiet_to ?? '07:00',
+    timezone: data.settings.timezone && data.settings.timezone !== 'UTC' ? data.settings.timezone : deviceTimezone(),
+  }));
+  const [quietEnabled, setQuietEnabled] = useState(Boolean(data.settings.quiet_from && data.settings.quiet_to));
+  const [busy, setBusy] = useState(false);
 
   const updatePref = (cat: NotificationCategory, patch: Partial<NotificationPref>) => {
     setPrefs((prev) => prev.map((p) => (p.category === cat ? { ...p, ...patch } : p)));
@@ -100,13 +103,7 @@ export default function NotificationSettingsScreen() {
   const soundOptions = NOTIFICATION_SOUNDS.map((value) => ({ value, label: t(`notifications.sounds.${value}`) }));
 
   return (
-    <Screen title={t('notifications.settingsTitle')} testID="screen-notification-settings">
-      <StateView
-        loading={query.isPending}
-        error={query.error}
-        onRetry={() => void query.refetch()}
-        skeleton={<SkeletonList count={4} />}
-      >
+    <>
         <Card>
           <Text variant="h3">{t('notifications.soundSection')}</Text>
           <Switch
@@ -211,7 +208,12 @@ export default function NotificationSettingsScreen() {
                 <View style={styles.mutedRow}>
                   <View style={styles.flex}>
                     <Text variant="bodyStrong">{c.title ?? t('chat.title')}</Text>
-                    <Text variant="caption" color="textMuted">{t(`notifications.mutedKind.${c.kind}`)}</Text>
+                    <Text variant="caption" color="textMuted">
+                      {t(`notifications.mutedKind.${c.kind}`)}
+                      {c.muted_until && c.muted_until !== 'infinity'
+                        ? ` · ${t('notifications.mutedUntil', { when: formatDateTime(c.muted_until) })}`
+                        : ''}
+                    </Text>
                   </View>
                   <Button title={t('chat.unmute')} leadingIcon="bell" variant="secondary" size="sm" onPress={() => void unmuteChat(c.id)} />
                 </View>
@@ -232,8 +234,7 @@ export default function NotificationSettingsScreen() {
         ) : (
           <EmptyState icon="bell" title={t('notifications.noneMuted')} />
         )}
-      </StateView>
-    </Screen>
+    </>
   );
 }
 

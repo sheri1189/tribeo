@@ -1,10 +1,12 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
-import type { Router } from 'expo-router';
+import { AndroidImportance, AndroidNotificationVisibility } from 'expo-notifications';
+import type { useRouter } from 'expo-router';
 import { call, refresh } from '@/lib/rpc';
 import { supabase } from '@/lib/supabase';
 import { notificationRoute } from './model';
+import { t } from '@/i18n';
 
 let registeredToken: string | null = null;
 let handlerConfigured = false;
@@ -15,24 +17,24 @@ export function configureNotifications(): void {
   handlerConfigured = true;
 
   Notifications.setNotificationHandler({
-    handleNotification: async () => ({
+    handleNotification: async (notification) => ({
       shouldShowBanner: true,
       shouldShowList: true,
-      shouldPlaySound: true,
+      shouldPlaySound: notification.request.content.sound != null,
       shouldSetBadge: true,
     }),
   });
 
   if (Platform.OS === 'android') {
     void Notifications.setNotificationChannelAsync('default', {
-      name: 'General',
-      importance: Notifications.AndroidImportance.DEFAULT,
+      name: t('notifications.channelGeneral'),
+      importance: AndroidImportance.DEFAULT,
     }).catch(() => undefined);
     void Notifications.setNotificationChannelAsync('calls', {
-      name: 'Incoming calls',
-      importance: Notifications.AndroidImportance.MAX,
+      name: t('notifications.channelCalls'),
+      importance: AndroidImportance.MAX,
       vibrationPattern: [0, 400, 250, 400],
-      lockscreenVisibility: Notifications.AndroidNotificationVisibility.PUBLIC,
+      lockscreenVisibility: AndroidNotificationVisibility.PUBLIC,
       bypassDnd: true,
     }).catch(() => undefined);
   }
@@ -77,7 +79,7 @@ export async function unregisterPushDevice(): Promise<void> {
   await call('unregister_push_device', { p_token: token }).catch(() => undefined);
 }
 
-export function routeFromNotificationResponse(response: Notifications.NotificationResponse | null, router: Router): void {
+export function routeFromNotificationResponse(response: Notifications.NotificationResponse | null, router: ReturnType<typeof useRouter>): void {
   if (!response) return;
   const id = response.notification.request.identifier;
   if (handledInitialId === id) return;
@@ -97,6 +99,16 @@ export function routeFromNotificationResponse(response: Notifications.Notificati
   }
 }
 
+let lastDeliveryTrigger = 0;
+
 export function triggerNotificationDelivery(): void {
+  const now = Date.now();
+  if (now - lastDeliveryTrigger < 5_000) return;
+  lastDeliveryTrigger = now;
   void supabase.functions.invoke('deliver-notifications', { body: {} }).catch(() => undefined);
+}
+
+export function syncAppBadge(count: number): void {
+  if (Platform.OS === 'web') return;
+  void Notifications.setBadgeCountAsync(Math.max(0, count)).catch(() => undefined);
 }

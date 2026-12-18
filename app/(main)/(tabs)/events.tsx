@@ -11,6 +11,7 @@ import { SearchField } from '@/components/ui/SearchField';
 import { eventLine, type EventCard } from '@/features/events/model';
 import { useRpc } from '@/lib/rpc';
 import { useLive } from '@/lib/useLive';
+import { NotificationBell } from '@/features/notifications/NotificationBell';
 import { t } from '@/i18n';
 
 const TABS = ['discover', 'going', 'hosting', 'invites', 'past'];
@@ -36,7 +37,7 @@ export default function Events() {
 
   return (
     <Screen title={t('tabs.events')} back={false} scroll={false} edges={{ bottom: false }} testID="screen-events"
-      right={<IconButton icon="plus" label={t('events.create')} onPress={() => router.push('/(main)/events/form' as never)} testID="btn-new-event" />}>
+      right={<View style={{ flexDirection: 'row', alignItems: 'center' }}><NotificationBell /><IconButton icon="plus" label={t('events.create')} onPress={() => router.push('/(main)/events/form' as never)} testID="btn-new-event" /></View>}>
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {TABS.map((x) => <Chip key={x} testID={`events-${x}`} label={t(`events.tab.${x}`)} selected={x === tab} onPress={() => setTab(x)} />)}

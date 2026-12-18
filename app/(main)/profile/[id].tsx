@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { toast } from '@/components/ui/Toast';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
+import { IconButton } from '@/components/ui/IconButton';
 import { ListItem } from '@/components/ui/ListItem';
 import { SkeletonList } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
@@ -103,10 +104,24 @@ function Body({ p }: { p: Profile }) {
 
 export default function ProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
+  const me = useAuth((s) => s.session?.user.id);
   const profile = useRpc<Profile>('get_profile', { p_user: id });
+  const isOwn = !!me && me === id;
   return (
-    <Screen title={profile.data?.first_name ?? t('profile.title')} testID="screen-profile">
-      <StateView loading={profile.isPending} error={profile.error} onRetry={() => void profile.refetch()} skeleton={<SkeletonList />}>
+    <Screen
+      title={profile.data?.first_name ?? t('profile.title')}
+      testID="screen-profile"
+      right={isOwn ? <IconButton icon="edit" label={t('menu.edit')} onPress={() => router.push('/(main)/menu' as never)} testID="btn-edit-profile" /> : undefined}
+    >
+      <StateView
+        loading={profile.isPending}
+        error={profile.error}
+        empty={!profile.isPending && !profile.data}
+        emptyProps={{ icon: 'name', title: t('errors.not_found') }}
+        onRetry={() => void profile.refetch()}
+        skeleton={<SkeletonList />}
+      >
         {profile.data ? <Body p={profile.data} /> : null}
       </StateView>
     </Screen>

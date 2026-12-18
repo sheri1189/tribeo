@@ -50,6 +50,7 @@ export function toFilters(v: Values, units: Units): Record<string, unknown> {
   set('country_code', v.country_code);
   set('city_id', v.city_id);
   set('interest_ids', v.interest_ids);
+  set('hobby', typeof v.hobby === 'string' ? v.hobby.trim() : v.hobby);
   set('activities', v.activities);
   set('languages', v.languages);
   set('days', v.days);

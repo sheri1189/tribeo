@@ -836,3 +836,11 @@ map.zoomIn	Zoom in	زوم ان
 map.zoomOut	Zoom out	زوم آؤٹ
 map.hint	Drag the map or tap to position the pin ({{lat}}, {{lng}})	پن لگانے کے لیے نقشہ گھسیٹیں یا ٹیپ کریں ({{lat}}, {{lng}})
 map.confirmPin	Use this pin	یہ پن استعمال کریں
+discover.notInterested	Not interested	دلچسپی نہیں
+discover.feedbackSaved	Got it — we'll show fewer profiles like this.	سمجھ گئے — اس طرح کے کم پروفائل دکھائے جائیں گے۔
+discover.notInterestedReasons.not_my_vibe	Not my vibe	میرے مزاج کے مطابق نہیں
+discover.notInterestedReasons.too_far	Too far away	بہت دور ہے
+discover.notInterestedReasons.inactive	Looks inactive	غیر فعال لگتا ہے
+discover.notInterestedReasons.other	Other reason	کوئی اور وجہ
+filters.hobbies	Hobbies	مشاغل
+filters.hobbiesPlaceholder	e.g. vintage cameras, coffee	مثلاً پرانے کیمرے، کافی

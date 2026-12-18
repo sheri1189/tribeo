@@ -710,7 +710,15 @@
       "title": "فی الحال اتنے ہی لوگ ہیں",
       "message": "فلٹرز وسیع کریں یا بعد میں دیکھیں۔"
     },
-    "directions": "Directions"
+    "directions": "راستہ دیکھیں",
+    "notInterested": "دلچسپی نہیں",
+    "feedbackSaved": "سمجھ گئے — اس طرح کے کم پروفائل دکھائے جائیں گے۔",
+    "notInterestedReasons": {
+      "not_my_vibe": "میرے مزاج کے مطابق نہیں",
+      "too_far": "بہت دور ہے",
+      "inactive": "غیر فعال لگتا ہے",
+      "other": "کوئی اور وجہ"
+    }
   },
   "saved": {
     "title": "محفوظ لوگ",
@@ -726,6 +734,8 @@
     "ageMax": "زیادہ سے زیادہ عمر",
     "ageOrder": "کم از کم عمر سے کم نہیں ہو سکتی۔",
     "distance": "زیادہ سے زیادہ فاصلہ ({{unit}})",
+    "hobbies": "مشاغل",
+    "hobbiesPlaceholder": "مثلاً پرانے کیمرے، کافی",
     "availability": "دستیاب دن",
     "verifiedOnly": "صرف تصدیق شدہ لوگ",
     "active": "حال ہی میں فعال",

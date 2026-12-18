@@ -710,7 +710,15 @@
       "title": "You're all caught up",
       "message": "Widen your filters or check back later."
     },
-    "directions": "Directions"
+    "directions": "Directions",
+    "notInterested": "Not interested",
+    "feedbackSaved": "Got it — we'll show fewer profiles like this.",
+    "notInterestedReasons": {
+      "not_my_vibe": "Not my vibe",
+      "too_far": "Too far away",
+      "inactive": "Looks inactive",
+      "other": "Other reason"
+    }
   },
   "saved": {
     "title": "Saved people",
@@ -726,6 +734,8 @@
     "ageMax": "Maximum age",
     "ageOrder": "Must be at least the minimum age.",
     "distance": "Maximum distance ({{unit}})",
+    "hobbies": "Hobbies",
+    "hobbiesPlaceholder": "e.g. vintage cameras, coffee",
     "availability": "Available on",
     "verifiedOnly": "Verified people only",
     "active": "Recently active",

@@ -85,3 +85,24 @@ Comprehensive audit against `MASTER_PROJECT_PROMPT.md`, `DECISIONS.md`, and `DAT
 - Added English + Urdu i18n strings in `scripts/i18n/strings.tsv`, `src/i18n/en.json`, and `src/i18n/ur.json`.
 - Google OAuth sign-in adapter and email template `{{ .Token }}` are complete in code and depend on Founder console setup (`FOUNDER_TODO.md`).
 
+---
+
+## Phase 4 — Profiles and Discover
+
+| Item | Status | Files checked |
+|---|---|---|
+| Profile screens & edit links (public profile card, own profile Edit shortcut, menu routes to edit steps, Tribes, Saved, Blocked, Account) | complete | `app/(main)/profile/[id].tsx`, `app/(main)/menu.tsx`, `app/(main)/saved.tsx`, `src/features/discover/ProfileCard.tsx`, `src/features/discover/model.ts` |
+| Interests & shared interests/activities highlighting on cards and profile view | complete | `src/features/discover/ProfileCard.tsx`, `app/(main)/profile/[id].tsx`, `supabase/migrations/0011_discovery.sql` |
+| Discovery filters (form 6.14): age range slider, distance slider, country, city, gender, searchable interests, hobbies, languages, activities, availability, verified-only switch, recently active switch (24h/7d), Apply / Save as default / Clear all, loading/error/offline states | complete | `app/(main)/filters.tsx`, `src/features/discover/model.ts`, `src/features/discover/useDeck.ts`, `src/components/ui/Slider.tsx`, `src/components/DistanceSlider.tsx` |
+| Rule-based recommender with Section 10 weights (`interests 30, proximity 20, mutual_friends 15, activities 10, completeness 5, preferences 15, recency 5`), reason logging in `user_recommendations`, and exclusions (blocked both ways, friends, pending requests, opted out, inactive/deactivated/banned, skipped within 30d cooldown) | complete | `supabase/migrations/0011_discovery.sql`, `supabase/migrations/0022_phase4_discover.sql`, `supabase/seed.sql`, `scripts/db/discovery.test.ts` |
+| Swipe deck & interactions: swipe left skip, swipe right save (never auto-sends friend request), separate "Send Friend Request" button, "Not interested" reason feedback, `'shown'` tracking, tap card for full profile, undo last skip, verified badge, no duplicates, infinite loading | complete | `app/(main)/(tabs)/index.tsx`, `src/features/discover/SwipeDeck.tsx`, `src/features/discover/ProfileCard.tsx`, `src/features/discover/useDeck.ts`, `src/features/discover/__tests__/discover.test.tsx` |
+| Seven discovery sections (`recommended`, `nearby`, `interests`, `mutual`, `new`, `active`, `community`) | complete | `app/(main)/(tabs)/index.tsx`, `src/features/discover/model.ts`, `supabase/migrations/0022_phase4_discover.sql` |
+| States, themes, i18n (English + Urdu), US sample data | complete | `app/(main)/(tabs)/index.tsx`, `app/(main)/filters.tsx`, `app/(main)/profile/[id].tsx`, `app/(main)/saved.tsx`, `src/i18n/en.json`, `src/i18n/ur.json`, `scripts/i18n/strings.tsv` |
+
+### Phase 4 Notes
+- Added `supabase/migrations/0022_phase4_discover.sql`: fixed `mutual_friends` fallback weight from `20` to `15` (matching Section 10), added `hobby` text filter matching `user_custom_interests` and `interests`, treated unset `preferred_interest_ids` neutrally, and persisted computed scores + reasons into `user_recommendations`.
+- Rebuilt `app/(main)/filters.tsx` to match Form 6.14: `Slider` (18–65 age range), `DistanceSlider` with helper, searchable `ChipGroup` for interests & languages, Hobbies input, `Switch` + `24h / 7d` `SegmentedControl` for recently active, and `StateView` loading/error/offline handling.
+- Enhanced `app/(main)/(tabs)/index.tsx`: added separate **Send Friend Request** button (`FriendRequestSheet`), **Not interested** reason feedback sheet (`record_interaction(..., 'not_interested', reason)`), and once-per-card `'shown'` tracking.
+- Enhanced `app/(main)/profile/[id].tsx`: added empty/`not_found` fallback in `StateView` and an Edit shortcut button for the user's own profile.
+- Updated `scripts/i18n/strings.tsv`, `src/i18n/en.json`, and `src/i18n/ur.json` (including translating `discover.directions` in Urdu).
+

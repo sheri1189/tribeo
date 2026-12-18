@@ -78,7 +78,8 @@ out.append('insert into public.categories (kind, slug, name, position) values\n'
 out.append('insert into public.tribe_roles (role, permission) values\n' + ',\n'.join(f"  ({q(r)}, {q(p)})" for r, ps in ROLES.items() for p in ps) + '\non conflict do nothing;')
 out.append("""insert into public.app_settings (key, value) values
   ('recommender_weights', '{"interests":30,"proximity":20,"mutual_friends":15,"activities":10,"completeness":5,"preferences":15,"recency":5}'),
-  ('notification_categories', '["friend_requests","followers","messages","group_messages","tribes","events","referrals","table_talk","system"]')
+  ('notification_categories', '["friend_requests","followers","messages","group_messages","tribes","events","referrals","table_talk","system"]'),
+  ('notification_defaults', '{"push":true,"in_app":true,"email":false,"sound_enabled":true,"sound":"default","timezone":"America/Chicago"}')
 on conflict (key) do nothing;""")
 open(os.path.join(ROOT, 'supabase', 'seed.sql'), 'w', encoding='utf-8', newline='\n').write('\n\n'.join(out) + '\n')
 print('interests', len(rows), 'cities', sum(len(v[1]) for v in COUNTRIES.values()))

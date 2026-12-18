@@ -514,7 +514,8 @@
       "count": "{{count}} of {{max}} photos",
       "need": "Add {{n}} more photo to continue.",
       "tile": "Photo {{n}}",
-      "replace": "Replace photo"
+      "replace": "Replace photo",
+      "reorderHint": "Drag or tap to reorder"
     },
     "selfie": {
       "title": "Private verification selfie",
@@ -617,7 +618,16 @@
       "other": "Something else"
     },
     "deactivateBody": "Your profile will be hidden until you reactivate it.",
-    "deleteBody": "Your account is hidden now and all data is erased after 30 days. Log in and reactivate before then to cancel."
+    "deleteBody": "Your account is hidden now and all data is erased after 30 days. Log in and reactivate before then to cancel.",
+    "sessions": "Active sessions",
+    "noSessions": "No active sessions found",
+    "currentSession": "This device",
+    "revokeSession": "Revoke",
+    "revokeSessionTitle": "Sign out this device?",
+    "revokeSessionBody": "This device will need to log in again.",
+    "sessionRevoked": "Session signed out.",
+    "unknownDevice": "Mobile app session",
+    "webDevice": "Web browser"
   },
   "restricted": {
     "suspendedTitle": "Account restricted",
@@ -1088,5 +1098,13 @@
       "joined": "Confirmed",
       "engagement": "Engagement rate"
     }
+  },
+  "map": {
+    "title": "Pin location",
+    "searchPlaceholder": "Search a place or neighborhood",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "hint": "Drag the map or tap to position the pin ({{lat}}, {{lng}})",
+    "confirmPin": "Use this pin"
   }
 }

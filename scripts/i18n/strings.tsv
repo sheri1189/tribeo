@@ -820,3 +820,19 @@ options.audience.nearby	Nearby	قریبی
 options.audience.tribe	Tribes	قبیلے
 options.audience.community	Communities	کمیونٹیز
 options.audience.interest	Shared interests	مشترکہ دلچسپیاں
+onboarding.photos.reorderHint	Drag or tap to reorder	ترتیب بدلنے کے لیے گھسیٹیں یا ٹیپ کریں
+account.sessions	Active sessions	فعال سیشنز
+account.noSessions	No active sessions found	کوئی فعال سیشن نہیں ملا
+account.currentSession	This device	یہ آلہ
+account.revokeSession	Revoke	ختم کریں
+account.revokeSessionTitle	Sign out this device?	اس آلے سے لاگ آؤٹ کریں؟
+account.revokeSessionBody	This device will need to log in again.	اس آلے پر دوبارہ لاگ اِن کرنا ہو گا۔
+account.sessionRevoked	Session signed out.	سیشن ختم کر دیا گیا۔
+account.unknownDevice	Mobile app session	موبائل ایپ سیشن
+account.webDevice	Web browser	ویب براؤزر
+map.title	Pin location	مقام پن کریں
+map.searchPlaceholder	Search a place or neighborhood	کوئی جگہ یا علاقہ تلاش کریں
+map.zoomIn	Zoom in	زوم ان
+map.zoomOut	Zoom out	زوم آؤٹ
+map.hint	Drag the map or tap to position the pin ({{lat}}, {{lng}})	پن لگانے کے لیے نقشہ گھسیٹیں یا ٹیپ کریں ({{lat}}, {{lng}})
+map.confirmPin	Use this pin	یہ پن استعمال کریں

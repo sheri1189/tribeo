@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { OnboardingLayout, useStepNav } from '@/features/onboarding/OnboardingLayout';
@@ -23,15 +23,58 @@ import { colors } from '@/theme/colors';
 import { radius } from '@/theme/spacing';
 import { t } from '@/i18n';
 
-function Tile({ photo, index, onPress }: { photo?: Photo; index: number; onPress: () => void }) {
+function Tile({
+  photo, index, dragging, target, onPress, onDragStart, onDragMove, onDragEnd,
+}: {
+  photo?: Photo;
+  index: number;
+  dragging: boolean;
+  target: boolean;
+  onPress: () => void;
+  onDragStart?: (index: number) => void;
+  onDragMove?: (index: number, dx: number, dy: number) => void;
+  onDragEnd?: () => void;
+}) {
   const url = useSignedUrl('photos', photo?.thumb_path);
+  const handlers = useRef({ index, onDragStart, onDragMove, onDragEnd });
+  handlers.current = { index, onDragStart, onDragMove, onDragEnd };
+  const activeDrag = useRef(false);
+
+  const pan = useMemo(
+    () =>
+      PanResponder.create({
+        onMoveShouldSetPanResponder: (_e, g) => !!photo && (Math.abs(g.dx) > 10 || Math.abs(g.dy) > 10),
+        onPanResponderGrant: () => {
+          activeDrag.current = true;
+          handlers.current.onDragStart?.(handlers.current.index);
+        },
+        onPanResponderMove: (_e, g) => {
+          if (activeDrag.current) handlers.current.onDragMove?.(handlers.current.index, g.dx, g.dy);
+        },
+        onPanResponderRelease: () => {
+          if (activeDrag.current) {
+            activeDrag.current = false;
+            handlers.current.onDragEnd?.();
+          }
+        },
+        onPanResponderTerminate: () => {
+          if (activeDrag.current) {
+            activeDrag.current = false;
+            handlers.current.onDragEnd?.();
+          }
+        },
+      }),
+    [photo],
+  );
+
   return (
     <Pressable
+      {...(photo ? pan.panHandlers : undefined)}
       testID={photo ? `photo-${index}` : `photo-add-${index}`}
       accessibilityRole="button"
       accessibilityLabel={photo ? t('onboarding.photos.tile', { n: index + 1 }) : t('photo.add')}
       onPress={onPress}
-      style={styles.tile}
+      style={[styles.tile, dragging && styles.tileDragging, target && styles.tileTarget]}
     >
       {photo ? <Image source={url ? { uri: url } : null} style={StyleSheet.absoluteFill} contentFit="cover" /> : <Icon name="plus" size={28} color="primary" />}
       {photo && index === 0 ? (
@@ -56,6 +99,35 @@ function PhotosStep({ data }: { data: MyOnboarding }) {
   const [denied, setDenied] = useState(false);
   const [selfie, setSelfie] = useState(false);
   const [sending, setSending] = useState(false);
+  const [gridWidth, setGridWidth] = useState(300);
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [dragTo, setDragTo] = useState<number | null>(null);
+  const dragTargetRef = useRef<{ from: number | null; to: number | null }>({ from: null, to: null });
+
+  const stepPx = Math.max(80, gridWidth / 3);
+  const onDragStart = (idx: number) => {
+    setDragFrom(idx);
+    setDragTo(idx);
+    dragTargetRef.current = { from: idx, to: idx };
+  };
+  const onDragMove = (idx: number, dx: number, dy: number) => {
+    const col = (idx % 3) + Math.round(dx / stepPx);
+    const row = Math.floor(idx / 3) + Math.round(dy / stepPx);
+    const clampedCol = Math.max(0, Math.min(2, col));
+    const clampedRow = Math.max(0, Math.min(1, row));
+    const nextIdx = Math.min(photos.length - 1, Math.max(0, clampedRow * 3 + clampedCol));
+    setDragTo(nextIdx);
+    dragTargetRef.current = { from: idx, to: nextIdx };
+  };
+  const onDragEnd = () => {
+    const { from, to } = dragTargetRef.current;
+    setDragFrom(null);
+    setDragTo(null);
+    dragTargetRef.current = { from: null, to: null };
+    if (from !== null && to !== null && from !== to && !busy) {
+      void run(() => reorderPhotos(moved(photos, from, to).map((p) => p.id)));
+    }
+  };
 
   const run = async (work: () => Promise<CallResult<unknown>>) => {
     setError(null);
@@ -103,14 +175,19 @@ function PhotosStep({ data }: { data: MyOnboarding }) {
   return (
     <>
       <Text variant="caption" color="textMuted" testID="photo-count">
-        {t('onboarding.photos.count', { count: photos.length, max: MAX_PHOTOS })}
+        {`${t('onboarding.photos.count', { count: photos.length, max: MAX_PHOTOS })} · ${t('onboarding.photos.reorderHint')}`}
       </Text>
-      <View style={styles.grid}>
+      <View style={styles.grid} onLayout={(e) => setGridWidth(e.nativeEvent.layout.width)}>
         {Array.from({ length: MAX_PHOTOS }, (_, i) => (
           <Tile
             key={photos[i]?.id ?? `empty-${i}`}
             photo={photos[i]}
             index={i}
+            dragging={dragFrom === i}
+            target={dragTo === i && dragFrom !== null && dragFrom !== i}
+            onDragStart={onDragStart}
+            onDragMove={onDragMove}
+            onDragEnd={onDragEnd}
             onPress={() => {
               if (busy) return;
               const photo = photos[i];
@@ -209,5 +286,7 @@ const styles = StyleSheet.create({
     width: '31%', aspectRatio: 1, borderRadius: radius.input, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
     backgroundColor: colors.surfaceRaised, borderWidth: 1, borderColor: colors.border,
   },
+  tileDragging: { opacity: 0.7, borderColor: colors.primary, borderWidth: 2 },
+  tileTarget: { borderColor: colors.accent, borderWidth: 2 },
   badge: { position: 'absolute', bottom: 6, start: 6, paddingHorizontal: 8, borderRadius: radius.chip, backgroundColor: colors.overlay },
 });

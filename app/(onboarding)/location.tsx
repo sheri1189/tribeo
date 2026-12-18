@@ -7,6 +7,7 @@ import { useDraft } from '@/features/onboarding/useDraft';
 import { useRegisterSubmit, useStepSubmit, type StepApi } from '@/features/onboarding/useStepSubmit';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
+import { MapPicker } from '@/components/ui/MapPicker';
 import { SelectField } from '@/components/ui/SelectField';
 import { TextField } from '@/components/ui/TextField';
 import { toast } from '@/components/ui/Toast';
@@ -27,6 +28,7 @@ function Form({ values, setValues, errors }: { values: Values; setValues: (fn: (
   const countries = useCountries();
   const cities = useCities();
   const [gps, setGps] = useState<'idle' | 'busy' | 'denied' | 'failed'>('idle');
+  const [mapOpen, setMapOpen] = useState(false);
   const set = (patch: Partial<Values>) => setValues((v) => ({ ...v, ...patch }));
   // The private address and exact coordinates are deliberately not kept in the on-device draft.
   useDraft(
@@ -51,10 +53,18 @@ function Form({ values, setValues, errors }: { values: Values; setValues: (fn: (
   };
 
   const cityOptions = (cities.data ?? []).filter((c) => c.country_code === values.country_code).map((c) => ({ value: c.id, label: c.name }));
+  const selectedCity = (cities.data ?? []).find((c) => c.id === values.city_id);
+  const mapInitial =
+    values.latitude !== null && values.longitude !== null
+      ? { latitude: values.latitude, longitude: values.longitude }
+      : selectedCity
+        ? { latitude: selectedCity.latitude, longitude: selectedCity.longitude }
+        : null;
 
   return (
     <>
       <Button title={t('onboarding.location.useCurrent')} leadingIcon="directions" variant="secondary" loading={gps === 'busy'} onPress={() => void locate()} testID="btn-location" />
+      <Button title={t('onboarding.location.pinTitle')} leadingIcon="map" variant="secondary" onPress={() => setMapOpen(true)} testID="btn-map-pin" />
       {values.latitude !== null ? (
         <>
           <Banner tone="success" message={t('onboarding.location.saved')} />
@@ -100,7 +110,23 @@ function Form({ values, setValues, errors }: { values: Values; setValues: (fn: (
       />
       <TextField testID="field-area" icon="map" label={t('common.optional', { label: t('forms.area.label') })} placeholder={t('forms.area.placeholder')} maxLength={80} value={values.area} onChangeValue={(area) => set({ area })} error={errors.area} />
       <TextField testID="field-address" icon="password" label={t('common.optional', { label: t('forms.address.label') })} placeholder={t('forms.address.placeholder')} helper={t('forms.address.helper')} maxLength={200} value={values.address} onChangeValue={(address) => set({ address })} error={errors.address} />
-      <DistanceSlider label={t('forms.distance.label')} km={values.distance} onChange={(distance) => set({ distance })} />
+      <DistanceSlider label={t('forms.distance.label')} helper={t('forms.distance.helper')} km={values.distance} onChange={(distance) => set({ distance })} />
+      <MapPicker
+        visible={mapOpen}
+        initial={mapInitial}
+        title={t('onboarding.location.pinTitle')}
+        onClose={() => setMapOpen(false)}
+        onConfirm={(coords) => {
+          const near = nearestCity(cities.data ?? [], coords.latitude, coords.longitude);
+          set({
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+            ...(near && !values.city_id ? { city_id: near.id, country_code: near.country_code } : null),
+          });
+          setMapOpen(false);
+        }}
+        testID="onboarding-map-picker"
+      />
     </>
   );
 }

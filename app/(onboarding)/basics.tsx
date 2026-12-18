@@ -89,7 +89,7 @@ function BasicsForm({ data, api }: { data: MyOnboarding; api: StepApi }) {
         helper={result?.free ? t('forms.username.free') : result ? t('forms.username.taken') : t('forms.username.helper')}
         icon={result && !result.free ? 'error' : 'userCheck'}
         loading={checking}
-        showSuccess={false}
+        success={!!result?.free}
         autoCapitalize="none"
         autoCorrect={false}
         normalize={(v) => v.trim().toLowerCase()}

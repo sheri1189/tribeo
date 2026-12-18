@@ -321,5 +321,6 @@ on conflict do nothing;
 
 insert into public.app_settings (key, value) values
   ('recommender_weights', '{"interests":30,"proximity":20,"mutual_friends":15,"activities":10,"completeness":5,"preferences":15,"recency":5}'),
-  ('notification_categories', '["friend_requests","followers","messages","group_messages","tribes","events","referrals","table_talk","system"]')
+  ('notification_categories', '["friend_requests","followers","messages","group_messages","tribes","events","referrals","table_talk","system"]'),
+  ('notification_defaults', '{"push":true,"in_app":true,"email":false,"sound_enabled":true,"sound":"default","timezone":"America/Chicago"}')
 on conflict (key) do nothing;

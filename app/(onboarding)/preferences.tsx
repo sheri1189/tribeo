@@ -50,7 +50,7 @@ function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
   return (
     <>
       <Slider testID="slider-age" label={t('forms.ageRange.label')} min={18} max={65} value={[values.age_min, values.age_max]} onChange={(v) => set({ age_min: v[0] as number, age_max: v[1] as number })} />
-      <DistanceSlider label={t('forms.distance.label')} km={values.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
+      <DistanceSlider label={t('forms.distance.label')} helper={t('forms.distance.helper')} km={values.max_distance_km} onChange={(max_distance_km) => set({ max_distance_km })} />
       {select('show_me', 'forms.genderPref.label', 'genderPref', ['everyone', 'man', 'woman', 'non_binary'])}
       {mine.length ? <ChipSelect testID="preferred" label={t('forms.preferredInterests.label')} options={mine} value={values.preferred_interest_ids} onChange={(preferred_interest_ids) => set({ preferred_interest_ids })} /> : null}
       <Switch testID="switch-discoverable" label={t('forms.discoverable.label')} value={values.discoverable} onChange={(discoverable) => set({ discoverable })} />

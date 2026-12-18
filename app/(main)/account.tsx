@@ -1,22 +1,30 @@
 import React, { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useQuery } from '@tanstack/react-query';
 import { AuthLayout } from '@/features/auth/AuthLayout';
 import { changePassword, signOut } from '@/features/auth/api';
-import { changeEmail, deactivate, deleteAccount, hasPassword } from '@/features/auth/account';
+import { changeEmail, deactivate, deleteAccount, hasPassword, listSessions, revokeSession, type SessionItem } from '@/features/auth/account';
 import { changePasswordSchema, emailSchema, type ChangePasswordValues } from '@/features/auth/schemas';
 import { useAuth } from '@/features/auth/useAuth';
+import { StateView } from '@/components/StateView';
+import { Badge } from '@/components/ui/Badge';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { confirm } from '@/components/ui/Dialog';
 import { FormField } from '@/components/ui/FormField';
+import { IconButton } from '@/components/ui/IconButton';
+import { ListItem } from '@/components/ui/ListItem';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { PasswordStrength } from '@/components/ui/PasswordStrength';
 import { SelectField } from '@/components/ui/SelectField';
+import { SkeletonList } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { TextArea } from '@/components/ui/TextArea';
 import { TextField } from '@/components/ui/TextField';
 import { toast } from '@/components/ui/Toast';
+import { formatDateTime } from '@/lib/format';
 import { useAppForm } from '@/lib/form/useAppForm';
 import { t } from '@/i18n';
 
@@ -132,6 +140,81 @@ function DeleteCard({ needsPassword }: { needsPassword: boolean }) {
   );
 }
 
+const sessionLabel = (ua: string | null) => {
+  if (!ua) return t('account.unknownDevice');
+  if (/iphone|ipad|ios/i.test(ua)) return 'iOS';
+  if (/android/i.test(ua)) return 'Android';
+  if (/macintosh|windows|linux/i.test(ua)) return t('account.webDevice');
+  return ua.slice(0, 32);
+};
+
+function SessionsCard() {
+  const query = useQuery<SessionItem[]>({
+    queryKey: ['my_sessions'],
+    queryFn: async () => {
+      const r = await listSessions();
+      if (!r.ok) throw new Error(r.message);
+      return r.data;
+    },
+  });
+
+  const revoke = async (s: SessionItem) => {
+    const ok = await confirm({
+      title: t('account.revokeSessionTitle'),
+      message: t('account.revokeSessionBody'),
+      confirmLabel: t('account.revokeSession'),
+      destructive: true,
+      icon: 'device',
+    });
+    if (!ok) return;
+    const r = await revokeSession(s.id);
+    if (!r.ok) return toast.error(r.message);
+    if (s.current) {
+      await signOut('local');
+      return;
+    }
+    toast.success(t('account.sessionRevoked'));
+    await query.refetch();
+  };
+
+  return (
+    <Card testID="card-sessions">
+      <Text variant="h3">{t('account.sessions')}</Text>
+      <StateView
+        loading={query.isPending}
+        error={query.error}
+        empty={!query.isPending && !(query.data?.length ?? 0)}
+        emptyProps={{ icon: 'device', title: t('account.noSessions') }}
+        onRetry={() => void query.refetch()}
+        skeleton={<SkeletonList count={2} />}
+      >
+        <View style={styles.list}>
+          {(query.data ?? []).map((s) => (
+            <ListItem
+              key={s.id}
+              icon="device"
+              title={sessionLabel(s.user_agent)}
+              subtitle={[formatDateTime(s.updated_at), s.ip].filter(Boolean).join(' · ')}
+              trailing={
+                s.current ? (
+                  <Badge label={t('account.currentSession')} tone="success" />
+                ) : (
+                  <IconButton
+                    icon="close"
+                    label={t('account.revokeSession')}
+                    onPress={() => void revoke(s)}
+                    testID={`revoke-session-${s.id}`}
+                  />
+                )
+              }
+            />
+          ))}
+        </View>
+      </StateView>
+    </Card>
+  );
+}
+
 export default function Account() {
   const router = useRouter();
   const needsPassword = hasPassword(useAuth((s) => s.session?.user.app_metadata.providers));
@@ -142,6 +225,7 @@ export default function Account() {
     <AuthLayout title={t('account.title')} testID="screen-account" onBack={() => (router.canGoBack() ? router.back() : router.replace('/(main)' as never))}>
       <Button title={t('buttons.logOut')} leadingIcon="leave" variant="secondary" onPress={() => void signOut()} />
       <Button title={t('buttons.logOutAll')} leadingIcon="device" variant="secondary" onPress={() => void logOutAll()} testID="btn-logout-all" />
+      <SessionsCard />
       {needsPassword ? (
         <>
           <PasswordCard />
@@ -153,3 +237,5 @@ export default function Account() {
     </AuthLayout>
   );
 }
+
+const styles = StyleSheet.create({ list: { gap: 4 } });

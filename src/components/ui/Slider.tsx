@@ -9,18 +9,19 @@ export type SliderProps = {
   min: number;
   max: number;
   step?: number;
-  /** One value => single thumb; two values => range. */
   value: number[];
   onChange: (v: number[]) => void;
   label?: string;
+  helper?: string;
+  minLabel?: string;
+  maxLabel?: string;
   format?: (v: number[]) => string;
   testID?: string;
 };
 
 const THUMB = 28;
 
-/** Pink custom slider for age range etc. Built on PanResponder so it also works inside modals. */
-export function Slider({ min, max, step = 1, value, onChange, label, format, testID = 'slider' }: SliderProps) {
+export function Slider({ min, max, step = 1, value, onChange, label, helper, minLabel, maxLabel, format, testID = 'slider' }: SliderProps) {
   const [width, setWidth] = useState(0);
   const range = value.length === 2;
   const latest = useRef({ value, onChange });
@@ -95,6 +96,13 @@ export function Slider({ min, max, step = 1, value, onChange, label, format, tes
           />
         ))}
       </View>
+      {(minLabel || maxLabel) ? (
+        <View style={styles.head}>
+          <Text variant="caption" color="textMuted">{minLabel ?? ''}</Text>
+          <Text variant="caption" color="textMuted">{maxLabel ?? ''}</Text>
+        </View>
+      ) : null}
+      {helper ? <Text variant="caption" color="textMuted">{helper}</Text> : null}
     </View>
   );
 }

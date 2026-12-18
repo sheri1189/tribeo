@@ -10,6 +10,7 @@ import {
 import { useDraft } from '@/features/onboarding/useDraft';
 import { useRegisterSubmit, useStepSubmit, type StepApi } from '@/features/onboarding/useStepSubmit';
 import { Button } from '@/components/ui/Button';
+import { ChipGroup } from '@/components/ui/ChipGroup';
 import { FieldShell } from '@/components/ui/FieldShell';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { SelectField } from '@/components/ui/SelectField';
@@ -72,8 +73,17 @@ function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
 
   return (
     <>
-      <ChipSelect testID="languages" label={t('common.required', { label: t('forms.languages.label') })} options={optionsFor('language', LANGUAGE_CODES)} value={codes} error={values.languages.length ? undefined : error}
-        onChange={(next) => set({ languages: next.slice(0, 8).map((code) => values.languages.find((l) => l.code === code) ?? { code, proficiency: 'fluent' }) })} />
+      <ChipGroup
+        testID="languages"
+        label={t('common.required', { label: t('forms.languages.label') })}
+        options={optionsFor('language', LANGUAGE_CODES)}
+        value={codes}
+        max={8}
+        searchable
+        searchPlaceholder={t('forms.languages.placeholder')}
+        error={values.languages.length ? undefined : error}
+        onChangeValue={(next) => set({ languages: next.slice(0, 8).map((code) => values.languages.find((l) => l.code === code) ?? { code, proficiency: 'fluent' }) })}
+      />
       {values.languages.map((l) => (
         <View key={l.code} style={styles.language}>
           <Text variant="bodySmall">{t(`options.language.${l.code}`)}</Text>
@@ -95,7 +105,7 @@ function Step({ data, api }: { data: MyOnboarding; api: StepApi }) {
       <AvailabilityGrid label={t('forms.availability.label')} value={values.availability} onChange={(availability) => set({ availability })} />
       <ChipSelect testID="work" label={t('forms.professional.label')} options={optionsFor('work', WORK)} value={values.professional} onChange={(professional) => set({ professional })} />
       <TextField testID="field-professional-text" icon="card" placeholder={t('forms.professional.placeholder')} maxLength={120} value={values.professional_text} onChangeValue={(professional_text) => set({ professional_text })} />
-      <Slider testID="slider-vibe" label={t('forms.vibe.label')} min={0} max={100} step={5} value={[values.social_energy]} onChange={(v) => set({ social_energy: v[0] as number })}
+      <Slider testID="slider-vibe" label={t('forms.vibe.label')} min={0} max={100} step={5} minLabel={t('forms.vibe.quiet')} maxLabel={t('forms.vibe.lively')} value={[values.social_energy]} onChange={(v) => set({ social_energy: v[0] as number })}
         format={(v) => ((v[0] as number) < 50 ? t('forms.vibe.quiet') : (v[0] as number) > 50 ? t('forms.vibe.lively') : t('options.indoor.both'))} />
       {habit('smoking')}
       {habit('drinking')}

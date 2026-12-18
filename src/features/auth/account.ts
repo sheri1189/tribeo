@@ -3,7 +3,7 @@ import { t } from '@/i18n';
 import { mapAuthError, signOut, type ApiResult } from './api';
 
 const done: ApiResult = { ok: true, data: undefined };
-const fail = (message: string, field?: string): ApiResult => ({ ok: false, message, field });
+const fail = (message: string, field?: string): { ok: false; message: string; field?: string } => ({ ok: false, message, field });
 
 /** Accounts created with Google only have no password to re-enter. */
 export const hasPassword = (providers: unknown): boolean => !Array.isArray(providers) || providers.includes('email');
@@ -30,6 +30,27 @@ export async function deactivate(reason: string, note: string): Promise<ApiResul
   const { error } = await supabase.rpc('deactivate_account', { p_reason: reason, p_note: note.trim() || null });
   if (error) return fail(t('common.genericError'));
   await signOut('global');
+  return done;
+}
+
+export type SessionItem = {
+  id: string;
+  user_agent: string | null;
+  ip: string | null;
+  created_at: string;
+  updated_at: string;
+  current: boolean;
+};
+
+export async function listSessions(): Promise<ApiResult<SessionItem[]>> {
+  const { data, error } = await supabase.rpc('my_sessions');
+  if (error) return fail(t('common.genericError'));
+  return { ok: true, data: (data ?? []) as SessionItem[] };
+}
+
+export async function revokeSession(id: string): Promise<ApiResult> {
+  const { error } = await supabase.rpc('revoke_session', { p_id: id });
+  if (error) return fail(t('common.genericError'));
   return done;
 }
 

@@ -12,12 +12,13 @@ type Injected = 'value' | 'onChangeValue' | 'error' | 'onBlur' | 'success';
  * Server/zod errors from `fieldState.error` become the field's error text; success shows a check once valid.
  */
 export function FormField<T extends FieldValues, V = string, E extends object = TextFieldExtra>({
-  control, name, component, showSuccess, ...rest
+  control, name, component, showSuccess, success, ...rest
 }: {
   control: Control<T>;
   name: Path<T>;
   component?: React.ComponentType<FieldComponentProps<V> & E>;
   showSuccess?: boolean;
+  success?: boolean;
 } & Omit<FieldComponentProps<V> & E, Injected>) {
   const Cmp = (component ?? TextField) as React.ComponentType<FieldComponentProps<V> & E>;
   return (
@@ -37,7 +38,7 @@ export function FormField<T extends FieldValues, V = string, E extends object = 
             (rest as { inputRef?: (r: TextInputRef | null) => void }).inputRef?.(el);
           }}
           error={error?.message}
-          success={showSuccess ? !error && (isTouched || isDirty) && !!value : undefined}
+          success={success !== undefined ? success : showSuccess ? !error && (isTouched || isDirty) && !!value : undefined}
         />
       )}
     />

@@ -32,6 +32,7 @@ export default function VerifyEmail() {
   const resend = async () => {
     const r = await resendEmailCode(email);
     if (!r.ok) toast.error(r.message);
+    else toast.success(t('auth.checkInbox'));
   };
 
   return (
